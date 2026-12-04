@@ -50,7 +50,7 @@ Windows lets only administrators read its boot-performance log. If Revifox says 
 & "C:\Program Files\Revifox\Revifox.Watcher.exe" --installed
 ```
 
-Then reopen Revifox. This command comes from the code and has not been run on a test PC.
+Then reopen Revifox. This command hasn't been tested yet.
 
 ## Choosing the folder
 
@@ -86,7 +86,7 @@ Start-Process msiexec.exe -ArgumentList '/x Revifox-1.0.1-x64.msi /qn REVERT_ALL
 
 Scan history under your user folder stays after uninstall.
 
-## When the dates arrive
+## Expiry dates
 
 - The signatures carry an RFC 3161 timestamp (DigiCert), so Windows is expected to keep accepting these files after the certificate expires on **2029-12-02**. This was not tested; to be safe, undo anything you want to reverse before then, or install a newer build.
 - After **2028-12-02** a **new** installation can no longer accept the shipped fix list and stays preview-only. PCs that already accepted it keep it.

@@ -45,17 +45,17 @@ The first public release of Revifox, a Windows 11 optimizer that shows its evide
 
 Windows 11 x64.
 
-| Windows 11 | What was run on 1.0.1 builds |
+| Windows 11 | What was tested |
 |---|---|
 | 24H2 Enterprise, build 26100 (Windows Sandbox, networking disabled) | Install, recovery, apply, undo, revert everything, multi-account checks, uninstall, MSI Repair |
-| 26H2 Pro, build 26300 (physical PC) | Automated tests and performance measurements without system changes. Tested by hand: install with the setup wizard, one change applied and undone |
+| 26H2 Pro, build 26300 (physical PC) | Install with the setup wizard, one change applied and undone. Automated tests and performance measurements |
 
 Other editions and versions are untested: Revifox asks you to accept that before applying a fix. Windows 10, Windows Server and 32-bit Windows are not supported for applying changes, and there is no native ARM64 package. Details: [compatibility](https://github.com/BlackkCore/Revifox/blob/main/docs/rc1/COMPATIBILITY.md).
 
-## Verification status
+## Testing
 
 - These files are built from the tagged commit by GitHub Actions, after the automated tests pass there.
-- The Windows Sandbox runs were made on earlier 1.0.1 builds and were not repeated on these files.
+- The Windows Sandbox tests, automated runs on a physical PC and performance measurements used earlier 1.0.1 builds.
 - In-app download and installation of a newer release has **not** been tested, because no newer release exists yet.
 
 ## Signing and trust
@@ -65,14 +65,13 @@ Other editions and versions are untested: Revifox asks you to accept that before
 - The certificate's SHA-256 must be `19A7BB9C5782788CF60655CC4849EBD9E14D424AADFB0D7745291C87D95DC28C`.
 - Do not turn off SmartScreen, Smart App Control or antivirus protection for Revifox. SmartScreen may warn; Smart App Control, if on, is expected to block this build (not tested). If your protection blocks it, do not install it.
 
-## Decisions and known limits
+## Known limits
 
 - **Update notices** appear in Settings only; there is no pop-up.
 - **In-app installation** works only on PCs where the certificate is trusted. Updating from the portable ZIP installs the full installer.
 - **Revert on uninstall** runs as the system account: it leaves per-user changes and names them in its record. If a session holds the journal at that moment, nothing is reverted and the uninstall continues.
 - **Fix list key** expires on 2028-12-02: after that a new installation cannot accept the shipped list.
 - **Not on WinGet** yet.
-- **Windows compatibility:** there is no installer OS block; unsupported systems stay behind the runtime safety gates.
+- **Other Windows versions:** the installer does not block them; Revifox's own safety checks decide what can be changed.
 - **Microsoft files:** the bundled Microsoft runtime files ship under their own licence texts and `LICENSE-EXCEPTION.txt`.
 - **Logo:** all rights reserved; see the [brand policy](https://github.com/BlackkCore/Revifox/blob/main/BRAND-POLICY.md#logo-license).
-- **Copyright holder:** BlackCore is the name used by Zekky.

@@ -30,12 +30,12 @@
 </picture>
 </p>
 
-<p><sub>Screenshots use made-up sample data, as their label says.</sub></p>
+<p><sub>The screenshots show sample data.</sub></p>
 
 </div>
 
 > [!NOTE]
-> **Privately signed preview.** Builds are signed with a **self-signed certificate**, not a publicly trusted one, until public signing is adopted ([installation](docs/INSTALL.md), [public signing readiness](docs/packaging/PUBLIC-SIGNING.md)). All packages now include `LICENSE`, `LICENSE-EXCEPTION.txt`, `THIRD-PARTY-NOTICES.txt`, and the accompanying Microsoft redistribution license texts under `licenses/`.
+> **Privately signed preview.** Builds are signed with a **self-signed certificate**, not a publicly trusted one. See the [install guide](docs/INSTALL.md).
 
 <a id="features"></a>
 
@@ -49,7 +49,7 @@
 </picture>
 
 <details>
-<summary><strong>Every feature in words</strong></summary>
+<summary><strong>All features</strong></summary>
 <br>
 
 - **Health score** from what could be measured on this PC, with startup time, storage and memory pressure. What could not be measured is marked, never guessed.
@@ -58,8 +58,8 @@
 - **Live check:** a 10-second, read-only look at what the PC is doing right now.
 - **Startup list** of the programs that start with Windows.
 - **Review & Apply:** see exactly what would change and whether it can be undone, then decide.
-- **Changes & Undo:** a crash-recoverable journal of what Revifox changed, with per-item Undo and **Revert everything** in Settings (with preview and confirmation).
-- **Results & Report:** real journal-derived before-and-after measurements (with per-fix attribution and honest shared-batch/pending labels) once a fix is applied, plus a privacy-safe report of the PC as it is now.
+- **Changes & Undo:** a record of what Revifox changed that survives a crash, with Undo for each item and **Revert everything** in Settings (previewed and confirmed first).
+- **Results & Report:** before-and-after measurements once a fix is applied, marked when several fixes changed together or a result is still pending, and a report about your PC with no personal details.
 - **Simple and Advanced** views, in **English and Persian** (right to left).
 - **No telemetry.**
 
@@ -121,7 +121,7 @@
   <img src="assets/readme/flow-en-light.png" alt="Scan, findings, preview, your approval, then apply and undo" width="100%">
 </picture>
 
-Reversible changes are journalled and can be undone; irreversible ones are never applied in this release. A fix runs on your PC only when **all** of these hold, and the engine re-checks each one at preview and again at apply:
+Reversible changes are recorded and can be undone; irreversible ones are never applied in this release. A fix runs on your PC only when **all** of these hold, and the engine re-checks each one at preview and again at apply:
 
 1. You turned on **Allow Revifox to make changes** in Settings (off by default; a UAC prompt writes an admin-only flag; nothing in the app can turn it on by itself).
 2. The engine holds a **signed fix list** accepted against the pinned offline root key. The installer carries the first one; an unsigned or unverifiable list stays preview-only.
@@ -146,18 +146,18 @@ The ZIP never contains `Revifox.Engine.Host.exe`, the engine assemblies, the wat
 
 ## What to expect
 
-- The Review screen labels each of the 53 listed fixes (plus 1 discovered-startup template = 54 catalog entries) **Available on this PC** or **Preview only on this PC**. The label is read-only; the engine still decides.
-- On an unmanaged Windows 11 x64 PC, 22 of them can be applied (4 obsolete Google Update entries and 3 obsolete debloat entries were removed in 1.0.1). The rest are preview-only.
+- The Review screen labels each of the 53 listed fixes **Available on this PC** or **Preview only on this PC** (the catalog has a 54th entry, a template for startup apps found on your PC). The label is for information; the engine still decides.
+- On an unmanaged Windows 11 x64 PC, 22 of them can be applied. The rest are preview-only.
 - **16 of those 22 have a real-Windows test record, on Windows 11 24H2 Enterprise**. Everywhere else, including Home and Pro, Revifox says **Not tested on your Windows version or edition** and waits for you to accept it. 6 of the 22 have no test record yet.
 
 ## Tested Windows versions
 
-Recorded for version 1.0.1; later releases state their own evidence in their release notes.
+For version 1.0.1. Later releases describe their own testing in their release notes.
 
 | Windows 11 x64 | What was run |
 |---|---|
-| 24H2 Enterprise, build 26100 (Windows Sandbox) | Silent install, MSI Repair (watcher restore), battery watcher config, L2/L3 security checks, E5 signed catalog upgrade/downgrade/rogue rejection, H1 crash recovery, H2/M1 standard-user over-the-shoulder IPC & pipe-squatting rejection, real Apply, H3 `applied-changes.json` export, E6 Revert Everything, uninstall |
-| 26H2 Pro, build 26300 (physical host) | Full solution unit/security/UI test suite and M8 performance measurements (UI startup, working set, idle CPU, watcher footprint); no OS mutations on host. Tested by hand: install with the setup wizard, one change applied and undone |
+| 24H2 Enterprise, build 26100 (Windows Sandbox) | Silent install, repair and uninstall; applying changes and Revert everything; recovery after a crash; a standard user approving with an administrator account; updating the fix list and rejecting old or forged ones; security checks |
+| 26H2 Pro, build 26300 (physical PC) | Install with the setup wizard, one change applied and undone. Automated tests and performance measurements |
 
 There is no native ARM64 package. Windows 10 and Windows Server are not supported. Test history for other versions: [compatibility](docs/rc1/COMPATIBILITY.md).
 
@@ -288,7 +288,7 @@ Revifox's original code is free software under the GNU General Public License, v
 
 An [additional permission](LICENSE-EXCEPTION.txt) allows sharing Revifox together with the [Microsoft files](https://github.com/dotnet/core/blob/main/license-information-windows.md) it ships. BlackCore is the name used by Zekky. The logo and fox mark are all rights reserved.
 
-[Installation](docs/INSTALL.md) · [Compatibility](docs/rc1/COMPATIBILITY.md) · [Release notes](docs/rc1/RELEASE-NOTES.md) · [Threat model](docs/security/threat-model.md) · [Public signing readiness](docs/packaging/PUBLIC-SIGNING.md) · [Decisions and known limits](docs/rc1/RELEASE-NOTES.md#decisions-and-known-limits)
+[Installation](docs/INSTALL.md) · [Compatibility](docs/rc1/COMPATIBILITY.md) · [Release notes](docs/rc1/RELEASE-NOTES.md) · [Threat model](docs/security/threat-model.md) · [Known limits](docs/rc1/RELEASE-NOTES.md#known-limits)
 
 <div align="center">
 
