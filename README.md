@@ -157,9 +157,9 @@ Recorded for version 1.0.1; later releases state their own evidence in their rel
 | Windows 11 x64 | What was run |
 |---|---|
 | 24H2 Enterprise, build 26100 (Windows Sandbox) | Silent install, MSI Repair (watcher restore), battery watcher config, L2/L3 security checks, E5 signed catalog upgrade/downgrade/rogue rejection, H1 crash recovery, H2/M1 standard-user over-the-shoulder IPC & pipe-squatting rejection, real Apply, H3 `applied-changes.json` export, E6 Revert Everything, uninstall |
-| 26H2 Pro, build 26300 (physical host, read-only) | Full solution unit/security/UI test suite and M8 performance measurements (UI startup, working set, idle CPU, watcher footprint); no OS mutations on host |
+| 26H2 Pro, build 26300 (physical host) | Full solution unit/security/UI test suite and M8 performance measurements (UI startup, working set, idle CPU, watcher footprint); no OS mutations on host. Tested by hand: install with the setup wizard, one change applied and undone |
 
-The setup wizard and a physical PC were not run with this build. There is no native ARM64 package. Windows 10 and Windows Server are not supported. Test history for other versions: [compatibility](docs/rc1/COMPATIBILITY.md).
+There is no native ARM64 package. Windows 10 and Windows Server are not supported. Test history for other versions: [compatibility](docs/rc1/COMPATIBILITY.md).
 
 <a id="faq"></a>
 

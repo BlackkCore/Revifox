@@ -48,7 +48,7 @@ Windows 11 x64.
 | Windows 11 | What was run on 1.0.1 builds |
 |---|---|
 | 24H2 Enterprise, build 26100 (Windows Sandbox, networking disabled) | Install, recovery, apply, undo, revert everything, multi-account checks, uninstall, MSI Repair |
-| 26H2 Pro, build 26300 (physical PC, read-only) | Automated tests and performance measurements; no system changes |
+| 26H2 Pro, build 26300 (physical PC) | Automated tests and performance measurements without system changes. Tested by hand: install with the setup wizard, one change applied and undone |
 
 Other editions and versions are untested: Revifox asks you to accept that before applying a fix. Windows 10, Windows Server and 32-bit Windows are not supported for applying changes, and there is no native ARM64 package. Details: [compatibility](https://github.com/BlackkCore/Revifox/blob/main/docs/rc1/COMPATIBILITY.md).
 
@@ -71,7 +71,6 @@ Other editions and versions are untested: Revifox asks you to accept that before
 - **In-app installation** works only on PCs where the certificate is trusted. Updating from the portable ZIP installs the full installer.
 - **Revert on uninstall** runs as the system account: it leaves per-user changes and names them in its record. If a session holds the journal at that moment, nothing is reverted and the uninstall continues.
 - **Fix list key** expires on 2028-12-02: after that a new installation cannot accept the shipped list.
-- **Setup wizard** and applying changes on a physical PC were not tested.
 - **Not on WinGet** yet.
 - **Windows compatibility:** there is no installer OS block; unsupported systems stay behind the runtime safety gates.
 - **Microsoft files:** the bundled Microsoft runtime files ship under their own licence texts and `LICENSE-EXCEPTION.txt`.
