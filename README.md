@@ -21,7 +21,7 @@
 <a href="https://github.com/BlackkCore/Revifox/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/cta-portable-en-dark.png"><img src="assets/readme/cta-portable-en-light.png" alt="Portable ZIP: scan only" height="56"></picture></a>
 </p>
 
-<p><sub><a href="https://github.com/BlackkCore/Revifox/releases/latest">Download latest: all files and checksums</a> · <a href="https://github.com/BlackkCore/Revifox/releases">All versions and pre-releases</a> · <a href="docs/INSTALL.md">Install guide</a> · Revifox website: Coming soon</sub></p>
+<p><sub><a href="https://github.com/BlackkCore/Revifox/releases/latest">Download latest: all files and checksums</a> · <a href="https://github.com/BlackkCore/Revifox/releases">All versions and pre-releases</a> · <a href="docs/INSTALL.md">Install guide</a> · <a href="https://revifox.pages.dev/">Revifox website</a></sub></p>
 
 <p>
 <picture>
@@ -278,7 +278,7 @@ Revifox is free and open source. Support our development by joining the BlackCor
 
 - BlackCore website: https://blackkcore.pages.dev/
 - Telegram: https://t.me/B1ackCore
-- Revifox website: Coming soon
+- Revifox website: https://revifox.pages.dev/
 
 ## License and credits
 

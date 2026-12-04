@@ -164,8 +164,8 @@ public sealed class WelcomeAndBrandingTests : IDisposable
         Assert.Contains(Branding.Credits, readme);
         Assert.Contains(Branding.CommunityWebsiteUrl, readme);
         Assert.Contains(Branding.TelegramUrl, readme);
-        if (Branding.ProductWebsiteUrl.Length == 0) Assert.Contains("Revifox website: Coming soon", readme);
-        else Assert.Contains(Branding.ProductWebsiteUrl, readme);
+        // The product site is linked from the README only; the app keeps "Coming soon" until Branding.ProductWebsiteUrl is set.
+        Assert.Contains(Branding.ProductWebsiteUrl.Length == 0 ? "https://revifox.pages.dev/" : Branding.ProductWebsiteUrl, readme);
     }
 
     [Fact]

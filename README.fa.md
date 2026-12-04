@@ -23,7 +23,7 @@
 <a href="https://github.com/BlackkCore/Revifox/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/cta-portable-fa-dark.png"><img src="assets/readme/cta-portable-fa-light.png" alt="نسخهٔ قابل‌حمل: فقط پویش" height="56"></picture></a>
 </p>
 
-<p dir="rtl"><sub><a href="https://github.com/BlackkCore/Revifox/releases/latest">دانلود آخرین نسخه: همهٔ فایل‌ها و هش‌ها</a> · <a href="https://github.com/BlackkCore/Revifox/releases">همهٔ نسخه‌ها و پیش‌انتشارها</a> · <a href="docs/INSTALL.md">راهنمای نصب (انگلیسی)</a> · وب‌سایت Revifox: به‌زودی</sub></p>
+<p dir="rtl"><sub><a href="https://github.com/BlackkCore/Revifox/releases/latest">دانلود آخرین نسخه: همهٔ فایل‌ها و هش‌ها</a> · <a href="https://github.com/BlackkCore/Revifox/releases">همهٔ نسخه‌ها و پیش‌انتشارها</a> · <a href="docs/INSTALL.md">راهنمای نصب (انگلیسی)</a> · <a href="https://revifox.pages.dev/">وب‌سایت Revifox</a></sub></p>
 
 <p>
 <picture>
@@ -300,7 +300,7 @@ dotnet test Revifox.sln --no-build --filter "Category!=DevPc"
 
 - وب‌سایت BlackCore: <span dir="ltr">[https://blackkcore.pages.dev/](https://blackkcore.pages.dev/)</span>
 - تلگرام: https://t.me/B1ackCore
-- وب‌سایت Revifox: به‌زودی
+- وب‌سایت Revifox: https://revifox.pages.dev/
 
 ## مجوز و سازندگان
 
