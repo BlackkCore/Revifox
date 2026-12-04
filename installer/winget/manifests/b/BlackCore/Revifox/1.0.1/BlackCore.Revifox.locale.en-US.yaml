@@ -25,12 +25,12 @@ Tags:
   - utilities
   - windows
 ReleaseNotes: |-
-  Revifox 1.0.1 security, reliability, and usability update:
+  Revifox 1.0.1, the first public release:
   - Automatic crash recovery for interrupted operations with UI decision handling
-  - Fixed standard-user over-the-shoulder UAC elevation and hardened IPC engine identity checks
+  - Standard users can approve with a separate administrator account; hardened engine identity checks
   - Real journal-backed optimization results and per-fix attribution
-  - Functional Revert Everything flow in Settings with preview and partial-failure reporting
-  - Signed catalog update support, GitHub Releases update checker, battery-enabled watcher, and MSI Repair watcher restoration
+  - Revert Everything flow in Settings with preview and partial-failure reporting
+  - Signed catalog, GitHub Releases update checker, battery-enabled watcher, and MSI Repair watcher restoration
   - Full GPL-3.0-only + Microsoft redistribution license packaging
 ManifestType: defaultLocale
 ManifestVersion: 1.9.0
