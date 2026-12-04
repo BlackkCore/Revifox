@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "minEngineVersion": "1.0.0",
+  "version": 1,
+  "entries": [
+    {
+      "id": "disable-ceip-consolidator-task",
+      "title": "Disable Windows CEIP Consolidator scheduled task",
+      "explanation": "Disables the Windows Customer Experience Improvement Program Consolidator task. This is a Microsoft task so it always requires your OK; reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [{ "featureVersion": "11-24H2", "build": 26100 }],
+      "validation": [{ "featureVersion": "11-24H2", "status": "DevPcValidated", "editions": ["Enterprise"] }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableScheduledTask", "task": "Consolidator", "state": "Disabled" },
+        { "op": "DisableScheduledTask", "task": "Consolidator", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableScheduledTask", "task": "Consolidator", "state": "Disabled" }],
+      "apply": [{ "op": "DisableScheduledTask", "task": "Consolidator", "state": "Disabled" }],
+      "verify": [{ "op": "DisableScheduledTask", "task": "Consolidator", "state": "Disabled" }],
+      "undo": [{ "op": "DisableScheduledTask", "task": "Consolidator", "state": "Enabled" }]
+    }
+  ]
+}

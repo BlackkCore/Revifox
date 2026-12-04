@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "minEngineVersion": "1.0.0",
+  "version": 1,
+  "entries": [
+    {
+      "id": "enable-game-mode-auto",
+      "title": "Enable Windows Game Mode",
+      "explanation": "Turns on built-in Windows Game Mode so background maintenance yields while games run. Per-user setting and fully reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [{ "featureVersion": "11-24H2", "build": 26100 }],
+      "validation": [{ "featureVersion": "11-24H2", "status": "DevPcValidated", "editions": ["Enterprise"] }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetRegistryValue", "setting": "game-mode.auto-mode", "value": 1 },
+        { "op": "SetRegistryValue", "setting": "game-mode.auto-mode", "value": 0 }
+      ],
+      "detect": [{ "op": "SetRegistryValue", "setting": "game-mode.auto-mode", "value": 1 }],
+      "apply": [{ "op": "SetRegistryValue", "setting": "game-mode.auto-mode", "value": 1 }],
+      "verify": [{ "op": "SetRegistryValue", "setting": "game-mode.auto-mode", "value": 1 }],
+      "undo": [{ "op": "SetRegistryValue", "setting": "game-mode.auto-mode", "value": 0 }]
+    },
+    {
+      "id": "disable-game-capture",
+      "title": "Turn off Xbox Game Bar game capture",
+      "explanation": "Turns off Game Bar capture for the current user, so Windows stops preparing screenshots and clips while you play. May reduce background work during games; the size of any change is not measured here. Per-user setting, reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [{ "featureVersion": "11-24H2", "build": 26100 }],
+      "validation": [{ "featureVersion": "11-24H2", "status": "DevPcValidated", "editions": ["Enterprise"] }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetRegistryValue", "setting": "game-dvr.app-capture", "value": 0 },
+        { "op": "SetRegistryValue", "setting": "game-dvr.app-capture", "value": 1 }
+      ],
+      "detect": [{ "op": "SetRegistryValue", "setting": "game-dvr.app-capture", "value": 0 }],
+      "apply": [{ "op": "SetRegistryValue", "setting": "game-dvr.app-capture", "value": 0 }],
+      "verify": [{ "op": "SetRegistryValue", "setting": "game-dvr.app-capture", "value": 0 }],
+      "undo": [{ "op": "SetRegistryValue", "setting": "game-dvr.app-capture", "value": 1 }]
+    },
+    {
+      "id": "disable-background-game-recording",
+      "title": "Turn off background game recording",
+      "explanation": "Turns off the Record what happened option for the current user, so Windows no longer keeps a rolling recording of your games. Per-user setting, reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [{ "featureVersion": "11-24H2", "build": 26100 }],
+      "validation": [{ "featureVersion": "11-24H2", "status": "DevPcValidated", "editions": ["Enterprise"] }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetRegistryValue", "setting": "game-dvr.background-recording", "value": 0 },
+        { "op": "SetRegistryValue", "setting": "game-dvr.background-recording", "value": 1 }
+      ],
+      "detect": [{ "op": "SetRegistryValue", "setting": "game-dvr.background-recording", "value": 0 }],
+      "apply": [{ "op": "SetRegistryValue", "setting": "game-dvr.background-recording", "value": 0 }],
+      "verify": [{ "op": "SetRegistryValue", "setting": "game-dvr.background-recording", "value": 0 }],
+      "undo": [{ "op": "SetRegistryValue", "setting": "game-dvr.background-recording", "value": 1 }]
+    },
+    {
+      "id": "disable-game-dvr-capture-hook",
+      "title": "Turn off the Game DVR capture hook",
+      "explanation": "Turns off the Game DVR switch in the per-user game configuration, so games are not hooked for capture. You can no longer record clips with Game Bar until it is turned on again. Per-user setting, reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [{ "featureVersion": "11-24H2", "build": 26100 }],
+      "validation": [{ "featureVersion": "11-24H2", "status": "DevPcValidated", "editions": ["Enterprise"] }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetRegistryValue", "setting": "game-dvr.capture-hook", "value": 0 },
+        { "op": "SetRegistryValue", "setting": "game-dvr.capture-hook", "value": 1 }
+      ],
+      "detect": [{ "op": "SetRegistryValue", "setting": "game-dvr.capture-hook", "value": 0 }],
+      "apply": [{ "op": "SetRegistryValue", "setting": "game-dvr.capture-hook", "value": 0 }],
+      "verify": [{ "op": "SetRegistryValue", "setting": "game-dvr.capture-hook", "value": 0 }],
+      "undo": [{ "op": "SetRegistryValue", "setting": "game-dvr.capture-hook", "value": 1 }]
+    },
+    {
+      "id": "disable-game-bar-startup-tips",
+      "title": "Turn off the Game Bar startup tips panel",
+      "explanation": "Stops the Game Bar tips panel from showing when a game starts, for the current user. Game Bar itself keeps working. Per-user setting, reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [{ "featureVersion": "11-24H2", "build": 26100 }],
+      "validation": [{ "featureVersion": "11-24H2", "status": "DevPcValidated", "editions": ["Enterprise"] }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetRegistryValue", "setting": "game-bar.startup-panel", "value": 0 },
+        { "op": "SetRegistryValue", "setting": "game-bar.startup-panel", "value": 1 }
+      ],
+      "detect": [{ "op": "SetRegistryValue", "setting": "game-bar.startup-panel", "value": 0 }],
+      "apply": [{ "op": "SetRegistryValue", "setting": "game-bar.startup-panel", "value": 0 }],
+      "verify": [{ "op": "SetRegistryValue", "setting": "game-bar.startup-panel", "value": 0 }],
+      "undo": [{ "op": "SetRegistryValue", "setting": "game-bar.startup-panel", "value": 1 }]
+    },
+    {
+      "id": "enable-hardware-gpu-scheduling",
+      "title": "Turn on hardware-accelerated GPU scheduling",
+      "explanation": "Lets a supported graphics card manage its own memory scheduling. It applies to the whole PC, needs a restart, and only works with a supported GPU and a recent driver; on other hardware it has no effect. Reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetRegistryValue", "setting": "graphics.hardware-gpu-scheduling", "value": 2 },
+        { "op": "SetRegistryValue", "setting": "graphics.hardware-gpu-scheduling", "value": 1 }
+      ],
+      "detect": [{ "op": "SetRegistryValue", "setting": "graphics.hardware-gpu-scheduling", "value": 2 }],
+      "apply": [{ "op": "SetRegistryValue", "setting": "graphics.hardware-gpu-scheduling", "value": 2 }],
+      "verify": [{ "op": "SetRegistryValue", "setting": "graphics.hardware-gpu-scheduling", "value": 2 }],
+      "undo": [{ "op": "SetRegistryValue", "setting": "graphics.hardware-gpu-scheduling", "value": 1 }]
+    },
+    {
+      "id": "disable-ac-usb-selective-suspend",
+      "title": "Stop Windows suspending idle USB devices on AC power",
+      "explanation": "Turns off USB selective suspend on wall power so mice, keyboards and controllers are not put to sleep while idle. Uses a little more power; it does not change battery behaviour. Reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [{ "featureVersion": "11-24H2", "build": 26100 }],
+      "validation": [{ "featureVersion": "11-24H2", "status": "DevPcValidated", "editions": ["Enterprise"] }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetPowerSetting", "setting": "UsbSelectiveSuspend", "source": "Ac", "value": 0 },
+        { "op": "SetPowerSetting", "setting": "UsbSelectiveSuspend", "source": "Ac", "value": 1 }
+      ],
+      "detect": [{ "op": "SetPowerSetting", "setting": "UsbSelectiveSuspend", "source": "Ac", "value": 0 }],
+      "apply": [{ "op": "SetPowerSetting", "setting": "UsbSelectiveSuspend", "source": "Ac", "value": 0 }],
+      "verify": [{ "op": "SetPowerSetting", "setting": "UsbSelectiveSuspend", "source": "Ac", "value": 0 }],
+      "undo": [{ "op": "SetPowerSetting", "setting": "UsbSelectiveSuspend", "source": "Ac", "value": 1 }]
+    }
+  ]
+}

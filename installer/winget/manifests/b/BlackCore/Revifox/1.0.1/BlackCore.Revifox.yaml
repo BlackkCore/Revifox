@@ -1,0 +1,8 @@
+# Created for local validation only — do not submit to microsoft/winget-pkgs until authorized and release URL/SHA-256 are published.
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.9.0.schema.json
+
+PackageIdentifier: BlackCore.Revifox
+PackageVersion: 1.0.1
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.9.0

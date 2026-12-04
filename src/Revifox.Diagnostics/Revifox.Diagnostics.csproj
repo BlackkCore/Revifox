@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Revifox.Core\Revifox.Core.csproj" />
+    <ProjectReference Include="..\Revifox.Windows\Revifox.Windows.csproj" />
+    <ProjectReference Include="..\Revifox.Storage\Revifox.Storage.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Revifox.Diagnostics.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Semantic colour tokens, Light theme. Same keys in every theme dictionary; controls only ever reference Ph.* brushes. -->
+    <SolidColorBrush x:Key="Ph.Surface.Base" Color="#ECEFF1" />
+    <SolidColorBrush x:Key="Ph.Surface.Card" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Ph.Surface.Raised" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Ph.Surface.Sunken" Color="#E0E5E8" />
+    <SolidColorBrush x:Key="Ph.Surface.Nav" Color="#F6F8F9" />
+    <SolidColorBrush x:Key="Ph.Stroke.Subtle" Color="#D5DBE0" />
+    <SolidColorBrush x:Key="Ph.Stroke.Strong" Color="#66717C" />
+    <SolidColorBrush x:Key="Ph.Text.Primary" Color="#11161A" />
+    <SolidColorBrush x:Key="Ph.Text.Secondary" Color="#3F4A53" />
+    <SolidColorBrush x:Key="Ph.Text.Tertiary" Color="#55606A" />
+    <SolidColorBrush x:Key="Ph.Accent" Color="#00607A" />
+    <SolidColorBrush x:Key="Ph.Text.OnAccent" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Ph.Accent.Soft" Color="#D6EAF0" />
+    <SolidColorBrush x:Key="Ph.Positive" Color="#1B6E35" />
+    <SolidColorBrush x:Key="Ph.Positive.Soft" Color="#E0F2E6" />
+    <SolidColorBrush x:Key="Ph.Caution" Color="#8A5300" />
+    <SolidColorBrush x:Key="Ph.Caution.Soft" Color="#FBEBCB" />
+    <SolidColorBrush x:Key="Ph.Critical" Color="#B3261E" />
+    <SolidColorBrush x:Key="Ph.Critical.Soft" Color="#FADFDC" />
+    <SolidColorBrush x:Key="Ph.Focus.Outer" Color="#11161A" />
+    <SolidColorBrush x:Key="Ph.Focus.Inner" Color="#FFFFFF" />
+</ResourceDictionary>

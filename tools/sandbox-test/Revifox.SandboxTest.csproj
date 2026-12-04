@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Revifox.SandboxTest</RootNamespace>
+    <AssemblyName>Revifox.SandboxTest</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- Excluded from normal builds: refuses to compile unless explicitly built for Windows Sandbox validation. -->
+  <Target Name="RequireSandboxValidationFlag" BeforeTargets="BeforeBuild" Condition="'$(RevifoxSandboxValidation)' != 'true'">
+    <Error Text="Revifox.SandboxTest is excluded from normal builds. Build only via tools\sandbox\build-m6-sandbox.ps1 with -p:RevifoxSandboxValidation=true." />
+  </Target>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Revifox.Core\Revifox.Core.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Catalog\Revifox.Catalog.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Engine\Revifox.Engine.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Engine.Windows\Revifox.Engine.Windows.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Windows\Revifox.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Revifox.SandboxTest.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="fixtures\disable-transparency-effects.sandbox-lab.json"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

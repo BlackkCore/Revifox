@@ -1,0 +1,4911 @@
+{
+  "schemaVersion": 2,
+  "minEngineVersion": "1.0.0",
+  "version": 1,
+  "entries": [
+    {
+      "id": "clean-system-temp",
+      "title": "Clean regenerable Windows system temp files",
+      "explanation": "Deletes unlocked temporary files inside the engine-resolved Windows Temp folder using reparse-point-safe handle deletion. Regenerable data skips quarantine and cannot be undone.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "TempSystem"
+        }
+      ],
+      "detect": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "TempSystem"
+        }
+      ],
+      "apply": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "TempSystem"
+        }
+      ],
+      "verify": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "TempSystem"
+        }
+      ]
+    },
+    {
+      "id": "clean-windows-update-cache",
+      "title": "Clean Windows Update download cache when idle",
+      "explanation": "Clears cached Windows Update downloads only when no update or reboot is pending. Regenerable cache files are re-downloaded if needed and cannot be undone.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "WuDownloadCache"
+        }
+      ],
+      "detect": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "WuDownloadCache"
+        }
+      ],
+      "apply": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "WuDownloadCache"
+        }
+      ],
+      "verify": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "WuDownloadCache"
+        }
+      ]
+    },
+    {
+      "id": "clean-windows-error-reports",
+      "title": "Clean archived Windows Error Reporting logs",
+      "explanation": "Removes archived crash report files stored by Windows Error Reporting using reparse-point-safe handle deletion. Cannot be undone.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "WindowsErrorReports"
+        }
+      ],
+      "detect": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "WindowsErrorReports"
+        }
+      ],
+      "apply": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "WindowsErrorReports"
+        }
+      ],
+      "verify": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "WindowsErrorReports"
+        }
+      ]
+    },
+    {
+      "id": "clean-thumbnail-cache",
+      "title": "Clean Windows Explorer thumbnail cache",
+      "explanation": "Clears unlocked Explorer thumbnail cache files in the user profile. Windows rebuilds thumbnails automatically when folders are opened; deletion cannot be undone.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "ThumbnailCache"
+        }
+      ],
+      "detect": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "ThumbnailCache"
+        }
+      ],
+      "apply": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "ThumbnailCache"
+        }
+      ],
+      "verify": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "ThumbnailCache"
+        }
+      ]
+    },
+    {
+      "id": "clean-delivery-optimization-cache",
+      "title": "Clean Windows Delivery Optimization cache",
+      "explanation": "Deletes cached update peer-delivery files managed by Delivery Optimization using reparse-point-safe handle deletion. Cannot be undone.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "DeliveryOptimizationCache"
+        }
+      ],
+      "detect": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "DeliveryOptimizationCache"
+        }
+      ],
+      "apply": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "DeliveryOptimizationCache"
+        }
+      ],
+      "verify": [
+        {
+          "op": "CleanRegenerableLocation",
+          "location": "DeliveryOptimizationCache"
+        }
+      ]
+    },
+    {
+      "id": "remove-get-help-package",
+      "title": "Remove Get Help app",
+      "explanation": "Uninstalls the preinstalled Get Help app for the current user. Windows troubleshooters keep working. Not reversible by Revifox; reinstallable from Microsoft Store.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.GetHelp_8wekyb3d8bbwe"
+        }
+      ],
+      "detect": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.GetHelp_8wekyb3d8bbwe"
+        }
+      ],
+      "apply": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.GetHelp_8wekyb3d8bbwe"
+        }
+      ],
+      "verify": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.GetHelp_8wekyb3d8bbwe"
+        }
+      ]
+    },
+    {
+      "id": "remove-tips-package",
+      "title": "Remove Tips app",
+      "explanation": "Uninstalls the preinstalled Tips app for the current user. Not reversible by Revifox; reinstallable from Microsoft Store.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.Getstarted_8wekyb3d8bbwe"
+        }
+      ],
+      "detect": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.Getstarted_8wekyb3d8bbwe"
+        }
+      ],
+      "apply": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.Getstarted_8wekyb3d8bbwe"
+        }
+      ],
+      "verify": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.Getstarted_8wekyb3d8bbwe"
+        }
+      ]
+    },
+    {
+      "id": "remove-office-hub-package",
+      "title": "Remove Microsoft 365 (Office) hub app",
+      "explanation": "Uninstalls the preinstalled Microsoft 365 (Office) launcher app for the current user. Installed Office programs are not touched. Not reversible by Revifox; reinstallable from Microsoft Store.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe"
+        }
+      ],
+      "detect": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe"
+        }
+      ],
+      "apply": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe"
+        }
+      ],
+      "verify": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe"
+        }
+      ]
+    },
+    {
+      "id": "remove-feedback-hub-package",
+      "title": "Remove Feedback Hub app",
+      "explanation": "Uninstalls the preinstalled Feedback Hub app for the current user. Not reversible by Revifox; reinstallable from Microsoft Store.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe"
+        }
+      ],
+      "detect": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe"
+        }
+      ],
+      "apply": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe"
+        }
+      ],
+      "verify": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe"
+        }
+      ]
+    },
+    {
+      "id": "remove-movies-tv-package",
+      "title": "Remove Movies and TV app",
+      "explanation": "Uninstalls the preinstalled Movies and TV app for the current user. Videos you own stay on disk. Not reversible by Revifox; reinstallable from Microsoft Store.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.ZuneVideo_8wekyb3d8bbwe"
+        }
+      ],
+      "detect": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.ZuneVideo_8wekyb3d8bbwe"
+        }
+      ],
+      "apply": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.ZuneVideo_8wekyb3d8bbwe"
+        }
+      ],
+      "verify": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.ZuneVideo_8wekyb3d8bbwe"
+        }
+      ]
+    },
+    {
+      "id": "remove-mixed-reality-portal-package",
+      "title": "Remove Mixed Reality Portal app",
+      "explanation": "Uninstalls the preinstalled Mixed Reality Portal app for the current user. Only needed with a Windows Mixed Reality headset. Not reversible by Revifox; reinstallable from Microsoft Store.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.MixedReality.Portal_8wekyb3d8bbwe"
+        }
+      ],
+      "detect": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.MixedReality.Portal_8wekyb3d8bbwe"
+        }
+      ],
+      "apply": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.MixedReality.Portal_8wekyb3d8bbwe"
+        }
+      ],
+      "verify": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.MixedReality.Portal_8wekyb3d8bbwe"
+        }
+      ]
+    },
+    {
+      "id": "remove-3d-viewer-package",
+      "title": "Remove 3D Viewer app",
+      "explanation": "Uninstalls the preinstalled 3D Viewer app for the current user. Your 3D files are not touched. Not reversible by Revifox; reinstallable from Microsoft Store.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.Microsoft3DViewer_8wekyb3d8bbwe"
+        }
+      ],
+      "detect": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.Microsoft3DViewer_8wekyb3d8bbwe"
+        }
+      ],
+      "apply": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.Microsoft3DViewer_8wekyb3d8bbwe"
+        }
+      ],
+      "verify": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.Microsoft3DViewer_8wekyb3d8bbwe"
+        }
+      ]
+    },
+    {
+      "id": "disable-downloaded-maps-service",
+      "title": "Turn off the Downloaded Maps Manager service",
+      "explanation": "Sets the Downloaded Maps Manager service (MapsBroker) to Disabled. It only serves the Maps app for offline maps, so apps that use offline maps will not update them. Reversible back to Automatic (Delayed Start).",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetServiceStartType",
+          "service": "MapsBroker",
+          "startType": "Disabled"
+        },
+        {
+          "op": "SetServiceStartType",
+          "service": "MapsBroker",
+          "startType": "AutomaticDelayed"
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetServiceStartType",
+          "service": "MapsBroker",
+          "startType": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetServiceStartType",
+          "service": "MapsBroker",
+          "startType": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetServiceStartType",
+          "service": "MapsBroker",
+          "startType": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetServiceStartType",
+          "service": "MapsBroker",
+          "startType": "AutomaticDelayed"
+        }
+      ]
+    },
+    {
+      "id": "disable-transparency-effects",
+      "title": "Turn off Windows transparency effects",
+      "explanation": "Turns off translucent window and taskbar surfaces in Windows personalization settings. This changes a per-user visual preference only and can be undone back to your original setting.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.transparency",
+          "value": 0
+        },
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.transparency",
+          "value": 1
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.transparency",
+          "value": 0
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.transparency",
+          "value": 0
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.transparency",
+          "value": 0
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.transparency",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "enable-game-mode-auto",
+      "title": "Enable Windows Game Mode",
+      "explanation": "Turns on built-in Windows Game Mode so background maintenance yields while games run. Per-user setting and fully reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-mode.auto-mode",
+          "value": 1
+        },
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-mode.auto-mode",
+          "value": 0
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-mode.auto-mode",
+          "value": 1
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-mode.auto-mode",
+          "value": 1
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-mode.auto-mode",
+          "value": 1
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-mode.auto-mode",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "disable-game-capture",
+      "title": "Turn off Xbox Game Bar game capture",
+      "explanation": "Turns off Game Bar capture for the current user, so Windows stops preparing screenshots and clips while you play. May reduce background work during games; the size of any change is not measured here. Per-user setting, reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.app-capture",
+          "value": 0
+        },
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.app-capture",
+          "value": 1
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.app-capture",
+          "value": 0
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.app-capture",
+          "value": 0
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.app-capture",
+          "value": 0
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.app-capture",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "disable-background-game-recording",
+      "title": "Turn off background game recording",
+      "explanation": "Turns off the Record what happened option for the current user, so Windows no longer keeps a rolling recording of your games. Per-user setting, reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.background-recording",
+          "value": 0
+        },
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.background-recording",
+          "value": 1
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.background-recording",
+          "value": 0
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.background-recording",
+          "value": 0
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.background-recording",
+          "value": 0
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.background-recording",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "disable-game-dvr-capture-hook",
+      "title": "Turn off the Game DVR capture hook",
+      "explanation": "Turns off the Game DVR switch in the per-user game configuration, so games are not hooked for capture. You can no longer record clips with Game Bar until it is turned on again. Per-user setting, reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.capture-hook",
+          "value": 0
+        },
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.capture-hook",
+          "value": 1
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.capture-hook",
+          "value": 0
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.capture-hook",
+          "value": 0
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.capture-hook",
+          "value": 0
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-dvr.capture-hook",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "disable-game-bar-startup-tips",
+      "title": "Turn off the Game Bar startup tips panel",
+      "explanation": "Stops the Game Bar tips panel from showing when a game starts, for the current user. Game Bar itself keeps working. Per-user setting, reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-bar.startup-panel",
+          "value": 0
+        },
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-bar.startup-panel",
+          "value": 1
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-bar.startup-panel",
+          "value": 0
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-bar.startup-panel",
+          "value": 0
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-bar.startup-panel",
+          "value": 0
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "game-bar.startup-panel",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "enable-hardware-gpu-scheduling",
+      "title": "Turn on hardware-accelerated GPU scheduling",
+      "explanation": "Lets a supported graphics card manage its own memory scheduling. It applies to the whole PC, needs a restart, and only works with a supported GPU and a recent driver; on other hardware it has no effect. Reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "graphics.hardware-gpu-scheduling",
+          "value": 2
+        },
+        {
+          "op": "SetRegistryValue",
+          "setting": "graphics.hardware-gpu-scheduling",
+          "value": 1
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "graphics.hardware-gpu-scheduling",
+          "value": 2
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "graphics.hardware-gpu-scheduling",
+          "value": 2
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "graphics.hardware-gpu-scheduling",
+          "value": 2
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "graphics.hardware-gpu-scheduling",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "disable-ac-usb-selective-suspend",
+      "title": "Stop Windows suspending idle USB devices on AC power",
+      "explanation": "Turns off USB selective suspend on wall power so mice, keyboards and controllers are not put to sleep while idle. Uses a little more power; it does not change battery behaviour. Reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "UsbSelectiveSuspend",
+          "source": "Ac",
+          "value": 0
+        },
+        {
+          "op": "SetPowerSetting",
+          "setting": "UsbSelectiveSuspend",
+          "source": "Ac",
+          "value": 1
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "UsbSelectiveSuspend",
+          "source": "Ac",
+          "value": 0
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "UsbSelectiveSuspend",
+          "source": "Ac",
+          "value": 0
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "UsbSelectiveSuspend",
+          "source": "Ac",
+          "value": 0
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "UsbSelectiveSuspend",
+          "source": "Ac",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "remove-bing-news-package",
+      "title": "Remove Microsoft News preinstalled app",
+      "explanation": "Uninstalls the preinstalled Microsoft News Store app for the current user. Not reversible by Revifox, though you can reinstall it from Microsoft Store.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.BingNews_8wekyb3d8bbwe"
+        }
+      ],
+      "detect": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.BingNews_8wekyb3d8bbwe"
+        }
+      ],
+      "apply": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.BingNews_8wekyb3d8bbwe"
+        }
+      ],
+      "verify": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.BingNews_8wekyb3d8bbwe"
+        }
+      ]
+    },
+    {
+      "id": "remove-bing-weather-package",
+      "title": "Remove MSN Weather preinstalled app",
+      "explanation": "Uninstalls the preinstalled MSN Weather Store app for the current user. Not reversible by Revifox; reinstallable from Microsoft Store.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.BingWeather_8wekyb3d8bbwe"
+        }
+      ],
+      "detect": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.BingWeather_8wekyb3d8bbwe"
+        }
+      ],
+      "apply": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.BingWeather_8wekyb3d8bbwe"
+        }
+      ],
+      "verify": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.BingWeather_8wekyb3d8bbwe"
+        }
+      ]
+    },
+    {
+      "id": "remove-clipchamp-package",
+      "title": "Remove Clipchamp video editor app",
+      "explanation": "Uninstalls the preinstalled Clipchamp video editor app for the current user. Not reversible by Revifox; reinstallable from Microsoft Store.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Clipchamp.Clipchamp_yxz26nhyzhsrt"
+        }
+      ],
+      "detect": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Clipchamp.Clipchamp_yxz26nhyzhsrt"
+        }
+      ],
+      "apply": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Clipchamp.Clipchamp_yxz26nhyzhsrt"
+        }
+      ],
+      "verify": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Clipchamp.Clipchamp_yxz26nhyzhsrt"
+        }
+      ]
+    },
+    {
+      "id": "remove-solitaire-collection-package",
+      "title": "Remove Microsoft Solitaire Collection app",
+      "explanation": "Uninstalls the preinstalled Microsoft Solitaire Collection game app for the current user. Not reversible by Revifox; reinstallable from Microsoft Store.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.MicrosoftSolitaireCollection_8wekyb3d8bbwe"
+        }
+      ],
+      "detect": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.MicrosoftSolitaireCollection_8wekyb3d8bbwe"
+        }
+      ],
+      "apply": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.MicrosoftSolitaireCollection_8wekyb3d8bbwe"
+        }
+      ],
+      "verify": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "Microsoft.MicrosoftSolitaireCollection_8wekyb3d8bbwe"
+        }
+      ]
+    },
+    {
+      "id": "remove-mcafee-webadvisor-bloat",
+      "title": "Remove McAfee preinstalled OEM promo app",
+      "explanation": "Uninstalls preinstalled OEM promotional app package for the current user. Classified as OEM bloat; app removal is always NeedsOk and not reversible by Revifox.",
+      "tier": "NeedsOk",
+      "reversibility": "NotReversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "Bloat",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "5A894077.McAfeeSecurity_wafk5atnkzcwy"
+        }
+      ],
+      "detect": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "5A894077.McAfeeSecurity_wafk5atnkzcwy"
+        }
+      ],
+      "apply": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "5A894077.McAfeeSecurity_wafk5atnkzcwy"
+        }
+      ],
+      "verify": [
+        {
+          "op": "RemoveAppPackage",
+          "package": "5A894077.McAfeeSecurity_wafk5atnkzcwy"
+        }
+      ]
+    },
+    {
+      "id": "set-ac-display-timeout-15m",
+      "title": "Set display turn-off timeout on AC power to 15 minutes",
+      "explanation": "Sets the active power plan display timeout on wall power to 900 seconds so the screen turns off when idle without interrupting active work.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "DisplayTimeoutSeconds",
+          "source": "Ac",
+          "value": 900
+        },
+        {
+          "op": "SetPowerSetting",
+          "setting": "DisplayTimeoutSeconds",
+          "source": "Ac",
+          "value": 600
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "DisplayTimeoutSeconds",
+          "source": "Ac",
+          "value": 900
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "DisplayTimeoutSeconds",
+          "source": "Ac",
+          "value": 900
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "DisplayTimeoutSeconds",
+          "source": "Ac",
+          "value": 900
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "DisplayTimeoutSeconds",
+          "source": "Ac",
+          "value": 600
+        }
+      ]
+    },
+    {
+      "id": "set-dc-display-timeout-5m",
+      "title": "Set display turn-off timeout on battery to 5 minutes",
+      "explanation": "Sets the active power plan display timeout on battery power to 300 seconds to reduce screen power draw when unattended.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "DisplayTimeoutSeconds",
+          "source": "Dc",
+          "value": 300
+        },
+        {
+          "op": "SetPowerSetting",
+          "setting": "DisplayTimeoutSeconds",
+          "source": "Dc",
+          "value": 600
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "DisplayTimeoutSeconds",
+          "source": "Dc",
+          "value": 300
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "DisplayTimeoutSeconds",
+          "source": "Dc",
+          "value": 300
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "DisplayTimeoutSeconds",
+          "source": "Dc",
+          "value": 300
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "DisplayTimeoutSeconds",
+          "source": "Dc",
+          "value": 600
+        }
+      ]
+    },
+    {
+      "id": "set-ac-sleep-timeout-30m",
+      "title": "Set sleep timeout on AC power to 30 minutes",
+      "explanation": "Sets the active power plan sleep timeout on wall power to 1800 seconds. Reversible back to your journalled original timeout.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "SleepTimeoutSeconds",
+          "source": "Ac",
+          "value": 1800
+        },
+        {
+          "op": "SetPowerSetting",
+          "setting": "SleepTimeoutSeconds",
+          "source": "Ac",
+          "value": 900
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "SleepTimeoutSeconds",
+          "source": "Ac",
+          "value": 1800
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "SleepTimeoutSeconds",
+          "source": "Ac",
+          "value": 1800
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "SleepTimeoutSeconds",
+          "source": "Ac",
+          "value": 1800
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "SleepTimeoutSeconds",
+          "source": "Ac",
+          "value": 900
+        }
+      ]
+    },
+    {
+      "id": "set-dc-sleep-timeout-15m",
+      "title": "Set sleep timeout on battery to 15 minutes",
+      "explanation": "Sets the active power plan sleep timeout on battery power to 900 seconds to save battery when idle.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "SleepTimeoutSeconds",
+          "source": "Dc",
+          "value": 900
+        },
+        {
+          "op": "SetPowerSetting",
+          "setting": "SleepTimeoutSeconds",
+          "source": "Dc",
+          "value": 600
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "SleepTimeoutSeconds",
+          "source": "Dc",
+          "value": 900
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "SleepTimeoutSeconds",
+          "source": "Dc",
+          "value": 900
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "SleepTimeoutSeconds",
+          "source": "Dc",
+          "value": 900
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "SleepTimeoutSeconds",
+          "source": "Dc",
+          "value": 600
+        }
+      ]
+    },
+    {
+      "id": "enable-usb-selective-suspend-dc",
+      "title": "Enable USB selective suspend on battery",
+      "explanation": "Allows Windows to suspend idle USB ports on battery power to lower background power draw. Fully reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "UsbSelectiveSuspend",
+          "source": "Dc",
+          "value": 1
+        },
+        {
+          "op": "SetPowerSetting",
+          "setting": "UsbSelectiveSuspend",
+          "source": "Dc",
+          "value": 0
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "UsbSelectiveSuspend",
+          "source": "Dc",
+          "value": 1
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "UsbSelectiveSuspend",
+          "source": "Dc",
+          "value": 1
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "UsbSelectiveSuspend",
+          "source": "Dc",
+          "value": 1
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "UsbSelectiveSuspend",
+          "source": "Dc",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "lower-ac-processor-min-state",
+      "title": "Allow CPU idle downclocking on AC power (5 percent min)",
+      "explanation": "Sets minimum processor state on wall power to 5 percent so the CPU can idle cooler and quieter when not under load.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "ProcessorMinState",
+          "source": "Ac",
+          "value": 5
+        },
+        {
+          "op": "SetPowerSetting",
+          "setting": "ProcessorMinState",
+          "source": "Ac",
+          "value": 50
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "ProcessorMinState",
+          "source": "Ac",
+          "value": 5
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "ProcessorMinState",
+          "source": "Ac",
+          "value": 5
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "ProcessorMinState",
+          "source": "Ac",
+          "value": 5
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetPowerSetting",
+          "setting": "ProcessorMinState",
+          "source": "Ac",
+          "value": 50
+        }
+      ]
+    },
+    {
+      "id": "disable-google-update-service",
+      "title": "Set Google Update service (gupdate) to Manual",
+      "explanation": "Changes the third-party Google Update background service from Automatic to Manual so it does not run on every boot. Chrome updates still work when opened; reversible at any time.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetServiceStartType",
+          "service": "gupdate",
+          "startType": "Manual"
+        },
+        {
+          "op": "SetServiceStartType",
+          "service": "gupdate",
+          "startType": "AutomaticDelayed"
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetServiceStartType",
+          "service": "gupdate",
+          "startType": "Manual"
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetServiceStartType",
+          "service": "gupdate",
+          "startType": "Manual"
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetServiceStartType",
+          "service": "gupdate",
+          "startType": "Manual"
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetServiceStartType",
+          "service": "gupdate",
+          "startType": "AutomaticDelayed"
+        }
+      ]
+    },
+    {
+      "id": "disable-google-update-manual-service",
+      "title": "Disable secondary Google Update service (gupdatem)",
+      "explanation": "Disables the secondary third-party Google Update helper service. You will rely on in-app update checks; reversible back to your journalled original start type.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetServiceStartType",
+          "service": "gupdatem",
+          "startType": "Disabled"
+        },
+        {
+          "op": "SetServiceStartType",
+          "service": "gupdatem",
+          "startType": "Manual"
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetServiceStartType",
+          "service": "gupdatem",
+          "startType": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetServiceStartType",
+          "service": "gupdatem",
+          "startType": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetServiceStartType",
+          "service": "gupdatem",
+          "startType": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetServiceStartType",
+          "service": "gupdatem",
+          "startType": "Manual"
+        }
+      ]
+    },
+    {
+      "id": "disable-adobe-arm-service",
+      "title": "Set Adobe Acrobat Update service to Manual",
+      "explanation": "Changes AdobeARMservice from Automatic to Manual so it does not run continuously in the background. Reversible back to your original start type.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetServiceStartType",
+          "service": "AdobeARMservice",
+          "startType": "Manual"
+        },
+        {
+          "op": "SetServiceStartType",
+          "service": "AdobeARMservice",
+          "startType": "Automatic"
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetServiceStartType",
+          "service": "AdobeARMservice",
+          "startType": "Manual"
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetServiceStartType",
+          "service": "AdobeARMservice",
+          "startType": "Manual"
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetServiceStartType",
+          "service": "AdobeARMservice",
+          "startType": "Manual"
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetServiceStartType",
+          "service": "AdobeARMservice",
+          "startType": "Automatic"
+        }
+      ]
+    },
+    {
+      "id": "disable-print-spooler-no-printers",
+      "title": "Disable Print Spooler when no printers are installed",
+      "explanation": "Disables the Windows Print Spooler service only when dependency checks confirm no printers are installed. Automatically blocked if any printer exists; reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [
+        "PrintersInstalled"
+      ],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetServiceStartType",
+          "service": "Spooler",
+          "startType": "Disabled"
+        },
+        {
+          "op": "SetServiceStartType",
+          "service": "Spooler",
+          "startType": "Automatic"
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetServiceStartType",
+          "service": "Spooler",
+          "startType": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetServiceStartType",
+          "service": "Spooler",
+          "startType": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetServiceStartType",
+          "service": "Spooler",
+          "startType": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetServiceStartType",
+          "service": "Spooler",
+          "startType": "Automatic"
+        }
+      ]
+    },
+    {
+      "id": "disable-bluetooth-support-no-adapter",
+      "title": "Disable Bluetooth Support Service when no adapter exists",
+      "explanation": "Disables the Windows Bluetooth Support Service (bthserv) only when no Bluetooth adapter is detected. Blocked whenever a Bluetooth radio is present; reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [
+        "BluetoothAdapter"
+      ],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetServiceStartType",
+          "service": "bthserv",
+          "startType": "Disabled"
+        },
+        {
+          "op": "SetServiceStartType",
+          "service": "bthserv",
+          "startType": "Manual"
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetServiceStartType",
+          "service": "bthserv",
+          "startType": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetServiceStartType",
+          "service": "bthserv",
+          "startType": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetServiceStartType",
+          "service": "bthserv",
+          "startType": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetServiceStartType",
+          "service": "bthserv",
+          "startType": "Manual"
+        }
+      ]
+    },
+    {
+      "id": "disable-windows-search-indexing",
+      "title": "Disable Windows Search background indexing",
+      "explanation": "Disables Windows Search (WSearch) to reduce continuous disk indexing load on slow HDD systems when no dependent apps such as Outlook require it. Start menu file search will be slower; reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [
+        "SearchDependents"
+      ],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetServiceStartType",
+          "service": "WSearch",
+          "startType": "Disabled"
+        },
+        {
+          "op": "SetServiceStartType",
+          "service": "WSearch",
+          "startType": "AutomaticDelayed"
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetServiceStartType",
+          "service": "WSearch",
+          "startType": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetServiceStartType",
+          "service": "WSearch",
+          "startType": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetServiceStartType",
+          "service": "WSearch",
+          "startType": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetServiceStartType",
+          "service": "WSearch",
+          "startType": "AutomaticDelayed"
+        }
+      ]
+    },
+    {
+      "id": "disable-window-animations",
+      "title": "Turn off window minimize and maximize animations",
+      "explanation": "Turns off window open, close, and minimize animations in Windows visual preferences. This changes a per-user visual preference only and can be undone back to your original setting.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.animate-windows",
+          "value": 0
+        },
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.animate-windows",
+          "value": 1
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.animate-windows",
+          "value": 0
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.animate-windows",
+          "value": 0
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.animate-windows",
+          "value": 0
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.animate-windows",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "reduce-menu-show-delay",
+      "title": "Reduce classic menu show delay to 100 ms",
+      "explanation": "Shortens the delay before cascading menus open from the Windows default of 400 ms to 100 ms. This changes a per-user UI preference only and can be undone.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.menu-show-delay-ms",
+          "value": 100
+        },
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.menu-show-delay-ms",
+          "value": 400
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.menu-show-delay-ms",
+          "value": 100
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.menu-show-delay-ms",
+          "value": 100
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.menu-show-delay-ms",
+          "value": 100
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.menu-show-delay-ms",
+          "value": 400
+        }
+      ]
+    },
+    {
+      "id": "disable-shell-tips-and-suggestions",
+      "title": "Turn off Windows tips and suggestion notifications",
+      "explanation": "Turns off Windows soft-landing tip and suggestion notifications in the current user profile. This does not affect Windows updates or security alerts and can be undone.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "shell.tips-and-suggestions",
+          "value": 0
+        },
+        {
+          "op": "SetRegistryValue",
+          "setting": "shell.tips-and-suggestions",
+          "value": 1
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "shell.tips-and-suggestions",
+          "value": 0
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "shell.tips-and-suggestions",
+          "value": 0
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "shell.tips-and-suggestions",
+          "value": 0
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "shell.tips-and-suggestions",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "disable-spotify-startup",
+      "title": "Stop Spotify from starting with Windows",
+      "explanation": "Disables Spotify automatic startup via Windows StartupApproved. Spotify remains installed and can be opened manually or re-enabled at any time.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Spotify",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Spotify",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Spotify",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Spotify",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Spotify",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Spotify",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-discord-startup",
+      "title": "Stop Discord from starting with Windows",
+      "explanation": "Disables Discord automatic sign-in launch via Windows StartupApproved. Discord stays installed and can be opened whenever you need it.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Discord",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Discord",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Discord",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Discord",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Discord",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Discord",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-steam-startup",
+      "title": "Stop Steam from starting with Windows",
+      "explanation": "Disables Steam client launch at sign-in via Windows StartupApproved. Your games stay installed and Steam opens normally when launched.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Steam",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Steam",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Steam",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Steam",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Steam",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Steam",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-epic-launcher-startup",
+      "title": "Stop Epic Games Launcher from starting with Windows",
+      "explanation": "Disables Epic Games Launcher at sign-in via Windows StartupApproved. Reversible at any time.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "EpicGamesLauncher",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "EpicGamesLauncher",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "EpicGamesLauncher",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "EpicGamesLauncher",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "EpicGamesLauncher",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "EpicGamesLauncher",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-adobe-arm-startup",
+      "title": "Stop Adobe Reader updater from starting with Windows",
+      "explanation": "Disables Adobe ARM startup helper via Windows StartupApproved. You may need to check for Reader updates manually; reversible at any time.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "AdobeARM",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "AdobeARM",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "AdobeARM",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "AdobeARM",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "AdobeARM",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "AdobeARM",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-onedrive-startup",
+      "title": "Stop OneDrive from starting with Windows",
+      "explanation": "Disables Microsoft OneDrive at sign-in via Windows StartupApproved. Cloud sync will pause until you open OneDrive manually; reversible at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "OneDrive",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "OneDrive",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "OneDrive",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "OneDrive",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "OneDrive",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "OneDrive",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-edge-autolaunch-startup",
+      "title": "Stop Microsoft Edge auto-launch at sign-in",
+      "explanation": "Disables Microsoft Edge automatic startup via Windows StartupApproved. Edge remains installed and opens normally when clicked.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "MicrosoftEdgeAutoLaunch",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "MicrosoftEdgeAutoLaunch",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "MicrosoftEdgeAutoLaunch",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "MicrosoftEdgeAutoLaunch",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "MicrosoftEdgeAutoLaunch",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "MicrosoftEdgeAutoLaunch",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-oem-vantage-startup",
+      "title": "Stop Lenovo Vantage helper from starting with Windows",
+      "explanation": "Disables Lenovo Vantage startup entry via Windows StartupApproved. Classified as OEM hardware-function software because it may manage battery charge thresholds or thermal profiles; always requires your OK.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "HardwareFunction",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [
+        "BatteryPresent"
+      ],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "LenovoVantageHelper",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "LenovoVantageHelper",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "LenovoVantageHelper",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "LenovoVantageHelper",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "LenovoVantageHelper",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "LenovoVantageHelper",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-itunes-helper-startup",
+      "title": "Stop iTunes Helper from starting with Windows",
+      "explanation": "Disables the iTunes Helper startup entry via Windows StartupApproved. iTunes stays installed and works as before; it only loses the quick launch when an iPhone or iPod is connected until you open iTunes. Reversible at any time.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "iTunesHelper",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "iTunesHelper",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "iTunesHelper",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "iTunesHelper",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "iTunesHelper",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "iTunesHelper",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-battlenet-startup",
+      "title": "Stop Battle.net from starting with Windows",
+      "explanation": "Disables the Battle.net launcher at sign-in via Windows StartupApproved. Your games stay installed and the launcher opens normally when you start it. Reversible at any time.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Battle.net",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Battle.net",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Battle.net",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Battle.net",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Battle.net",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Battle.net",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-adobe-aam-updater-startup",
+      "title": "Stop the Adobe Application Manager updater from starting with Windows",
+      "explanation": "Disables the Adobe Application Manager update helper at sign-in via Windows StartupApproved. Adobe apps stay installed; check for updates from inside the app. Reversible at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "AdobeAAMUpdater-1.0",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "AdobeAAMUpdater-1.0",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "AdobeAAMUpdater-1.0",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "AdobeAAMUpdater-1.0",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "AdobeAAMUpdater-1.0",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "AdobeAAMUpdater-1.0",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-overwolf-startup",
+      "title": "Stop Overwolf from starting with Windows",
+      "explanation": "Disables the Overwolf in-game app platform at sign-in via Windows StartupApproved. Overwolf and its apps stay installed and start when you open them. Reversible at any time.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Overwolf",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Overwolf",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Overwolf",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Overwolf",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Overwolf",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Overwolf",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-java-update-startup",
+      "title": "Stop the Java update scheduler from starting with Windows",
+      "explanation": "Disables the Java update scheduler at sign-in via Windows StartupApproved. Java stays installed, but it will no longer check for security updates by itself, so update Java manually from time to time. Needs your OK. Reversible at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "SunJavaUpdateSched",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "SunJavaUpdateSched",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "SunJavaUpdateSched",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "SunJavaUpdateSched",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "SunJavaUpdateSched",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "SunJavaUpdateSched",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-dropbox-startup",
+      "title": "Stop Dropbox from starting with Windows",
+      "explanation": "Disables Dropbox at sign-in via Windows StartupApproved. Syncing pauses until you open Dropbox yourself, so recent changes may not reach your other devices in the meantime. Needs your OK. Reversible at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Dropbox",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Dropbox",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Dropbox",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Dropbox",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Dropbox",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "Dropbox",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-webex-startup",
+      "title": "Stop Webex from starting with Windows",
+      "explanation": "Disables the Webex meeting host at sign-in via Windows StartupApproved. Webex stays installed and starts when you open it or join a meeting, but reminders and one-click joins may be slower. Needs your OK. Reversible at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "WebexHost",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "WebexHost",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "WebexHost",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "WebexHost",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "WebexHost",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "WebexHost",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-apple-push-startup",
+      "title": "Stop the Apple push service from starting with Windows",
+      "explanation": "Disables the Apple push helper used by iCloud for Windows via Windows StartupApproved. iCloud notifications and background updates pause until you open an Apple app. Needs your OK. Reversible at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "APSDaemon",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "APSDaemon",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "APSDaemon",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "APSDaemon",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "APSDaemon",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "APSDaemon",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-discovered-startup-item",
+      "title": "Turn off an unknown third-party startup item",
+      "explanation": "Turns off one startup item that Revifox found on this PC but does not recognise. It is explained first, always needs your OK, and is never part of Fix safe issues. Windows and Microsoft items are never offered. You can turn it back on at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "UnknownOem",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "discovered-run-entry",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableStartupEntry",
+          "entry": "discovered-run-entry",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "discovered-run-entry",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "discovered-run-entry",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "discovered-run-entry",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableStartupEntry",
+          "entry": "discovered-run-entry",
+          "state": "Enabled"
+        }
+      ],
+      "targetTemplate": "DiscoveredRunEntry"
+    },
+    {
+      "id": "disable-google-update-core-task",
+      "title": "Disable Google Update Core scheduled task",
+      "explanation": "Disables the recurring third-party Google Update Core scheduled task. Apps still update when launched; reversible at any time.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "GoogleUpdateTaskMachineCore",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableScheduledTask",
+          "task": "GoogleUpdateTaskMachineCore",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "GoogleUpdateTaskMachineCore",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "GoogleUpdateTaskMachineCore",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "GoogleUpdateTaskMachineCore",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "GoogleUpdateTaskMachineCore",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-google-update-ua-task",
+      "title": "Disable Google Update UA scheduled task",
+      "explanation": "Disables the hourly third-party Google Update UA scheduled task. Reversible back to its journalled original state.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "GoogleUpdateTaskMachineUA",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableScheduledTask",
+          "task": "GoogleUpdateTaskMachineUA",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "GoogleUpdateTaskMachineUA",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "GoogleUpdateTaskMachineUA",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "GoogleUpdateTaskMachineUA",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "GoogleUpdateTaskMachineUA",
+          "state": "Enabled"
+        }
+      ]
+    },
+    {
+      "id": "disable-ceip-consolidator-task",
+      "title": "Disable Windows CEIP Consolidator scheduled task",
+      "explanation": "Disables the Windows Customer Experience Improvement Program Consolidator task. This is a Microsoft task so it always requires your OK; reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "Consolidator",
+          "state": "Disabled"
+        },
+        {
+          "op": "DisableScheduledTask",
+          "task": "Consolidator",
+          "state": "Enabled"
+        }
+      ],
+      "detect": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "Consolidator",
+          "state": "Disabled"
+        }
+      ],
+      "apply": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "Consolidator",
+          "state": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "Consolidator",
+          "state": "Disabled"
+        }
+      ],
+      "undo": [
+        {
+          "op": "DisableScheduledTask",
+          "task": "Consolidator",
+          "state": "Enabled"
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "gaming",
+      "tier": "NeedsOk",
+      "title": "Gaming",
+      "explanation": "Settings and launchers that matter while you play: Game Mode on, background capture off, no game launchers at startup, no USB device sleep on wall power. Every item still needs your OK and can be undone one by one.",
+      "entryIds": [
+        "enable-game-mode-auto",
+        "disable-game-capture",
+        "disable-background-game-recording",
+        "disable-game-dvr-capture-hook",
+        "disable-game-bar-startup-tips",
+        "enable-hardware-gpu-scheduling",
+        "disable-ac-usb-selective-suspend",
+        "disable-steam-startup",
+        "disable-epic-launcher-startup",
+        "disable-battlenet-startup",
+        "disable-overwolf-startup"
+      ]
+    },
+    {
+      "id": "laptop-battery",
+      "tier": "NeedsOk",
+      "title": "Laptop battery",
+      "explanation": "Shorter screen and sleep timeouts on battery, USB device power saving and lighter visuals, plus fewer launchers at startup. Every item still needs your OK and can be undone one by one.",
+      "entryIds": [
+        "set-dc-display-timeout-5m",
+        "set-dc-sleep-timeout-15m",
+        "enable-usb-selective-suspend-dc",
+        "disable-transparency-effects",
+        "disable-window-animations",
+        "disable-spotify-startup",
+        "disable-discord-startup",
+        "disable-steam-startup",
+        "disable-epic-launcher-startup",
+        "disable-battlenet-startup"
+      ]
+    },
+    {
+      "id": "work",
+      "tier": "NeedsOk",
+      "title": "Work",
+      "explanation": "Fewer distractions: no tips and suggestions, no game launchers at startup, and a few unused preinstalled apps removed. App removal cannot be undone by Revifox, so every item needs your OK.",
+      "entryIds": [
+        "disable-shell-tips-and-suggestions",
+        "disable-spotify-startup",
+        "disable-steam-startup",
+        "disable-epic-launcher-startup",
+        "disable-battlenet-startup",
+        "remove-solitaire-collection-package",
+        "remove-movies-tv-package",
+        "remove-tips-package",
+        "remove-feedback-hub-package"
+      ]
+    }
+  ]
+}

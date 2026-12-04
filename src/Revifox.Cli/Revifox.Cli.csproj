@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Read-only / dry-run command line (scan, plan, export, import). Security boundary (T18, plan decision A1): NEVER reference Revifox.Engine.Windows or
+    Revifox.Quarantine.Windows, so this program has no real adapter and cannot apply a change. Plans run in-process on the engine's FakeSystemAdapter.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>revifox</AssemblyName>
+    <RootNamespace>Revifox.Cli</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Revifox.Core\Revifox.Core.csproj" />
+    <ProjectReference Include="..\Revifox.Catalog\Revifox.Catalog.csproj" />
+    <ProjectReference Include="..\Revifox.Engine\Revifox.Engine.csproj" />
+    <ProjectReference Include="..\Revifox.Diagnostics\Revifox.Diagnostics.csproj" />
+    <ProjectReference Include="..\Revifox.Storage\Revifox.Storage.csproj" />
+    <ProjectReference Include="..\Revifox.Windows\Revifox.Windows.csproj" />
+    <ProjectReference Include="..\Revifox.Windows.Wmi\Revifox.Windows.Wmi.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Revifox.Cli.Tests" />
+  </ItemGroup>
+
+</Project>

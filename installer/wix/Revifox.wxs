@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Revifox per-machine Windows Installer (WiX Toolset v5); the wizard is in RevifoxUI.wxs.
+  Security & packaging invariants (spec §7, §9, §10, §11, §17, §18; threats T3, T6, T11):
+    - Per-machine install (x64 or ARM64 package, chosen by `wix build -arch`), by default in ProgramFiles64Folder\Revifox. Any chosen folder must be
+      one a standard user can neither change nor replace; setup checks this in the wizard and again in every install, silent ones included.
+    - Monotonic upgrades only: AllowDowngrades="no" prevents downgrade attacks. Keep this UpgradeCode in every release.
+    - ProgramData\Revifox itself: SYSTEM + Admins FullControl, Built-in Users ReadAndExecute; it and its folders must be owned by administrators.
+    - Admin-only ProgramData\Revifox\engine DACL: SYSTEM + Administrators FullControl only (protected, no inheritance).
+    - Shared ProgramData\Revifox\measurements DACL: SYSTEM + Admins FullControl, LOCAL SERVICE Modify, Built-in Users ReadAndExecute only.
+    - ProgramData\Revifox\export DACL (engine results): SYSTEM + Admins FullControl, Built-in Users ReadAndExecute only.
+    - Delayed, low-priority LOCAL SERVICE scheduled task pointing at the watcher in the actual install folder (installed mode).
+    - Explicit opt-in "Revert all changes first" uninstall property (REVERT_ALL_ON_UNINSTALL=1).
+  Public properties: INSTALLFOLDER, STARTMENUSHORTCUT (0 = none), DESKTOPSHORTCUT (1 = add one).
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <Package Name="Revifox"
+           Manufacturer="Revifox"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="E47B5B84-9F1C-4B8F-A76D-32D9B84A7101"
+           Scope="perMachine"
+           InstallerVersion="500"
+           Compressed="yes">
+
+    <!-- Inside the transaction: if the new install fails (a refused folder included), the earlier version is restored. -->
+    <!-- Same numeric version counts as an upgrade (1.1.0-rc.1 -> 1.1.0); RefuseSemVerDowngrade orders those, which Windows Installer cannot. -->
+    <MajorUpgrade AllowDowngrades="no"
+                  AllowSameVersionUpgrades="yes"
+                  Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="A newer version of Revifox is already installed. Downgrades are refused for security." />
+
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <!-- Revifox fox mark: the Apps list (ARPPRODUCTICON) and the shortcuts. -->
+    <Icon Id="RevifoxIcon.ico" SourceFile="$(var.IconFile)" />
+    <Property Id="ARPPRODUCTICON" Value="RevifoxIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <!-- Explicit user-confirmed uninstall revert flag (spec §7: "Revert all changes first"). -->
+    <Property Id="REVERT_ALL_ON_UNINSTALL" Value="0" Secure="yes" />
+
+    <!-- Secure: chosen in the unelevated wizard, used by the elevated install. -->
+    <Property Id="INSTALLFOLDER" Secure="yes" />
+    <Property Id="STARTMENUSHORTCUT" Secure="yes" />
+    <Property Id="DESKTOPSHORTCUT" Secure="yes" />
+
+    <!-- The folder an installed release recorded: kept for upgrade, repair and uninstall unless another one is given. -->
+    <Property Id="PREVINSTALLDIR" Secure="yes">
+      <RegistrySearch Id="RecordedInstallDir" Root="HKLM" Key="SOFTWARE\Revifox" Name="InstallDir" Type="raw" Bitness="always64" />
+    </Property>
+    <Property Id="RevifoxSemVer" Value="$(var.SemVer)" />
+    <Property Id="PREVSEMVER" Secure="yes">
+      <RegistrySearch Id="RecordedSemVer" Root="HKLM" Key="SOFTWARE\Revifox" Name="SemVer" Type="raw" Bitness="always64" />
+    </Property>
+    <SetProperty Id="INSTALLFOLDER" Value="[PREVINSTALLDIR]" After="AppSearch" Sequence="both" Condition="PREVINSTALLDIR AND NOT INSTALLFOLDER" />
+    <SetProperty Id="STARTMENUSHORTCUT" Value="1" Before="CostInitialize" Sequence="both" Condition="NOT STARTMENUSHORTCUT" />
+    <SetProperty Id="DESKTOPSHORTCUT" Value="0" Before="CostInitialize" Sequence="both" Condition="NOT DESKTOPSHORTCUT" />
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" Sequence="execute" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Revifox">
+        <Directory Id="CATALOGDIR" Name="catalog" />
+        <Directory Id="TASKDIR" Name="task" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder" />
+
+    <StandardDirectory Id="CommonAppDataFolder">
+      <Directory Id="REVIFOXDATAROOT" Name="Revifox">
+        <Directory Id="ENGINEDATADIR" Name="engine" />
+        <Directory Id="MEASUREMENTSDATADIR" Name="measurements" />
+        <Directory Id="EXPORTDATADIR" Name="export" />
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="MainFeature" Title="Revifox" Level="1" AllowAbsent="no">
+      <ComponentGroupRef Id="AppPayload" />
+      <ComponentGroupRef Id="EngineHostPayload" />
+      <ComponentGroupRef Id="WatcherPayload" />
+      <ComponentGroupRef Id="CatalogPayload" />
+      <ComponentGroupRef Id="DataDirectories" />
+      <ComponentGroupRef Id="InstallChoices" />
+    </Feature>
+
+    <ComponentGroup Id="AppPayload" Directory="INSTALLFOLDER">
+      <Component Id="RevifoxAppComponent" Guid="417C8FE7-4006-4353-B4BD-CDFBECFE1486">
+        <File Id="RevifoxAppExe" Source="$(var.StageDir)\Revifox.App.exe" KeyPath="yes" />
+        <File Id="RevifoxProbesExe" Source="$(var.StageDir)\Revifox.Probes.exe" />
+      </Component>
+      <Files Include="$(var.StageDir)\**">
+        <Exclude Files="$(var.StageDir)\Revifox.App.exe" />
+        <Exclude Files="$(var.StageDir)\Revifox.Probes.exe" />
+        <Exclude Files="$(var.StageDir)\Revifox.Watcher.exe" />
+        <Exclude Files="$(var.StageDir)\Revifox.Engine.Host.exe" />
+        <Exclude Files="$(var.StageDir)\catalog\**" />
+        <Exclude Files="$(var.StageDir)\task\**" />
+      </Files>
+    </ComponentGroup>
+
+    <ComponentGroup Id="EngineHostPayload" Directory="INSTALLFOLDER">
+      <Component Id="RevifoxEngineHostComponent" Guid="DF23C44D-0CC9-47AA-9E79-43A6F07972AD">
+        <File Id="RevifoxEngineHostExe" Source="$(var.StageDir)\Revifox.Engine.Host.exe" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <ComponentGroup Id="WatcherPayload" Directory="INSTALLFOLDER">
+      <Component Id="RevifoxWatcherComponent" Guid="B4923823-7D81-4406-BD96-6D4C0BDAC03D">
+        <File Id="RevifoxWatcherExe" Source="$(var.StageDir)\Revifox.Watcher.exe" KeyPath="yes" />
+      </Component>
+      <Component Id="WatcherTaskXmlComponent" Directory="TASKDIR" Guid="2B7893A2-C5A1-4125-87E6-FABDED438210">
+        <File Id="WatcherTaskXml" Source="$(var.StageDir)\task\RevifoxWatcherTask.xml" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- catalog\entries (reviewed entries) and, in a release build, catalog\signed (the first signed bundle). -->
+    <ComponentGroup Id="CatalogPayload" Directory="CATALOGDIR">
+      <Files Include="$(var.StageDir)\catalog\**" />
+    </ComponentGroup>
+
+    <ComponentGroup Id="InstallChoices">
+      <!-- The record the app, engine and watcher trust: HKLM, so only administrators can point it elsewhere. -->
+      <Component Id="InstallRecordComponent" Directory="INSTALLFOLDER" Guid="59527FA7-58B2-4137-8EA1-F22311DAABD4">
+        <RegistryValue Root="HKLM" Key="SOFTWARE\Revifox" Name="InstallDir" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+        <RegistryValue Root="HKLM" Key="SOFTWARE\Revifox" Name="SemVer" Type="string" Value="[RevifoxSemVer]" />
+        <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+      </Component>
+      <Component Id="StartMenuShortcutComponent" Directory="ProgramMenuFolder" Guid="AEBCB8D5-FED6-44F2-8F6B-757797BFBA3D" Condition="STARTMENUSHORTCUT&lt;&gt;&quot;0&quot;">
+        <RegistryValue Root="HKLM" Key="SOFTWARE\Revifox" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+        <Shortcut Id="StartMenuShortcut" Name="Revifox" Description="Scan and diagnose Windows PC health"
+                  Target="[#RevifoxAppExe]" WorkingDirectory="INSTALLFOLDER" Icon="RevifoxIcon.ico" />
+      </Component>
+      <Component Id="DesktopShortcutComponent" Directory="DesktopFolder" Guid="23B03A52-CFC4-42B8-8B41-6F1F23C25A6D" Condition="DESKTOPSHORTCUT=&quot;1&quot;">
+        <RegistryValue Root="HKLM" Key="SOFTWARE\Revifox" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+        <Shortcut Id="DesktopShortcut" Name="Revifox" Description="Scan and diagnose Windows PC health"
+                  Target="[#RevifoxAppExe]" WorkingDirectory="INSTALLFOLDER" Icon="RevifoxIcon.ico" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- Protected, non-inheriting NTFS ACLs for ProgramData\Revifox and its folders. SecureDestination refuses one another account owns. -->
+    <ComponentGroup Id="DataDirectories">
+      <!-- The root too: ProgramData lets users create folders and files, so this one must not inherit that. -->
+      <Component Id="DataRootDirAcl" Directory="REVIFOXDATAROOT" Guid="4C2D9E61-7A58-4B3F-9C1E-8D2A6F5B3E90">
+        <CreateFolder>
+          <!-- SDDL equivalent: D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU) -->
+          <PermissionEx Sddl="D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)" />
+        </CreateFolder>
+      </Component>
+      <Component Id="EngineDataDirAcl" Directory="ENGINEDATADIR" Guid="1F68649C-E150-44A2-A1A7-1B5B9A36B604">
+        <CreateFolder>
+          <!-- SDDL equivalent: D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA) -->
+          <PermissionEx Sddl="D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)" />
+        </CreateFolder>
+      </Component>
+      <Component Id="MeasurementsDataDirAcl" Directory="MEASUREMENTSDATADIR" Guid="1F68649C-E150-44A2-A1A7-1B5B9A36B605">
+        <CreateFolder>
+          <!-- SDDL equivalent: D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1301bf;;;LS)(A;OICI;0x1200a9;;;BU) -->
+          <PermissionEx Sddl="D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1301bf;;;LS)(A;OICI;0x1200a9;;;BU)" />
+        </CreateFolder>
+      </Component>
+      <!-- Written only by the elevated engine, so no service account or user can swap a link under it. -->
+      <Component Id="ExportDataDirAcl" Directory="EXPORTDATADIR" Guid="7B0E3F52-9C1A-4D8E-A5F4-2E6C8B9D1A47">
+        <CreateFolder>
+          <!-- SDDL equivalent: D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU) -->
+          <PermissionEx Sddl="D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)" />
+        </CreateFolder>
+      </Component>
+    </ComponentGroup>
+
+    <!-- Destination checks (src/Revifox.SetupActions): one rule, shared with the app and the engine host. -->
+    <Binary Id="SetupActions" SourceFile="$(var.SetupActionsDll)" />
+    <CustomAction Id="CheckDestination" BinaryRef="SetupActions" DllEntry="CheckDestination" Execute="immediate" Return="check" />
+    <CustomAction Id="RequireSafeDestination" BinaryRef="SetupActions" DllEntry="RequireSafeDestination" Execute="immediate" Return="check" />
+    <CustomAction Id="RefuseSemVerDowngrade" BinaryRef="SetupActions" DllEntry="RefuseSemVerDowngrade" Execute="immediate" Return="check" />
+    <CustomAction Id="SecureDestination" BinaryRef="SetupActions" DllEntry="SecureDestination" Execute="deferred" Impersonate="no" Return="check" />
+    <SetProperty Id="SecureDestination" Value="[INSTALLFOLDER]|[PREVINSTALLDIR]" Before="SecureDestination" Sequence="execute" Condition="NOT REMOVE~=&quot;ALL&quot;" />
+
+    <!-- Explicit opt-in "Revert all changes first" on uninstall via packaged Revifox.Engine.Host.exe (spec §7, M7-3). -->
+    <CustomAction Id="RevertAllChangesOnUninstall"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="&quot;[INSTALLFOLDER]Revifox.Engine.Host.exe&quot; --uninstall-revert --apply --user-confirmed"
+                  Execute="deferred"
+                  Impersonate="no"
+                  Return="ignore" />
+
+    <!-- The engine host registers the watcher task for the folder it is in; it refuses to run from an unsafe one, so this also proves the install. -->
+    <CustomAction Id="RegisterWatcherTask"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="&quot;[INSTALLFOLDER]Revifox.Engine.Host.exe&quot; --register-watcher-task"
+                  Execute="deferred"
+                  Impersonate="no"
+                  Return="check" />
+    <CustomAction Id="RollbackWatcherTask"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="&quot;[System64Folder]schtasks.exe&quot; /Delete /TN &quot;\Revifox\RevifoxWatcher&quot; /F"
+                  Execute="rollback"
+                  Impersonate="no"
+                  Return="ignore" />
+    <CustomAction Id="RemoveWatcherTask"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="&quot;[System64Folder]schtasks.exe&quot; /Delete /TN &quot;\Revifox\RevifoxWatcher&quot; /F"
+                  Execute="deferred"
+                  Impersonate="no"
+                  Return="ignore" />
+    <!-- Only the wizard's last page starts it; a silent install shows no page. Explorer starts the app as the signed-in user, never elevated. -->
+    <CustomAction Id="LaunchRevifox"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="&quot;[WindowsFolder]explorer.exe&quot; &quot;[INSTALLFOLDER]Revifox.App.exe&quot;"
+                  Execute="immediate"
+                  Impersonate="yes"
+                  Return="asyncNoWait" />
+
+    <InstallExecuteSequence>
+      <Custom Action="RequireSafeDestination" After="CostFinalize" Condition="NOT REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="RefuseSemVerDowngrade" After="RequireSafeDestination" Condition="NOT REMOVE~=&quot;ALL&quot;" />
+      <!-- After the old version is removed, so a folder it emptied away is created locked again. -->
+      <Custom Action="SecureDestination" After="RemoveExistingProducts" Condition="NOT REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="RevertAllChangesOnUninstall" Before="RemoveRegistryValues" Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE AND REVERT_ALL_ON_UNINSTALL=&quot;1&quot;" />
+      <Custom Action="RemoveWatcherTask" Before="RemoveFiles" Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="RollbackWatcherTask" Before="RegisterWatcherTask" Condition="NOT Installed AND NOT REMOVE" />
+      <!-- L6: run on fresh install, major upgrade, and MSI Repair (REINSTALL) so a deleted watcher task is restored cleanly. -->
+      <Custom Action="RegisterWatcherTask" After="WriteRegistryValues" Condition="(NOT Installed OR REINSTALL) AND NOT REMOVE~=&quot;ALL&quot;" />
+    </InstallExecuteSequence>
+
+    <UIRef Id="RevifoxUI" />
+  </Package>
+</Wix>

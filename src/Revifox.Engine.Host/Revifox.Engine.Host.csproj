@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>Revifox.Engine.Host</AssemblyName>
+    <RootNamespace>Revifox.Engine.Host</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Company>Revifox</Company>
+    <Product>Revifox</Product>
+    <FileDescription>Revifox Elevated Engine &amp; Maintenance Host</FileDescription>
+  </PropertyGroup>
+  <!-- Security boundary (T14): NEVER reference Revifox.Quarantine or Revifox.Quarantine.Windows. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Revifox.Core\Revifox.Core.csproj" />
+    <ProjectReference Include="..\Revifox.Catalog\Revifox.Catalog.csproj" />
+    <ProjectReference Include="..\Revifox.Engine\Revifox.Engine.csproj" />
+    <ProjectReference Include="..\Revifox.Engine.Windows\Revifox.Engine.Windows.csproj" />
+    <ProjectReference Include="..\Revifox.Ipc\Revifox.Ipc.csproj" />
+    <ProjectReference Include="..\Revifox.Updater\Revifox.Updater.csproj" />
+    <ProjectReference Include="..\Revifox.Windows\Revifox.Windows.csproj" />
+  </ItemGroup>
+</Project>

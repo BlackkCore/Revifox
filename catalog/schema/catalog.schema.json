@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://revifox.invalid/schema/catalog.schema.json",
+  "title": "Revifox catalog",
+  "description": "Declarative catalog of fixes. Mirrors Revifox.Catalog.Catalog. Every object forbids additional properties; operations are a closed discriminated set with no string fields other than engine target identifiers. Schema conformance is necessary, not sufficient: CatalogLinter enforces the deny-list, tier rules, allow-listed settings and value ranges.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "minEngineVersion", "version", "entries"],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "minEngineVersion": { "type": "string", "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}(?![\\s\\S])" },
+    "version": { "type": "integer", "minimum": 1 },
+    "entries": { "type": "array", "items": { "$ref": "#/$defs/entry" } },
+    "profiles": { "type": "array", "maxItems": 16, "items": { "$ref": "#/$defs/profile" } }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 64 },
+    "plainText": {
+      "description": "Plain text only (threat model T17): letters, marks, numbers, punctuation, symbols and the plain space, minus the markup characters, invisible filler characters and runs of more than three combining marks; so no control, format (bidi, zero-width), separator, private-use or unassigned characters. The linter is the gate: it also rejects astral characters, which this pattern matches only in ECMA-262 u mode.",
+      "type": "string",
+      "pattern": "^(?!.*\\p{M}{4})(?:(?![<>&`\\u034F\\u115F\\u1160\\u3164\\uFFA0\\u2800\\uFE00-\\uFE0F\\u180B-\\u180D\\u17B4\\u17B5])[\\p{L}\\p{M}\\p{N}\\p{P}\\p{S} ])+(?![\\s\\S])"
+    },
+    "featureVersion": { "type": "string", "pattern": "^(10|11)-[0-9]{2}H[12](?![\\s\\S])" },
+    "targetId": {
+      "description": "Opaque identifier of an item the engine enumerated itself (spec section 9). Letters, digits, '.', '_', '-' only; never a path, URL or command.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])",
+      "maxLength": 128
+    },
+    "tier": { "enum": ["Safe", "NeedsOk"] },
+    "reversibility": { "enum": ["Reversible", "PartlyReversible", "NotReversible"] },
+    "targetPublisher": { "enum": ["ThirdParty", "Microsoft"] },
+    "targetTemplate": { "enum": ["DiscoveredRunEntry"] },
+    "oemRole": { "enum": ["None", "Bloat", "HardwareFunction", "UnknownOem"] },
+    "validationStatus": { "enum": ["Draft", "FakeTested", "DevPcValidated", "BetaValidated", "Released"] },
+    "windowsEdition": { "enum": ["Home", "Pro", "Enterprise", "Education"] },
+    "cpuArchitecture": { "enum": ["X64", "Arm64", "X86"] },
+    "dependencyCheck": { "enum": ["PrintersInstalled", "BluetoothAdapter", "SearchDependents", "BatteryPresent"] },
+    "serviceStartType": { "enum": ["Automatic", "AutomaticDelayed", "Manual", "Disabled"] },
+    "enabledState": { "enum": ["Disabled", "Enabled"] },
+    "regenerableLocation": { "enum": ["TempSystem", "WuDownloadCache", "WindowsErrorReports", "ThumbnailCache", "DeliveryOptimizationCache"] },
+    "powerSettingKey": { "enum": ["ProcessorMinState", "ProcessorMaxState", "DisplayTimeoutSeconds", "SleepTimeoutSeconds", "UsbSelectiveSuspend"] },
+    "powerSource": { "enum": ["Ac", "Dc"] },
+    "dword": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "operationList": { "type": "array", "items": { "$ref": "#/$defs/operation" } },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "explanation", "tier", "reversibility", "targetPublisher", "oemRole", "compatibility", "dependencyChecks", "testedOn", "validation", "operations", "detect", "apply", "verify"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "title": { "allOf": [{ "$ref": "#/$defs/plainText" }], "maxLength": 80 },
+        "explanation": { "allOf": [{ "$ref": "#/$defs/plainText" }], "maxLength": 600 },
+        "tier": { "$ref": "#/$defs/tier" },
+        "reversibility": { "$ref": "#/$defs/reversibility" },
+        "targetPublisher": { "$ref": "#/$defs/targetPublisher" },
+        "oemRole": { "$ref": "#/$defs/oemRole" },
+        "compatibility": { "$ref": "#/$defs/compatibility" },
+        "dependencyChecks": { "type": "array", "items": { "$ref": "#/$defs/dependencyCheck" } },
+        "testedOn": { "type": "array", "items": { "$ref": "#/$defs/testedBuild" } },
+        "validation": { "type": "array", "items": { "$ref": "#/$defs/validationRecord" } },
+        "operations": { "$ref": "#/$defs/operationList" },
+        "detect": { "$ref": "#/$defs/operationList" },
+        "apply": { "$ref": "#/$defs/operationList" },
+        "verify": { "$ref": "#/$defs/operationList" },
+        "undo": { "$ref": "#/$defs/operationList" },
+        "targetTemplate": { "$ref": "#/$defs/targetTemplate" }
+      }
+    },
+    "profile": {
+      "description": "A named bundle of existing entry ids; it carries no operations. The linter checks that every id exists, that a Safe profile lists Safe entries only and that no template entry is listed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "explanation", "tier", "entryIds"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "title": { "allOf": [{ "$ref": "#/$defs/plainText" }], "maxLength": 80 },
+        "explanation": { "allOf": [{ "$ref": "#/$defs/plainText" }], "maxLength": 600 },
+        "tier": { "$ref": "#/$defs/tier" },
+        "entryIds": { "type": "array", "minItems": 1, "maxItems": 64, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["featureVersions", "editions", "architectures"],
+      "properties": {
+        "featureVersions": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/featureVersion" } },
+        "editions": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/windowsEdition" } },
+        "architectures": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/cpuArchitecture" } }
+      }
+    },
+    "testedBuild": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["featureVersion", "build"],
+      "properties": {
+        "featureVersion": { "$ref": "#/$defs/featureVersion" },
+        "build": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "validationRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["featureVersion", "status"],
+      "properties": {
+        "featureVersion": { "$ref": "#/$defs/featureVersion" },
+        "status": { "$ref": "#/$defs/validationStatus" },
+        "editions": { "description": "Editions the validation ran on. The linter requires it (non-empty, a subset of compatibility.editions) for DevPcValidated and above.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/windowsEdition" } }
+      }
+    },
+    "operation": {
+      "description": "Closed set. The discriminator 'op' selects exactly one of seven shapes; nothing else validates.",
+      "oneOf": [
+        { "$ref": "#/$defs/setRegistryValue" },
+        { "$ref": "#/$defs/setServiceStartType" },
+        { "$ref": "#/$defs/disableScheduledTask" },
+        { "$ref": "#/$defs/disableStartupEntry" },
+        { "$ref": "#/$defs/removeAppPackage" },
+        { "$ref": "#/$defs/cleanRegenerableLocation" },
+        { "$ref": "#/$defs/setPowerSetting" }
+      ]
+    },
+    "setRegistryValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "setting", "value"],
+      "properties": {
+        "op": { "const": "SetRegistryValue" },
+        "setting": { "$ref": "#/$defs/targetId" },
+        "value": { "$ref": "#/$defs/dword" }
+      }
+    },
+    "setServiceStartType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "service", "startType"],
+      "properties": {
+        "op": { "const": "SetServiceStartType" },
+        "service": { "$ref": "#/$defs/targetId" },
+        "startType": { "$ref": "#/$defs/serviceStartType" }
+      }
+    },
+    "disableScheduledTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "task", "state"],
+      "properties": {
+        "op": { "const": "DisableScheduledTask" },
+        "task": { "$ref": "#/$defs/targetId" },
+        "state": { "$ref": "#/$defs/enabledState" }
+      }
+    },
+    "disableStartupEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "entry", "state"],
+      "properties": {
+        "op": { "const": "DisableStartupEntry" },
+        "entry": { "$ref": "#/$defs/targetId" },
+        "state": { "$ref": "#/$defs/enabledState" }
+      }
+    },
+    "removeAppPackage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "package"],
+      "properties": {
+        "op": { "const": "RemoveAppPackage" },
+        "package": { "$ref": "#/$defs/targetId" }
+      }
+    },
+    "cleanRegenerableLocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "location"],
+      "properties": {
+        "op": { "const": "CleanRegenerableLocation" },
+        "location": { "$ref": "#/$defs/regenerableLocation" }
+      }
+    },
+    "setPowerSetting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "setting", "source", "value"],
+      "properties": {
+        "op": { "const": "SetPowerSetting" },
+        "setting": { "$ref": "#/$defs/powerSettingKey" },
+        "source": { "$ref": "#/$defs/powerSource" },
+        "value": { "$ref": "#/$defs/dword" }
+      }
+    }
+  }
+}

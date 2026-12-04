@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- Excluded from normal builds: runs only when explicitly invoked with -p:RevifoxSandboxValidation=true. -->
+  <Target Name="RequireSandboxValidationFlag" BeforeTargets="BeforeBuild" Condition="'$(RevifoxSandboxValidation)' != 'true'">
+    <Error Text="Revifox.SandboxTest.Tests requires -p:RevifoxSandboxValidation=true." />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\tools\sandbox-test\Revifox.SandboxTest.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Engine.Windows\Revifox.Engine.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

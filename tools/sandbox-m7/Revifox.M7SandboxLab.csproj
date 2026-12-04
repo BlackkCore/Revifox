@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>Revifox.M7SandboxLab</AssemblyName>
+    <RootNamespace>Revifox.M7SandboxLab</RootNamespace>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <ProjectReference Include="..\..\src\Revifox.Core\Revifox.Core.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Catalog\Revifox.Catalog.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Engine\Revifox.Engine.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Engine.Host\Revifox.Engine.Host.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Engine.Windows\Revifox.Engine.Windows.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Ipc\Revifox.Ipc.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Storage\Revifox.Storage.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Updater\Revifox.Updater.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Windows\Revifox.Windows.csproj" />
+    <ProjectReference Include="..\..\tools\catalog-sign\catalog-sign.csproj" />
+  </ItemGroup>
+</Project>

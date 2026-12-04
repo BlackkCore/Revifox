@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Deliberately NOT IsAotCompatible: System.Management (WMI) fails under Native AOT (gate G3). The watcher must never reference this project. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Revifox.Core\Revifox.Core.csproj" />
+    <Using Include="Revifox.Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Revifox.Windows.Wmi.Tests" />
+    <PackageReference Include="System.Management" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,32 @@
+# Not submitted. InstallerSha256/ProductCode match the locally built signed Revifox-1.0.1-x64.msi (hash and ProductCode are updated after each build); InstallerUrl resolves only once the owner publishes the v1.0.1 GitHub Release with that exact file.
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+
+PackageIdentifier: BlackCore.Revifox
+PackageVersion: 1.0.1
+Platform:
+  - Windows.Desktop
+MinimumOSVersion: 10.0.19041.0
+InstallerType: msi
+Scope: machine
+InstallModes:
+  - interactive
+  - silent
+  - silentWithProgress
+InstallerSwitches:
+  Silent: /qn /norestart
+  SilentWithProgress: /qb /norestart
+  InstallLocation: INSTALLFOLDER="<INSTALLPATH>"
+UpgradeBehavior: install
+AppsAndFeaturesEntries:
+  - DisplayName: Revifox
+    Publisher: Revifox
+    DisplayVersion: 1.0.1
+    UpgradeCode: '{E47B5B84-9F1C-4B8F-A76D-32D9B84A7101}'
+    InstallerType: msi
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/BlackkCore/Revifox/releases/download/v1.0.1/Revifox-1.0.1-x64.msi
+    InstallerSha256: 664F5225271A4C2E38199ECDC3B474AAE1BCA895FE61D5583773E525C704D345
+    ProductCode: '{78F0E70B-1E0F-4D5E-B117-6898D3B9A635}'
+ManifestType: installer
+ManifestVersion: 1.9.0

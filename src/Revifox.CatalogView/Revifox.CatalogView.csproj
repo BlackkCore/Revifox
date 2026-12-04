@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Read-only, non-elevated view of the shipped catalog entries for the app: lints and projects entries to display types. Never applies anything.
+       The app may reference this project (never Revifox.Catalog or Revifox.Engine directly). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Revifox.Core\Revifox.Core.csproj" />
+    <!-- PrivateAssets="compile": Catalog still ships next to the app at run time, but code that references CatalogView cannot compile against Catalog types. -->
+    <ProjectReference Include="..\Revifox.Catalog\Revifox.Catalog.csproj" PrivateAssets="compile" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "minEngineVersion": "1.0.0",
+  "version": 1,
+  "entries": [
+    {
+      "id": "disable-window-animations",
+      "title": "Turn off window minimize and maximize animations",
+      "explanation": "Turns off window open, close, and minimize animations in Windows visual preferences. This changes a per-user visual preference only and can be undone back to your original setting.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [{ "featureVersion": "11-24H2", "build": 26100 }],
+      "validation": [{ "featureVersion": "11-24H2", "status": "DevPcValidated", "editions": ["Enterprise"] }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetRegistryValue", "setting": "visual-effects.animate-windows", "value": 0 },
+        { "op": "SetRegistryValue", "setting": "visual-effects.animate-windows", "value": 1 }
+      ],
+      "detect": [{ "op": "SetRegistryValue", "setting": "visual-effects.animate-windows", "value": 0 }],
+      "apply": [{ "op": "SetRegistryValue", "setting": "visual-effects.animate-windows", "value": 0 }],
+      "verify": [{ "op": "SetRegistryValue", "setting": "visual-effects.animate-windows", "value": 0 }],
+      "undo": [{ "op": "SetRegistryValue", "setting": "visual-effects.animate-windows", "value": 1 }]
+    },
+    {
+      "id": "reduce-menu-show-delay",
+      "title": "Reduce classic menu show delay to 100 ms",
+      "explanation": "Shortens the delay before cascading menus open from the Windows default of 400 ms to 100 ms. This changes a per-user UI preference only and can be undone.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [{ "featureVersion": "11-24H2", "build": 26100 }],
+      "validation": [{ "featureVersion": "11-24H2", "status": "DevPcValidated", "editions": ["Enterprise"] }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetRegistryValue", "setting": "visual-effects.menu-show-delay-ms", "value": 100 },
+        { "op": "SetRegistryValue", "setting": "visual-effects.menu-show-delay-ms", "value": 400 }
+      ],
+      "detect": [{ "op": "SetRegistryValue", "setting": "visual-effects.menu-show-delay-ms", "value": 100 }],
+      "apply": [{ "op": "SetRegistryValue", "setting": "visual-effects.menu-show-delay-ms", "value": 100 }],
+      "verify": [{ "op": "SetRegistryValue", "setting": "visual-effects.menu-show-delay-ms", "value": 100 }],
+      "undo": [{ "op": "SetRegistryValue", "setting": "visual-effects.menu-show-delay-ms", "value": 400 }]
+    },
+    {
+      "id": "disable-shell-tips-and-suggestions",
+      "title": "Turn off Windows tips and suggestion notifications",
+      "explanation": "Turns off Windows soft-landing tip and suggestion notifications in the current user profile. This does not affect Windows updates or security alerts and can be undone.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetRegistryValue", "setting": "shell.tips-and-suggestions", "value": 0 },
+        { "op": "SetRegistryValue", "setting": "shell.tips-and-suggestions", "value": 1 }
+      ],
+      "detect": [{ "op": "SetRegistryValue", "setting": "shell.tips-and-suggestions", "value": 0 }],
+      "apply": [{ "op": "SetRegistryValue", "setting": "shell.tips-and-suggestions", "value": 0 }],
+      "verify": [{ "op": "SetRegistryValue", "setting": "shell.tips-and-suggestions", "value": 0 }],
+      "undo": [{ "op": "SetRegistryValue", "setting": "shell.tips-and-suggestions", "value": 1 }]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+<UserControl x:Class="Revifox.App.Screens.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:d="clr-namespace:Revifox.App.Design"
+             xmlns:sh="clr-namespace:Revifox.App.Shell"
+             xmlns:s="clr-namespace:Revifox.App.Screens"
+             xmlns:tl="clr-namespace:Revifox.App.Timeline"
+             Focusable="False">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel Margin="22,2,22,22" MaxWidth="1180" HorizontalAlignment="Stretch">
+            <TextBlock Text="{d:T NavHome}" Style="{StaticResource Ph.Text.Title}" FontSize="22" FontWeight="Light" AutomationProperties.HeadingLevel="Level1" Margin="0,0,0,12" />
+            <d:StatusBanner Kind="{Binding Banner.Kind}" Prefix="{Binding Banner.Prefix}" Message="{Binding Banner.Message}" Style="{StaticResource Screen.Banner}"
+                            Visibility="{Binding Banner, Converter={x:Static sh:Conv.NotNull}}" />
+
+            <Grid x:Name="Page">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="276" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- How is my PC doing: the score as its six weighted parts, a word for each part, then the scan at the foot of the column. -->
+                <Border x:Name="Summary" Grid.Column="0" Style="{StaticResource Ph.Card}" Padding="18,14,18,16" Margin="0,0,12,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" MinHeight="12" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <d:PartsDial Parts="{Binding Parts}" ScoreText="{Binding ScoreText}" SubText="{Binding ScoreSub}" SpreadText="{Binding ScoreSpread}"
+                                         Summary="{Binding ScoreSummary}" HorizontalAlignment="Center" Width="196" Height="196" />
+                            <TextBlock Text="{Binding Headline}" Style="{StaticResource Ph.Text.Subtitle}" FontSize="19" TextAlignment="Center" Margin="0,2,0,0" AutomationProperties.HeadingLevel="Level2" />
+                            <TextBlock Text="{Binding LastScanText}" Style="{StaticResource Ph.Text.Caption}" TextAlignment="Center" Margin="0,4,0,0" />
+                            <Border BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="0,1,0,0" Margin="0,14,0,0" Padding="0,8,0,0" Visibility="{Binding HasScore, Converter={x:Static sh:Conv.Show}}">
+                                <ItemsControl ItemsSource="{Binding PartRows}" Focusable="False" AutomationProperties.Name="{d:T ScoreDetailsHeading}" />
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2">
+                            <ui:Button Appearance="Primary" Content="{d:T ButtonScan}" Command="{Binding ScanCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" MinHeight="46" FontSize="15" FontWeight="SemiBold" />
+                            <ui:Button Content="{d:T ButtonCancel}" Command="{Binding CancelCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,8,0,0"
+                                       Visibility="{Binding IsScanning, Converter={x:Static sh:Conv.Show}}" />
+                            <TextBlock Text="{Binding ScanStatus}" Style="{StaticResource Ph.Text.BodySecondary}" TextAlignment="Center" Margin="0,8,0,0"
+                                       AutomationProperties.LiveSetting="Polite" Visibility="{Binding ScanStatus, Converter={x:Static sh:Conv.HasText}}" />
+                            <ProgressBar IsIndeterminate="True" Height="4" Margin="0,8,0,0" Visibility="{Binding IsScanning, Converter={x:Static sh:Conv.Show}}" AutomationProperties.Name="{d:T ScanRunning}" />
+                            <ui:Button Content="{d:T ButtonReviewFixes}" Command="{Binding ReviewCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,8,0,0"
+                                       Visibility="{Binding HasScore, Converter={x:Static sh:Conv.Show}}" />
+                            <WrapPanel HorizontalAlignment="Center" Margin="0,12,0,0" Visibility="{Binding HasScore, Converter={x:Static sh:Conv.Show}}">
+                                <ToggleButton Style="{StaticResource Ph.Toggle.Link}" Content="{d:T ButtonScoreDetails}" IsChecked="{Binding IsDetailsOpen, Mode=TwoWay}" Checked="OnDetailsChecked" Margin="0,0,10,0" />
+                                <TextBlock Text="{Binding BasisShort}" Style="{StaticResource Ph.Text.Caption}" VerticalAlignment="Center" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <StackPanel x:Name="Right" Grid.Column="1">
+                    <d:StateMessage Symbol="Search24" Title="{d:T NoScanTitle}" Body="{d:T NoScanBody}" Margin="0,0,0,12" Visibility="{Binding NoData, Converter={x:Static sh:Conv.Show}}" />
+
+                    <!-- What matters most, and what can I do next: the top finding from the same scan, or the plain all-clear statement. -->
+                    <Border x:Name="TopFindingCard" Style="{StaticResource Ph.Card}" Padding="0" MinHeight="206" ClipToBounds="True" Visibility="{Binding HasTopFinding, Converter={x:Static sh:Conv.Show}}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="5" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border>
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="{DynamicResource Ph.Stroke.Strong}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding TopFinding.Severity.Tone}" Value="Caution"><Setter Property="Background" Value="{DynamicResource Ph.Caution}" /></DataTrigger>
+                                            <DataTrigger Binding="{Binding TopFinding.Severity.Tone}" Value="Critical"><Setter Property="Background" Value="{DynamicResource Ph.Critical}" /></DataTrigger>
+                                            <DataTrigger Binding="{Binding TopFinding.Severity.Tone}" Value="Accent"><Setter Property="Background" Value="{DynamicResource Ph.Accent}" /></DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                            </Border>
+                            <Grid Grid.Column="1" Margin="22,16,22,14">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="{d:T HomeMattersTitle}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Caution}" AutomationProperties.HeadingLevel="Level2" />
+                                <WrapPanel Grid.Row="1" Margin="0,9,0,0">
+                                    <d:Chip Spec="{Binding TopFinding.Severity}" Margin="0,0,6,4" />
+                                    <d:Chip Spec="{Binding TopFinding.Actionability}" Margin="0,0,6,4" />
+                                    <d:Chip Spec="{Binding TopFinding.Evidence}" Margin="0,0,6,4" />
+                                    <d:Chip Spec="{Binding TopFinding.Cause}" Margin="0,0,6,4" Visibility="{Binding TopFinding.Cause, Converter={x:Static sh:Conv.NotNull}}" />
+                                </WrapPanel>
+                                <TextBlock Grid.Row="2" Text="{Binding TopFinding.Title}" Style="{StaticResource Ph.Text.Title}" FontSize="29" FontWeight="SemiBold" Margin="0,8,0,0" />
+                                <StackPanel Grid.Row="3">
+                                    <TextBlock Text="{Binding TopFinding.Explanation}" Style="{StaticResource Ph.Text.BodySecondary}" Margin="0,8,0,0" />
+                                    <TextBlock Text="{Binding TopFinding.CauseText}" Style="{StaticResource Ph.Text.Caption}" Margin="0,6,0,0" Visibility="{Binding TopFinding.CauseText, Converter={x:Static sh:Conv.NotNull}}" />
+                                    <ItemsControl ItemsSource="{Binding TopFinding.Facts}" Focusable="False" Margin="0,8,0,0" Visibility="{Binding TopFinding.Facts, Converter={x:Static sh:Conv.NotNull}}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate><TextBlock Text="{Binding}" Style="{StaticResource Ph.Text.Caption}" Margin="0,1" /></DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                                <Border Grid.Row="5" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="0,1,0,0" Margin="0,12,0,0" Padding="0,10,0,0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{d:T HomeNoFixNote}" Style="{StaticResource Ph.Text.BodySecondary}" FontSize="13" VerticalAlignment="Center"
+                                                   Visibility="{Binding TopActionable, Converter={x:Static sh:Conv.Hide}}" />
+                                        <WrapPanel Grid.Column="1" HorizontalAlignment="Right">
+                                            <ui:Button Appearance="Primary" Content="{d:T ButtonReview}" Command="{Binding ReviewCommand}" Visibility="{Binding TopActionable, Converter={x:Static sh:Conv.Show}}" Margin="0,0,8,0" />
+                                            <ui:Button Content="{d:T ButtonAllFindings}" Command="{Binding AllFindingsCommand}" />
+                                        </WrapPanel>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <StackPanel Visibility="{Binding AllClear, Converter={x:Static sh:Conv.Show}}">
+                        <TextBlock Text="{d:T HomeMattersTitle}" Style="{StaticResource Ph.Text.Subtitle}" AutomationProperties.HeadingLevel="Level2" Margin="0,0,0,8" />
+                        <d:StateMessage Symbol="CheckmarkCircle24" Title="{d:T EmptyFindingsTitle}" Body="{d:T HomeClearBody}" />
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding HasLower, Converter={x:Static sh:Conv.Show}}">
+                        <d:ResponsivePanel MinChildWidth="188" Gap="12" Margin="0,12,0,0">
+                            <ContentControl Content="{Binding StartupCard}" Focusable="False" IsTabStop="False" />
+                            <ContentControl Content="{Binding StorageCard}" Focusable="False" IsTabStop="False" />
+                            <ContentControl Content="{Binding MemoryCard}" Focusable="False" IsTabStop="False" />
+                        </d:ResponsivePanel>
+                        <Grid Margin="0,12,0,0" x:Name="Lower">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.6*" />
+                                <ColumnDefinition Width="*" MinWidth="230" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Border x:Name="HistoryCard" Style="{StaticResource Ph.Card}" Margin="0,0,12,0" MinHeight="224">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{d:T HistoryTitle}" Style="{StaticResource Ph.Text.Subtitle}" FontSize="14" VerticalAlignment="Center" />
+                                        <d:Chip Grid.Column="1" Spec="{x:Static d:Specs.Measured}" Visibility="{Binding ShowHistory, Converter={x:Static sh:Conv.Show}}" />
+                                    </Grid>
+                                    <!-- Time series keep their axis direction under RTL (numbers and dates read left to right). -->
+                                    <tl:StartupHistoryChart Grid.Row="1" MinHeight="140" Margin="0,8,0,0" FlowDirection="LeftToRight" Points="{Binding HistoryPoints}" StepTime="{Binding HistoryStepTime}"
+                                                            StepTag="{Binding HistoryStepTag}" Line="{DynamicResource Ph.Accent}" StepBrush="{DynamicResource Ph.Caution}" Ink="{DynamicResource Ph.Text.Tertiary}"
+                                                            GridBrush="{DynamicResource Ph.Stroke.Strong}" AutomationProperties.Name="{d:T ChartName}" AutomationProperties.HelpText="{Binding HistorySummary}"
+                                                            Visibility="{Binding ShowHistory, Converter={x:Static sh:Conv.Show}}" />
+                                    <TextBlock Grid.Row="1" Text="{Binding HistoryMessage}" Style="{StaticResource Ph.Text.BodySecondary}" Margin="0,10,0,0" Visibility="{Binding HasHistoryMessage, Converter={x:Static sh:Conv.Show}}" />
+                                    <WrapPanel Grid.Row="2" Margin="0,6,0,0" Visibility="{Binding HasStep, Converter={x:Static sh:Conv.Show}}">
+                                        <TextBlock Text="{Binding HistoryEarlier}" Style="{StaticResource Ph.Text.Caption}" Margin="0,0,16,0" />
+                                        <TextBlock Text="{Binding HistoryRecent}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Caution}" />
+                                    </WrapPanel>
+                                </Grid>
+                            </Border>
+                            <Border x:Name="CountsCard" Grid.Column="1" Style="{StaticResource Ph.Card}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <ItemsControl ItemsSource="{Binding Counts}" Focusable="False" />
+                                    <Grid Grid.Row="2" Margin="0,8,0,0" Visibility="{Binding GapsNote, Converter={x:Static sh:Conv.HasText}}">
+                                        <!-- Dashed outline = not measured, the same convention as every other data gap. -->
+                                        <Rectangle Stroke="{DynamicResource Ph.Stroke.Strong}" StrokeThickness="1" StrokeDashArray="3 3" RadiusX="8" RadiusY="8" />
+                                        <TextBlock Text="{Binding GapsNote}" Style="{StaticResource Ph.Text.Caption}" Margin="10,8" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- Profiles: shortcuts into Review. Hidden when the signed catalog is not available (there is nothing to offer). -->
+            <StackPanel Margin="0,16,0,0" Visibility="{Binding HasProfiles, Converter={x:Static sh:Conv.Show}}">
+                <TextBlock Text="{d:T ProfilesHeading}" Style="{StaticResource Ph.SectionHeading}" Margin="0,0,0,4" AutomationProperties.HeadingLevel="Level2" />
+                <TextBlock Text="{d:T ProfilesIntro}" Style="{StaticResource Ph.Text.Caption}" Margin="0,0,0,8" />
+                <ItemsControl ItemsSource="{Binding Profiles}" Focusable="False" AutomationProperties.Name="{d:T ProfilesHeading}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><d:ResponsivePanel MinChildWidth="260" Gap="12" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </StackPanel>
+
+            <!-- View score details: every part with its weight and evidence, the reasons for anything not measured, and how to read the dial. -->
+            <Border x:Name="DetailsPanel" Style="{StaticResource Ph.Card}" Margin="0,12,0,0" Visibility="{Binding IsDetailsOpen, Converter={x:Static sh:Conv.Show}}">
+                <StackPanel>
+                    <TextBlock Text="{d:T ScoreDetailsHeading}" Style="{StaticResource Ph.Text.Subtitle}" AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock Text="{d:T ScoreDetailsIntro}" Style="{StaticResource Ph.Text.BodySecondary}" Margin="0,4,0,8" />
+                    <ItemsControl ItemsSource="{Binding Contributions}" Focusable="False" AutomationProperties.Name="{d:T SectionContributions}" />
+                    <StackPanel Visibility="{Binding HasGaps, Converter={x:Static sh:Conv.Show}}">
+                        <TextBlock Text="{d:T SectionGaps}" Style="{StaticResource Ph.SectionHeading}" Margin="0,16,0,8" AutomationProperties.HeadingLevel="Level2" />
+                        <ItemsControl ItemsSource="{Binding Gaps}" Focusable="False" AutomationProperties.Name="{d:T SectionGaps}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>Revifox.SandboxLab</AssemblyName>
+    <RootNamespace>Revifox.SandboxLab</RootNamespace>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Revifox.Core\Revifox.Core.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Catalog\Revifox.Catalog.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Engine\Revifox.Engine.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Engine.Windows\Revifox.Engine.Windows.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Quarantine\Revifox.Quarantine.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Quarantine.Windows\Revifox.Quarantine.Windows.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Windows\Revifox.Windows.csproj" />
+    <!-- [17] live-apply chain: the host's own decision code and the offline signer (throwaway TEST keys only). -->
+    <ProjectReference Include="..\..\src\Revifox.Engine.Host\Revifox.Engine.Host.csproj" />
+    <ProjectReference Include="..\..\tools\catalog-sign\catalog-sign.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\catalog\entries\*.json" Link="catalog\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

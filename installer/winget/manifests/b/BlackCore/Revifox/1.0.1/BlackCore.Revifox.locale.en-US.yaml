@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
+
+PackageIdentifier: BlackCore.Revifox
+PackageVersion: 1.0.1
+PackageLocale: en-US
+Publisher: BlackCore
+PublisherUrl: https://blackkcore.pages.dev/
+PublisherSupportUrl: https://github.com/BlackkCore/Revifox/issues
+Author: Zekky
+PackageName: Revifox
+PackageUrl: https://github.com/BlackkCore/Revifox
+License: GPL-3.0-only
+LicenseUrl: https://www.gnu.org/licenses/gpl-3.0.txt
+Copyright: Copyright (c) BlackCore (Zekky)
+ShortDescription: Safe, transparent, and reversible Windows performance diagnostics and optimization.
+Description: |-
+  Revifox diagnoses why Windows feels slow and offers reviewed, reversible optimizations with exact original-state snapshots and one-click Undo.
+  Every change runs through a signed, elevated engine behind UAC with crash recovery, signed optimization catalogs, and zero telemetry.
+Moniker: revifox
+Tags:
+  - diagnostics
+  - optimization
+  - performance
+  - system
+  - utilities
+  - windows
+ReleaseNotes: |-
+  Revifox 1.0.1 security, reliability, and usability update:
+  - Automatic crash recovery for interrupted operations with UI decision handling
+  - Fixed standard-user over-the-shoulder UAC elevation and hardened IPC engine identity checks
+  - Real journal-backed optimization results and per-fix attribution
+  - Functional Revert Everything flow in Settings with preview and partial-failure reporting
+  - Signed catalog update support, GitHub Releases update checker, battery-enabled watcher, and MSI Repair watcher restoration
+  - Full GPL-3.0-only + Microsoft redistribution license packaging
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0

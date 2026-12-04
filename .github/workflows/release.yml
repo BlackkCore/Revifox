@@ -1,0 +1,100 @@
+name: release
+
+# Builds, tests, signs and timestamps the release on GitHub and leaves it as a DRAFT; a person publishes it.
+# Run it by hand from the Actions tab on main. The version comes from Directory.Build.props, the notes from docs/rc1/RELEASE-NOTES.md.
+# The signing key is two secrets of the protected `release` environment (required reviewer, main only):
+#   SIGNING_PFX_BASE64  the release .pfx, base64
+#   SIGNING_PFX_PASSWORD
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-dotnet@3e891b0cb619bf60e2c25674b222b8940e2c1c25 # v4.1.0
+        with:
+          global-json-file: global.json
+      - run: dotnet restore Revifox.sln --locked-mode
+      - run: dotnet build Revifox.sln -c Release --no-restore -warnaserror
+      - run: dotnet test Revifox.sln -c Release --no-build --filter "Category!=DevPc" --blame-hang --blame-hang-timeout 10m
+
+  draft-release:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@3e891b0cb619bf60e2c25674b222b8940e2c1c25 # v4.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Refuse to replace an existing release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = & .\tools\packaging\product-version.ps1
+          $tags = gh api "repos/$env:GITHUB_REPOSITORY/releases" --paginate --jq '.[].tag_name'
+          if ($LASTEXITCODE -ne 0) { throw 'Could not list releases.' }
+          if (@($tags) -contains "v$version") { throw "A release or draft for v$version already exists. Delete it or raise the version." }
+          "VERSION=$version" >> $env:GITHUB_ENV
+
+      # shortcut: one script builds and signs, so the key file exists while it builds; split build from signing if untrusted build steps ever appear.
+      - name: Build, sign and timestamp
+        shell: pwsh
+        env:
+          SIGNING_PFX_BASE64: ${{ secrets.SIGNING_PFX_BASE64 }}
+          SIGNING_PFX_PASSWORD: ${{ secrets.SIGNING_PFX_PASSWORD }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:SIGNING_PFX_BASE64 -or -not $env:SIGNING_PFX_PASSWORD) { throw 'The release environment is missing SIGNING_PFX_BASE64 or SIGNING_PFX_PASSWORD.' }
+          $pfx = Join-Path $env:RUNNER_TEMP 'signing.pfx'
+          try {
+            [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:SIGNING_PFX_BASE64))
+            [IO.File]::WriteAllText("$pfx.password", $env:SIGNING_PFX_PASSWORD)
+            & .\tools\packaging\build-release.ps1 -PfxPath $pfx -EnableTimestamp
+            $out = ".\artifacts\release\$env:VERSION"
+            $cert = [Security.Cryptography.X509Certificates.X509Certificate2]::new($pfx, $env:SIGNING_PFX_PASSWORD, [Security.Cryptography.X509Certificates.X509KeyStorageFlags]::EphemeralKeySet)
+            [IO.File]::WriteAllBytes((Join-Path (Resolve-Path $out) 'revifox-private-release.cer'), $cert.Export('Cert'))
+          }
+          finally { Remove-Item $pfx, "$pfx.password" -Force -ErrorAction SilentlyContinue }
+
+      - name: Source ZIP and checksums
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & .\tools\packaging\make-source-snapshot.ps1
+          $out = ".\artifacts\release\$env:VERSION"
+          $hash = (Get-FileHash "$out\revifox-private-release.cer" -Algorithm SHA256).Hash.ToLowerInvariant()
+          Add-Content "$out\SHA256SUMS.txt" "$hash  revifox-private-release.cer"
+          foreach ($line in Get-Content "$out\SHA256SUMS.txt") {
+            $h, $name = $line -split '\s+', 2
+            if ((Get-FileHash "$out\$name" -Algorithm SHA256).Hash -ne $h) { throw "Checksum mismatch: $name" }
+          }
+          Get-Content "$out\SHA256SUMS.txt"
+
+      - name: Create the draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $out = ".\artifacts\release\$env:VERSION"
+          $files = "Revifox-$env:VERSION-x64.msi", "Revifox-$env:VERSION-portable-win-x64.zip", "Revifox-$env:VERSION-source.zip", 'SHA256SUMS.txt', 'sbom.json', 'revifox-private-release.cer' | ForEach-Object { "$out\$_" }
+          gh release create "v$env:VERSION" @files --draft --target $env:GITHUB_SHA --title "Revifox $env:VERSION" --notes-file docs\rc1\RELEASE-NOTES.md
+          if ($LASTEXITCODE -ne 0) { throw 'gh release create failed.' }

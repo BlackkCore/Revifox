@@ -1,0 +1,608 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                    xmlns:d="clr-namespace:Revifox.App.Design"
+                    xmlns:tl="clr-namespace:Revifox.App.Timeline">
+
+    <!-- Card surface: stroke-only elevation (no shadow effects: they cost memory and GPU time for no information). -->
+    <Style x:Key="Ph.Card" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Ph.Surface.Card}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Ph.Stroke.Subtle}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource Ph.Radius.Card}" />
+        <Setter Property="Padding" Value="{StaticResource Ph.Pad.Card}" />
+    </Style>
+
+    <Style x:Key="Ph.SectionHeading" TargetType="TextBlock" BasedOn="{StaticResource Ph.Text.Title}">
+        <Setter Property="Margin" Value="0,8,0,0" />
+        <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+    </Style>
+
+    <!-- Interactive controls from WPF-UI get the design-system focus ring. -->
+    <Style TargetType="{x:Type ui:Button}" BasedOn="{StaticResource {x:Type ui:Button}}">
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Ph.FocusVisual}" />
+    </Style>
+    <Style TargetType="{x:Type Expander}" BasedOn="{StaticResource {x:Type Expander}}">
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Ph.FocusVisual}" />
+    </Style>
+
+    <!-- Radio and check boxes are owned by the design system (not WPF-UI's) so every state reads from Ph.* tokens and therefore from the system colours under high contrast. -->
+    <Style TargetType="{x:Type RadioButton}">
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Ph.FocusVisual}" />
+        <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Primary}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="MinHeight" Value="28" />
+        <!-- A radio group is one tab stop (the checked button); the arrow keys move inside it. -->
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="d:RadioNavigation.Enabled" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RadioButton}">
+                    <Grid Background="Transparent" SnapsToDevicePixels="True">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid Width="20" Height="20" VerticalAlignment="Center">
+                            <Ellipse x:Name="Ring" StrokeThickness="2" Stroke="{DynamicResource Ph.Stroke.Strong}" Fill="{DynamicResource Ph.Surface.Card}" />
+                            <Ellipse x:Name="Dot" Width="10" Height="10" Fill="{DynamicResource Ph.Accent}" Visibility="Collapsed" />
+                        </Grid>
+                        <ContentPresenter Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True">
+                            <ContentPresenter.Resources>
+                                <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap" /></Style>
+                            </ContentPresenter.Resources>
+                        </ContentPresenter>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Dot" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Ring" Property="Stroke" Value="{DynamicResource Ph.Accent}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Ring" Property="Stroke" Value="{DynamicResource Ph.Text.Primary}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.55" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="IsTabStop" Value="True" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style TargetType="{x:Type CheckBox}">
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Ph.FocusVisual}" />
+        <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Primary}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type CheckBox}">
+                    <Grid Background="Transparent" SnapsToDevicePixels="True">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="Box" Width="20" Height="20" VerticalAlignment="Top" Margin="0,2,0,0" CornerRadius="4" BorderThickness="2"
+                                BorderBrush="{DynamicResource Ph.Stroke.Strong}" Background="{DynamicResource Ph.Surface.Card}">
+                            <Path x:Name="Tick" Data="M 3.5 8.5 L 7.5 12.5 L 14 4.5" Stroke="{DynamicResource Ph.Text.OnAccent}" StrokeThickness="2"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Visibility="Collapsed" />
+                        </Border>
+                        <ContentPresenter Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True">
+                            <ContentPresenter.Resources>
+                                <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap" /></Style>
+                            </ContentPresenter.Resources>
+                        </ContentPresenter>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Tick" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Box" Property="Background" Value="{DynamicResource Ph.Accent}" />
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Ph.Accent}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Ph.Text.Primary}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.55" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Chip: words + glyph + fill style. Solid = strongest claim, outline = plain statement, dashed = provisional / not directly measured. -->
+    <Style TargetType="{x:Type d:Chip}">
+        <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Primary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Ph.Stroke.Strong}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type d:Chip}">
+                    <Grid SnapsToDevicePixels="True">
+                        <Border x:Name="Box" CornerRadius="4" Padding="6,2" BorderThickness="1"
+                                Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon Symbol="{Binding Spec.Symbol, RelativeSource={RelativeSource TemplatedParent}}"
+                                               FontSize="14" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Spec.Text, RelativeSource={RelativeSource TemplatedParent}}" VerticalAlignment="Center" TextWrapping="NoWrap" />
+                            </StackPanel>
+                        </Border>
+                        <Rectangle x:Name="Dash" Visibility="Collapsed" RadiusX="4" RadiusY="4" StrokeThickness="1" StrokeDashArray="3 2"
+                                   Stroke="{TemplateBinding BorderBrush}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsDashed" Value="True">
+                            <Setter TargetName="Dash" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Box" Property="BorderBrush" Value="Transparent" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type d:StatusBanner}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type d:StatusBanner}">
+                    <Border BorderThickness="1" CornerRadius="4" Padding="12,8"
+                            Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ui:SymbolIcon Symbol="{TemplateBinding Symbol}" FontSize="20" Margin="0,1,10,0" VerticalAlignment="Top"
+                                           Foreground="{TemplateBinding Foreground}" />
+                            <TextBlock Grid.Column="1" TextWrapping="Wrap" Foreground="{DynamicResource Ph.Text.Primary}">
+                                <Run Text="{Binding Prefix, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" FontWeight="SemiBold" />
+                                <Run Text="{Binding Message, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
+                            </TextBlock>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type d:StateMessage}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type d:StateMessage}">
+                    <Border Style="{StaticResource Ph.Card}" Padding="24">
+                        <StackPanel HorizontalAlignment="Center" MaxWidth="440">
+                            <ui:SymbolIcon x:Name="Icon" Symbol="{TemplateBinding Symbol}" FontSize="32" HorizontalAlignment="Center"
+                                           Foreground="{DynamicResource Ph.Positive}" />
+                            <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource Ph.Text.Subtitle}" TextAlignment="Center" Margin="0,8,0,0" />
+                            <TextBlock Text="{TemplateBinding Body}" Style="{StaticResource Ph.Text.BodySecondary}" TextAlignment="Center" Margin="0,4,0,0" />
+                            <ContentPresenter Content="{TemplateBinding Action}" HorizontalAlignment="Center" Margin="0,12,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Kind" Value="Error">
+                            <Setter TargetName="Icon" Property="Foreground" Value="{DynamicResource Ph.Critical}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type d:DataGapRow}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type d:DataGapRow}">
+                    <Grid Margin="0,2">
+                        <Rectangle RadiusX="6" RadiusY="6" StrokeThickness="1" StrokeDashArray="4 3" Stroke="{DynamicResource Ph.Stroke.Strong}" />
+                        <Grid Margin="12,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{TemplateBinding Label}" Style="{StaticResource Ph.Text.Body}" FontWeight="SemiBold" />
+                                <TextBlock Text="{TemplateBinding Reason}" Style="{StaticResource Ph.Text.Caption}" />
+                            </StackPanel>
+                            <d:Chip Grid.Column="1" Spec="{TemplateBinding Chip}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type d:MetricTile}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type d:MetricTile}">
+                    <Border Style="{StaticResource Ph.Card}">
+                        <StackPanel>
+                            <TextBlock Text="{TemplateBinding Label}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" />
+                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                <TextBlock Text="{TemplateBinding Value}" Style="{StaticResource Ph.Text.Value}" />
+                                <TextBlock Text="{TemplateBinding Unit}" Style="{StaticResource Ph.Text.BodySecondary}" VerticalAlignment="Bottom" Margin="6,0,0,5" />
+                            </StackPanel>
+                            <TextBlock x:Name="SpreadText" Text="{TemplateBinding Spread}" Style="{StaticResource Ph.Text.Caption}" />
+                            <d:Chip Spec="{TemplateBinding Evidence}" HorizontalAlignment="Left" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Spread" Value="{x:Null}">
+                            <Setter TargetName="SpreadText" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type d:FindingCard}">
+        <Setter Property="BorderBrush" Value="{DynamicResource Ph.Stroke.Strong}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type d:FindingCard}">
+                    <Border Style="{StaticResource Ph.Card}" Padding="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="6" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <!-- Severity rail: reinforces the severity chip, never replaces it. -->
+                            <Border Background="{TemplateBinding BorderBrush}" CornerRadius="7,0,0,7" />
+                            <StackPanel Grid.Column="1" Margin="16">
+                                <WrapPanel>
+                                    <d:Chip Spec="{TemplateBinding Severity}" Margin="0,0,8,4" />
+                                    <d:Chip Spec="{TemplateBinding Actionability}" Margin="0,0,8,4" />
+                                    <d:Chip Spec="{TemplateBinding Evidence}" Margin="0,0,8,4" />
+                                </WrapPanel>
+                                <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource Ph.Text.Subtitle}" AutomationProperties.HeadingLevel="Level3" />
+                                <TextBlock Text="{TemplateBinding Explanation}" Style="{StaticResource Ph.Text.BodySecondary}" Margin="0,4,0,0" />
+                                <Grid x:Name="CauseLine" Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <d:Chip Spec="{TemplateBinding Cause}" VerticalAlignment="Top" Margin="0,0,8,0" />
+                                    <TextBlock Grid.Column="1" Text="{TemplateBinding CauseText}" Style="{StaticResource Ph.Text.Body}" VerticalAlignment="Top" />
+                                </Grid>
+                                <Expander x:Name="DetailsExpander" Margin="0,8,0,0" Header="{d:T FindingDetails}" Padding="0">
+                                    <ItemsControl ItemsSource="{TemplateBinding Facts}" Margin="0,4,0,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding}" Style="{StaticResource Ph.Text.Caption}" Margin="0,2" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Expander>
+                                <ContentPresenter Content="{TemplateBinding Content}" Margin="0,12,0,0" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Cause" Value="{x:Null}">
+                            <Setter TargetName="CauseLine" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="Facts" Value="{x:Null}">
+                            <Setter TargetName="DetailsExpander" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type d:ComparisonCard}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type d:ComparisonCard}">
+                    <Border Style="{StaticResource Ph.Card}">
+                        <StackPanel>
+                            <TextBlock Text="{TemplateBinding Metric}" Style="{StaticResource Ph.Text.Subtitle}" />
+                            <WrapPanel Margin="0,8,0,0">
+                                <d:Chip Spec="{TemplateBinding Outcome}" Margin="0,0,8,4" />
+                                <d:Chip Spec="{TemplateBinding Confidence}" Margin="0,0,8,4" />
+                                <d:Chip Spec="{TemplateBinding Evidence}" Margin="0,0,8,4" />
+                            </WrapPanel>
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{TemplateBinding BeforeLabel}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{TemplateBinding BeforeValue}" Style="{StaticResource Ph.Text.Value}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{TemplateBinding AfterLabel}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{TemplateBinding AfterValue}" Style="{StaticResource Ph.Text.Value}" />
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock Text="{TemplateBinding DeltaText}" Style="{StaticResource Ph.Text.Body}" FontWeight="SemiBold" Margin="0,8,0,0" />
+                            <TextBlock x:Name="NoteText" Text="{TemplateBinding Note}" Style="{StaticResource Ph.Text.Caption}" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Note" Value="{x:Null}">
+                            <Setter TargetName="NoteText" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type d:ScoreRing}">
+        <Setter Property="Width" Value="190" />
+        <Setter Property="Height" Value="190" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type d:ScoreRing}">
+                    <!-- A gauge is not directional content: it keeps its geometry under RTL. -->
+                    <Grid FlowDirection="LeftToRight">
+                        <d:RingArc Progress="{Binding Progress, RelativeSource={RelativeSource TemplatedParent}}"
+                                   Uncertainty="{TemplateBinding Uncertainty}"
+                                   HasValue="{Binding Score, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static d:NotNullConverter.Instance}}"
+                                   Track="{DynamicResource Ph.Surface.Sunken}" ValueBrush="{DynamicResource Ph.Accent}" Ink="{DynamicResource Ph.Text.Secondary}" />
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="{TemplateBinding ScoreText}" Style="{StaticResource Ph.Text.Display}" HorizontalAlignment="Center" />
+                            <TextBlock Text="{TemplateBinding SubText}" Style="{StaticResource Ph.Text.Caption}" HorizontalAlignment="Center" TextAlignment="Center" MaxWidth="110" />
+                        </StackPanel>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type d:PartsDial}">
+        <Setter Property="Width" Value="196" />
+        <Setter Property="Height" Value="196" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type d:PartsDial}">
+                    <!-- A dial is not directional content: it keeps its geometry under RTL. -->
+                    <Grid FlowDirection="LeftToRight">
+                        <d:PartsArc Parts="{TemplateBinding Parts}" Track="{DynamicResource Ph.Surface.Sunken}" ValueBrush="{DynamicResource Ph.Accent}"
+                                    CautionBrush="{DynamicResource Ph.Caution}" Ink="{DynamicResource Ph.Text.Tertiary}" />
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,6">
+                            <TextBlock Text="{TemplateBinding ScoreText}" Style="{StaticResource Ph.Text.Display}" FontSize="54" FontWeight="Light" HorizontalAlignment="Center" />
+                            <TextBlock Text="{TemplateBinding SubText}" Style="{StaticResource Ph.Text.Caption}" HorizontalAlignment="Center" TextAlignment="Center" MaxWidth="110" />
+                            <TextBlock Text="{TemplateBinding SpreadText}" Style="{StaticResource Ph.Text.Caption}" HorizontalAlignment="Center" FontWeight="SemiBold"
+                                       Visibility="{Binding SpreadText, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static d:HasTextConverter.Instance}}" />
+                        </StackPanel>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Ph.Bar" TargetType="ProgressBar">
+        <Setter Property="Height" Value="8" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Foreground" Value="{DynamicResource Ph.Accent}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid>
+                        <Border x:Name="PART_Track" CornerRadius="4" BorderThickness="1" Background="{DynamicResource Ph.Surface.Sunken}" BorderBrush="{DynamicResource Ph.Stroke.Strong}" />
+                        <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="4" Background="{TemplateBinding Foreground}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Segmented choice (Simple / Advanced): still a radio button (one tab stop per group, arrow keys, spoken as selected); the fill, the border and the bold label all mark the choice. -->
+    <Style x:Key="Ph.Radio.Segment" TargetType="RadioButton" BasedOn="{StaticResource {x:Type RadioButton}}">
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Ph.FocusVisual}" />
+        <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Secondary}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Seg" CornerRadius="6" Padding="10,5" BorderThickness="1" BorderBrush="Transparent" Background="Transparent">
+                        <ContentPresenter HorizontalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" TextElement.FontWeight="{TemplateBinding FontWeight}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Seg" Property="Background" Value="{DynamicResource Ph.Accent.Soft}" />
+                            <Setter TargetName="Seg" Property="BorderBrush" Value="{DynamicResource Ph.Accent}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Primary}" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- A text-and-chevron toggle for "show more" disclosures: the state is announced (toggled), the chevron and the underline on hover are extra. -->
+    <Style x:Key="Ph.Toggle.Link" TargetType="ToggleButton">
+        <Setter Property="Foreground" Value="{DynamicResource Ph.Accent}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Ph.FocusVisual}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <StackPanel Orientation="Horizontal" Background="Transparent">
+                        <TextBlock x:Name="Label" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" FontSize="13" VerticalAlignment="Center" />
+                        <ui:SymbolIcon x:Name="Chevron" Symbol="ChevronDown24" FontSize="14" Margin="4,1,0,0" Foreground="{TemplateBinding Foreground}" />
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="Chevron" Property="Symbol" Value="ChevronUp24" /></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Label" Property="TextDecorations" Value="Underline" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <DataTemplate DataType="{x:Type d:ContributionRow}">
+        <Grid Margin="0,6" AutomationProperties.Name="{Binding AutomationName}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="110" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Name}" Style="{StaticResource Ph.Text.Body}" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="1" Text="{Binding ValueText}" Style="{StaticResource Ph.Text.Body}" Typography.NumeralAlignment="Tabular" />
+                </Grid>
+                <ProgressBar x:Name="Bar" Style="{StaticResource Ph.Bar}" Maximum="100" Value="{Binding Value, Mode=OneWay}" Margin="0,4,0,0" />
+                <TextBlock x:Name="Gap" Text="{Binding GapReason}" Style="{StaticResource Ph.Text.Caption}" Visibility="Collapsed" />
+                <TextBlock Text="{Binding WeightText}" Style="{StaticResource Ph.Text.Caption}" Margin="0,2,0,0" />
+            </StackPanel>
+            <d:Chip Grid.Column="1" Spec="{Binding Evidence}" VerticalAlignment="Top" Margin="12,0,0,0" />
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsMeasured}" Value="False">
+                <Setter TargetName="Bar" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="Gap" Property="Visibility" Value="Visible" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <Style TargetType="{x:Type d:TimelineCard}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type d:TimelineCard}">
+                    <Border Style="{StaticResource Ph.Card}">
+                        <StackPanel>
+                            <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource Ph.Text.Subtitle}" />
+                            <TextBlock Text="{TemplateBinding Summary}" Style="{StaticResource Ph.Text.Caption}" Margin="0,2,0,8" />
+                            <!-- Time series keep their axis direction under RTL (numbers and dates read left to right); the legend below is localised. -->
+                            <tl:BootChart Height="190" Focusable="True" FocusVisualStyle="{StaticResource Ph.FocusVisual}" FlowDirection="LeftToRight"
+                                          Points="{TemplateBinding Points}" MedianSeconds="{TemplateBinding MedianSeconds}" MedianIsPreliminary="{TemplateBinding MedianIsPreliminary}"
+                                          Foreground="{DynamicResource Ph.Text.Primary}" Accent="{DynamicResource Ph.Accent}"
+                                          AutomationProperties.Name="{TemplateBinding ChartName}" AutomationProperties.HelpText="{TemplateBinding Summary}" />
+                            <ItemsControl ItemsSource="{TemplateBinding Rows}" Margin="0,12,0,0" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type d:TimelineRowView}">
+                                        <Grid Margin="0,4" AutomationProperties.Name="{Binding Title}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" MinWidth="76" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding When}" Style="{StaticResource Ph.Text.Caption}" Margin="0,2,12,0" />
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock x:Name="RowText" Style="{StaticResource Ph.Text.Body}">
+                                                    <Run Text="{Binding Kind, Mode=OneWay}" FontWeight="SemiBold" />
+                                                    <Run Text="{Binding Title, Mode=OneWay}" />
+                                                </TextBlock>
+                                                <StackPanel x:Name="CauseLine" Margin="0,4,0,0">
+                                                    <d:Chip Spec="{Binding Cause}" HorizontalAlignment="Left" />
+                                                    <TextBlock Text="{Binding CauseDetail}" Style="{StaticResource Ph.Text.Caption}" Margin="0,2,0,0" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                        <DataTemplate.Triggers>
+                                            <!-- A program or driver name keeps its own Latin digits (a version number is not a quantity of ours). -->
+                                            <DataTrigger Binding="{Binding TitleIsName}" Value="True">
+                                                <Setter TargetName="RowText" Property="NumberSubstitution.Substitution" Value="European" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Cause}" Value="{x:Null}">
+                                                <Setter TargetName="CauseLine" Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock x:Name="FootnoteText" Text="{TemplateBinding Footnote}" Style="{StaticResource Ph.Text.Caption}" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Footnote" Value="{x:Null}">
+                            <Setter TargetName="FootnoteText" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type d:ApprovalChecklist}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type d:ApprovalChecklist}">
+                    <Border Style="{StaticResource Ph.Card}">
+                        <StackPanel>
+                            <TextBlock Text="{TemplateBinding Heading}" Style="{StaticResource Ph.Text.Subtitle}" AutomationProperties.HeadingLevel="Level3" />
+                            <d:StatusBanner Kind="Info" Prefix="{d:T BannerPrefixPreview}" Message="{TemplateBinding Intro}" Margin="0,8,0,8" />
+                            <ItemsControl ItemsSource="{TemplateBinding Items}" Focusable="False">
+                                <!-- Only a grouped source (a CollectionView with group descriptions) shows headings; a plain list does not. -->
+                                <ItemsControl.GroupStyle>
+                                    <GroupStyle>
+                                        <GroupStyle.HeaderTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Name}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" Margin="0,12,0,0" AutomationProperties.HeadingLevel="Level4" />
+                                            </DataTemplate>
+                                        </GroupStyle.HeaderTemplate>
+                                    </GroupStyle>
+                                </ItemsControl.GroupStyle>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type d:ApprovalItem}">
+                                        <Grid Margin="0,6">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" AutomationProperties.Name="{Binding AutomationName}" AutomationProperties.AutomationId="{Binding Id}">
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding Title}" Style="{StaticResource Ph.Text.Body}" FontWeight="SemiBold" NumberSubstitution.Substitution="European" />
+                                                        <TextBlock Text="{Binding Description}" Style="{StaticResource Ph.Text.Caption}" />
+                                                    </StackPanel>
+                                                </CheckBox>
+                                                <WrapPanel Margin="32,4,0,0">
+                                                    <d:Chip Spec="{Binding Reversibility}" Margin="0,0,8,0" />
+                                                    <d:Chip Spec="{Binding Tier}" />
+                                                </WrapPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{TemplateBinding Summary}" Style="{StaticResource Ph.Text.Caption}" Margin="0,8,0,0" />
+                            <ContentPresenter Content="{TemplateBinding Content}" Margin="0,12,0,0" />
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type d:ConflictPanel}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type d:ConflictPanel}">
+                    <Border Style="{StaticResource Ph.Card}" Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Strong}" Padding="20">
+                        <StackPanel MaxWidth="520">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon Symbol="Warning24" FontSize="24" Foreground="{DynamicResource Ph.Caution}" Margin="0,0,10,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource Ph.Text.Title}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock Text="{TemplateBinding Body}" Style="{StaticResource Ph.Text.BodySecondary}" Margin="0,8,0,0" />
+                            <Border Margin="0,12,0,0" Padding="12,8" CornerRadius="4" Background="{DynamicResource Ph.Surface.Sunken}">
+                                <StackPanel>
+                                    <TextBlock Text="{TemplateBinding WeChanged}" Style="{StaticResource Ph.Text.Body}" />
+                                    <TextBlock Text="{TemplateBinding Now}" Style="{StaticResource Ph.Text.Body}" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <ContentPresenter Content="{TemplateBinding Content}" Margin="0,16,0,0" />
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

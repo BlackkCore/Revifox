@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 2,
+  "minEngineVersion": "1.0.0",
+  "version": 1,
+  "entries": [
+    {
+      "id": "set-ac-display-timeout-15m",
+      "title": "Set display turn-off timeout on AC power to 15 minutes",
+      "explanation": "Sets the active power plan display timeout on wall power to 900 seconds so the screen turns off when idle without interrupting active work.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [{ "featureVersion": "11-24H2", "build": 26100 }],
+      "validation": [{ "featureVersion": "11-24H2", "status": "DevPcValidated", "editions": ["Enterprise"] }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetPowerSetting", "setting": "DisplayTimeoutSeconds", "source": "Ac", "value": 900 },
+        { "op": "SetPowerSetting", "setting": "DisplayTimeoutSeconds", "source": "Ac", "value": 600 }
+      ],
+      "detect": [{ "op": "SetPowerSetting", "setting": "DisplayTimeoutSeconds", "source": "Ac", "value": 900 }],
+      "apply": [{ "op": "SetPowerSetting", "setting": "DisplayTimeoutSeconds", "source": "Ac", "value": 900 }],
+      "verify": [{ "op": "SetPowerSetting", "setting": "DisplayTimeoutSeconds", "source": "Ac", "value": 900 }],
+      "undo": [{ "op": "SetPowerSetting", "setting": "DisplayTimeoutSeconds", "source": "Ac", "value": 600 }]
+    },
+    {
+      "id": "set-dc-display-timeout-5m",
+      "title": "Set display turn-off timeout on battery to 5 minutes",
+      "explanation": "Sets the active power plan display timeout on battery power to 300 seconds to reduce screen power draw when unattended.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [{ "featureVersion": "11-24H2", "build": 26100 }],
+      "validation": [{ "featureVersion": "11-24H2", "status": "DevPcValidated", "editions": ["Enterprise"] }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetPowerSetting", "setting": "DisplayTimeoutSeconds", "source": "Dc", "value": 300 },
+        { "op": "SetPowerSetting", "setting": "DisplayTimeoutSeconds", "source": "Dc", "value": 600 }
+      ],
+      "detect": [{ "op": "SetPowerSetting", "setting": "DisplayTimeoutSeconds", "source": "Dc", "value": 300 }],
+      "apply": [{ "op": "SetPowerSetting", "setting": "DisplayTimeoutSeconds", "source": "Dc", "value": 300 }],
+      "verify": [{ "op": "SetPowerSetting", "setting": "DisplayTimeoutSeconds", "source": "Dc", "value": 300 }],
+      "undo": [{ "op": "SetPowerSetting", "setting": "DisplayTimeoutSeconds", "source": "Dc", "value": 600 }]
+    },
+    {
+      "id": "set-ac-sleep-timeout-30m",
+      "title": "Set sleep timeout on AC power to 30 minutes",
+      "explanation": "Sets the active power plan sleep timeout on wall power to 1800 seconds. Reversible back to your journalled original timeout.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [{ "featureVersion": "11-24H2", "build": 26100 }],
+      "validation": [{ "featureVersion": "11-24H2", "status": "DevPcValidated", "editions": ["Enterprise"] }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetPowerSetting", "setting": "SleepTimeoutSeconds", "source": "Ac", "value": 1800 },
+        { "op": "SetPowerSetting", "setting": "SleepTimeoutSeconds", "source": "Ac", "value": 900 }
+      ],
+      "detect": [{ "op": "SetPowerSetting", "setting": "SleepTimeoutSeconds", "source": "Ac", "value": 1800 }],
+      "apply": [{ "op": "SetPowerSetting", "setting": "SleepTimeoutSeconds", "source": "Ac", "value": 1800 }],
+      "verify": [{ "op": "SetPowerSetting", "setting": "SleepTimeoutSeconds", "source": "Ac", "value": 1800 }],
+      "undo": [{ "op": "SetPowerSetting", "setting": "SleepTimeoutSeconds", "source": "Ac", "value": 900 }]
+    },
+    {
+      "id": "set-dc-sleep-timeout-15m",
+      "title": "Set sleep timeout on battery to 15 minutes",
+      "explanation": "Sets the active power plan sleep timeout on battery power to 900 seconds to save battery when idle.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [{ "featureVersion": "11-24H2", "build": 26100 }],
+      "validation": [{ "featureVersion": "11-24H2", "status": "DevPcValidated", "editions": ["Enterprise"] }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetPowerSetting", "setting": "SleepTimeoutSeconds", "source": "Dc", "value": 900 },
+        { "op": "SetPowerSetting", "setting": "SleepTimeoutSeconds", "source": "Dc", "value": 600 }
+      ],
+      "detect": [{ "op": "SetPowerSetting", "setting": "SleepTimeoutSeconds", "source": "Dc", "value": 900 }],
+      "apply": [{ "op": "SetPowerSetting", "setting": "SleepTimeoutSeconds", "source": "Dc", "value": 900 }],
+      "verify": [{ "op": "SetPowerSetting", "setting": "SleepTimeoutSeconds", "source": "Dc", "value": 900 }],
+      "undo": [{ "op": "SetPowerSetting", "setting": "SleepTimeoutSeconds", "source": "Dc", "value": 600 }]
+    },
+    {
+      "id": "enable-usb-selective-suspend-dc",
+      "title": "Enable USB selective suspend on battery",
+      "explanation": "Allows Windows to suspend idle USB ports on battery power to lower background power draw. Fully reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetPowerSetting", "setting": "UsbSelectiveSuspend", "source": "Dc", "value": 1 },
+        { "op": "SetPowerSetting", "setting": "UsbSelectiveSuspend", "source": "Dc", "value": 0 }
+      ],
+      "detect": [{ "op": "SetPowerSetting", "setting": "UsbSelectiveSuspend", "source": "Dc", "value": 1 }],
+      "apply": [{ "op": "SetPowerSetting", "setting": "UsbSelectiveSuspend", "source": "Dc", "value": 1 }],
+      "verify": [{ "op": "SetPowerSetting", "setting": "UsbSelectiveSuspend", "source": "Dc", "value": 1 }],
+      "undo": [{ "op": "SetPowerSetting", "setting": "UsbSelectiveSuspend", "source": "Dc", "value": 0 }]
+    },
+    {
+      "id": "lower-ac-processor-min-state",
+      "title": "Allow CPU idle downclocking on AC power (5 percent min)",
+      "explanation": "Sets minimum processor state on wall power to 5 percent so the CPU can idle cooler and quieter when not under load.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [{ "featureVersion": "11-24H2", "build": 26100 }],
+      "validation": [{ "featureVersion": "11-24H2", "status": "DevPcValidated", "editions": ["Enterprise"] }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetPowerSetting", "setting": "ProcessorMinState", "source": "Ac", "value": 5 },
+        { "op": "SetPowerSetting", "setting": "ProcessorMinState", "source": "Ac", "value": 50 }
+      ],
+      "detect": [{ "op": "SetPowerSetting", "setting": "ProcessorMinState", "source": "Ac", "value": 5 }],
+      "apply": [{ "op": "SetPowerSetting", "setting": "ProcessorMinState", "source": "Ac", "value": 5 }],
+      "verify": [{ "op": "SetPowerSetting", "setting": "ProcessorMinState", "source": "Ac", "value": 5 }],
+      "undo": [{ "op": "SetPowerSetting", "setting": "ProcessorMinState", "source": "Ac", "value": 50 }]
+    }
+  ]
+}
