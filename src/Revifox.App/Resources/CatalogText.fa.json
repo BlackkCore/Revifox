@@ -1,0 +1,592 @@
+{
+  "clean-system-temp": {
+    "en": [
+      "Clean regenerable Windows system temp files",
+      "Deletes unlocked temporary files inside the engine-resolved Windows Temp folder using reparse-point-safe handle deletion. Regenerable data skips quarantine and cannot be undone."
+    ],
+    "fa": [
+      "پاک‌سازی فایل‌های موقت سیستم ویندوز",
+      "فایل‌های موقتِ آزاد (قفل‌نشده) را از پوشهٔ Temp ویندوز، که موتور خودش نشانی آن را مشخص می‌کند، با روشی امن در برابر پیوندهای پوشه (reparse point) حذف می‌کند. این داده‌ها دوباره ساخته می‌شوند، به قرنطینه نمی‌روند و قابل بازگردانی نیستند."
+    ]
+  },
+  "clean-windows-update-cache": {
+    "en": [
+      "Clean Windows Update download cache when idle",
+      "Clears cached Windows Update downloads only when no update or reboot is pending. Regenerable cache files are re-downloaded if needed and cannot be undone."
+    ],
+    "fa": [
+      "پاک‌سازی حافظهٔ دانلود Windows Update در زمان بیکاری",
+      "فایل‌های دانلودشدهٔ Windows Update را فقط وقتی پاک می‌کند که هیچ به‌روزرسانی یا ری‌استارتی در انتظار نباشد. اگر لازم شود دوباره دانلود می‌شوند. این کار قابل بازگردانی نیست."
+    ]
+  },
+  "clean-windows-error-reports": {
+    "en": [
+      "Clean archived Windows Error Reporting logs",
+      "Removes archived crash report files stored by Windows Error Reporting using reparse-point-safe handle deletion. Cannot be undone."
+    ],
+    "fa": [
+      "پاک‌سازی گزارش‌های بایگانی‌شدهٔ خطای ویندوز",
+      "فایل‌های بایگانی‌شدهٔ گزارش خرابی را که Windows Error Reporting ذخیره کرده، با روشی امن در برابر پیوندهای پوشه (reparse point) حذف می‌کند. این کار قابل بازگردانی نیست."
+    ]
+  },
+  "clean-thumbnail-cache": {
+    "en": [
+      "Clean Windows Explorer thumbnail cache",
+      "Clears unlocked Explorer thumbnail cache files in the user profile. Windows rebuilds thumbnails automatically when folders are opened; deletion cannot be undone."
+    ],
+    "fa": [
+      "پاک‌سازی حافظهٔ تصاویر بندانگشتی ویندوز",
+      "فایل‌های آزادِ حافظهٔ تصاویر بندانگشتی Explorer را از پروفایل کاربر پاک می‌کند. ویندوز با باز شدن پوشه‌ها دوباره آن‌ها را می‌سازد. حذف قابل بازگردانی نیست."
+    ]
+  },
+  "clean-delivery-optimization-cache": {
+    "en": [
+      "Clean Windows Delivery Optimization cache",
+      "Deletes cached update peer-delivery files managed by Delivery Optimization using reparse-point-safe handle deletion. Cannot be undone."
+    ],
+    "fa": [
+      "پاک‌سازی حافظهٔ Delivery Optimization ویندوز",
+      "فایل‌های ذخیره‌شدهٔ به‌روزرسانی را که Delivery Optimization برای اشتراک با دستگاه‌های دیگر نگه می‌دارد، با روشی امن در برابر پیوندهای پوشه (reparse point) حذف می‌کند. این کار قابل بازگردانی نیست."
+    ]
+  },
+  "remove-get-help-package": {
+    "en": [
+      "Remove Get Help app",
+      "Uninstalls the preinstalled Get Help app for the current user. Windows troubleshooters keep working. Not reversible by Revifox; reinstallable from Microsoft Store."
+    ],
+    "fa": [
+      "حذف برنامهٔ Get Help",
+      "برنامهٔ از پیش نصب‌شدهٔ Get Help را از حساب فعلی حذف می‌کند. عیب‌یاب‌های ویندوز همچنان کار می‌کنند. Revifox نمی‌تواند آن را برگرداند؛ می‌توانید دوباره از Microsoft Store نصبش کنید."
+    ]
+  },
+  "remove-tips-package": {
+    "en": [
+      "Remove Tips app",
+      "Uninstalls the preinstalled Tips app for the current user. Not reversible by Revifox; reinstallable from Microsoft Store."
+    ],
+    "fa": [
+      "حذف برنامهٔ Tips",
+      "برنامهٔ از پیش نصب‌شدهٔ Tips را از حساب فعلی حذف می‌کند. Revifox نمی‌تواند آن را برگرداند؛ می‌توانید دوباره از Microsoft Store نصبش کنید."
+    ]
+  },
+  "remove-office-hub-package": {
+    "en": [
+      "Remove Microsoft 365 (Office) hub app",
+      "Uninstalls the preinstalled Microsoft 365 (Office) launcher app for the current user. Installed Office programs are not touched. Not reversible by Revifox; reinstallable from Microsoft Store."
+    ],
+    "fa": [
+      "حذف برنامهٔ مرکزی Microsoft 365 (Office)",
+      "برنامهٔ از پیش نصب‌شدهٔ راه‌انداز Microsoft 365 (Office) را از حساب فعلی حذف می‌کند. برنامه‌های Office نصب‌شده دست‌نخورده می‌مانند. Revifox نمی‌تواند آن را برگرداند؛ می‌توانید دوباره از Microsoft Store نصبش کنید."
+    ]
+  },
+  "remove-feedback-hub-package": {
+    "en": [
+      "Remove Feedback Hub app",
+      "Uninstalls the preinstalled Feedback Hub app for the current user. Not reversible by Revifox; reinstallable from Microsoft Store."
+    ],
+    "fa": [
+      "حذف برنامهٔ Feedback Hub",
+      "برنامهٔ از پیش نصب‌شدهٔ Feedback Hub را از حساب فعلی حذف می‌کند. Revifox نمی‌تواند آن را برگرداند؛ می‌توانید دوباره از Microsoft Store نصبش کنید."
+    ]
+  },
+  "disable-downloaded-maps-service": {
+    "en": [
+      "Turn off the Downloaded Maps Manager service",
+      "Sets the Downloaded Maps Manager service (MapsBroker) to Disabled. It only serves the Maps app for offline maps, so apps that use offline maps will not update them. Reversible back to Automatic (Delayed Start)."
+    ],
+    "fa": [
+      "خاموش کردن سرویس Downloaded Maps Manager",
+      "سرویس Downloaded Maps Manager (MapsBroker) را روی «غیرفعال» می‌گذارد. این سرویس فقط برای نقشه‌های آفلاین برنامهٔ Maps است؛ برنامه‌هایی که از نقشهٔ آفلاین استفاده می‌کنند آن را به‌روز نمی‌کنند. می‌توانید آن را به «خودکار (با تأخیر)» برگردانید."
+    ]
+  },
+  "disable-transparency-effects": {
+    "en": [
+      "Turn off Windows transparency effects",
+      "Turns off translucent window and taskbar surfaces in Windows personalization settings. This changes a per-user visual preference only and can be undone back to your original setting."
+    ],
+    "fa": [
+      "خاموش کردن جلوه‌های شفافیت ویندوز",
+      "سطوح نیمه‌شفاف پنجره‌ها و نوار وظیفه را در تنظیمات شخصی‌سازی ویندوز خاموش می‌کند. فقط یک ترجیح ظاهریِ حساب شما تغییر می‌کند و می‌توانید آن را به تنظیم قبلی برگردانید."
+    ]
+  },
+  "enable-game-mode-auto": {
+    "en": [
+      "Enable Windows Game Mode",
+      "Turns on built-in Windows Game Mode so background maintenance yields while games run. Per-user setting and fully reversible."
+    ],
+    "fa": [
+      "روشن کردن Game Mode ویندوز",
+      "Game Mode خود ویندوز را روشن می‌کند تا هنگام بازی، کارهای نگهداری پس‌زمینه کنار بروند. تنظیم حساب شماست و کاملاً قابل بازگردانی است."
+    ]
+  },
+  "disable-game-capture": {
+    "en": [
+      "Turn off Xbox Game Bar game capture",
+      "Turns off Game Bar capture for the current user, so Windows stops preparing screenshots and clips while you play. May reduce background work during games; the size of any change is not measured here. Per-user setting, reversible."
+    ],
+    "fa": [
+      "خاموش کردن ضبط بازی در Xbox Game Bar",
+      "ضبط Game Bar را برای حساب فعلی خاموش می‌کند تا ویندوز هنگام بازی برای عکس و کلیپ آماده نشود. ممکن است کار پس‌زمینه را هنگام بازی کم کند؛ اندازهٔ این تغییر اینجا اندازه‌گیری نشده است. تنظیم حساب شماست و قابل بازگردانی است."
+    ]
+  },
+  "disable-background-game-recording": {
+    "en": [
+      "Turn off background game recording",
+      "Turns off the Record what happened option for the current user, so Windows no longer keeps a rolling recording of your games. Per-user setting, reversible."
+    ],
+    "fa": [
+      "خاموش کردن ضبط پس‌زمینهٔ بازی",
+      "گزینهٔ Record what happened را برای حساب فعلی خاموش می‌کند تا ویندوز دیگر ضبط پیوسته‌ای از بازی‌هایتان نگه ندارد. تنظیم حساب شماست و قابل بازگردانی است."
+    ]
+  },
+  "disable-game-dvr-capture-hook": {
+    "en": [
+      "Turn off the Game DVR capture hook",
+      "Turns off the Game DVR switch in the per-user game configuration, so games are not hooked for capture. You can no longer record clips with Game Bar until it is turned on again. Per-user setting, reversible."
+    ],
+    "fa": [
+      "خاموش کردن اتصال ضبط Game DVR",
+      "کلید Game DVR را در پیکربندی بازیِ حساب شما خاموش می‌کند تا ضبط به بازی‌ها وصل نشود. تا وقتی دوباره روشنش نکنید، نمی‌توانید با Game Bar کلیپ ضبط کنید. تنظیم حساب شماست و قابل بازگردانی است."
+    ]
+  },
+  "disable-game-bar-startup-tips": {
+    "en": [
+      "Turn off the Game Bar startup tips panel",
+      "Stops the Game Bar tips panel from showing when a game starts, for the current user. Game Bar itself keeps working. Per-user setting, reversible."
+    ],
+    "fa": [
+      "خاموش کردن راهنمای شروع Game Bar",
+      "جلوی نمایش پنل راهنمای Game Bar هنگام اجرای بازی را برای حساب فعلی می‌گیرد. خود Game Bar کار می‌کند. تنظیم حساب شماست و قابل بازگردانی است."
+    ]
+  },
+  "enable-hardware-gpu-scheduling": {
+    "en": [
+      "Turn on hardware-accelerated GPU scheduling",
+      "Lets a supported graphics card manage its own memory scheduling. It applies to the whole PC, needs a restart, and only works with a supported GPU and a recent driver; on other hardware it has no effect. Reversible."
+    ],
+    "fa": [
+      "روشن کردن زمان‌بندی سخت‌افزاری GPU (HAGS)",
+      "به کارت گرافیکِ پشتیبانی‌شده اجازه می‌دهد زمان‌بندی حافظهٔ خودش را مدیریت کند. روی کل سیستم اعمال می‌شود، به ری‌استارت نیاز دارد و فقط با GPU پشتیبانی‌شده و درایور جدید کار می‌کند؛ روی سخت‌افزار دیگر اثری ندارد. قابل بازگردانی است."
+    ]
+  },
+  "disable-ac-usb-selective-suspend": {
+    "en": [
+      "Stop Windows suspending idle USB devices on AC power",
+      "Turns off USB selective suspend on wall power so mice, keyboards and controllers are not put to sleep while idle. Uses a little more power; it does not change battery behaviour. Reversible."
+    ],
+    "fa": [
+      "جلوگیری از خواب رفتن دستگاه‌های USB بیکار هنگام اتصال به برق",
+      "قابلیت USB selective suspend را در حالت برق خاموش می‌کند تا ماوس، کیبورد و دستهٔ بازی هنگام بیکاری به خواب نروند. کمی برق بیشتری مصرف می‌شود و رفتار حالت باتری تغییر نمی‌کند. قابل بازگردانی است."
+    ]
+  },
+  "remove-bing-news-package": {
+    "en": [
+      "Remove Microsoft News preinstalled app",
+      "Uninstalls the preinstalled Microsoft News Store app for the current user. Not reversible by Revifox, though you can reinstall it from Microsoft Store."
+    ],
+    "fa": [
+      "حذف برنامهٔ از پیش نصب‌شدهٔ Microsoft News",
+      "برنامهٔ از پیش نصب‌شدهٔ Microsoft News را از حساب فعلی حذف می‌کند. Revifox نمی‌تواند آن را برگرداند؛ می‌توانید دوباره از Microsoft Store نصبش کنید."
+    ]
+  },
+  "remove-bing-weather-package": {
+    "en": [
+      "Remove MSN Weather preinstalled app",
+      "Uninstalls the preinstalled MSN Weather Store app for the current user. Not reversible by Revifox; reinstallable from Microsoft Store."
+    ],
+    "fa": [
+      "حذف برنامهٔ از پیش نصب‌شدهٔ MSN Weather",
+      "برنامهٔ از پیش نصب‌شدهٔ MSN Weather را از حساب فعلی حذف می‌کند. Revifox نمی‌تواند آن را برگرداند؛ می‌توانید دوباره از Microsoft Store نصبش کنید."
+    ]
+  },
+  "remove-clipchamp-package": {
+    "en": [
+      "Remove Clipchamp video editor app",
+      "Uninstalls the preinstalled Clipchamp video editor app for the current user. Not reversible by Revifox; reinstallable from Microsoft Store."
+    ],
+    "fa": [
+      "حذف ویرایشگر ویدیوی Clipchamp",
+      "ویرایشگر ویدیوی از پیش نصب‌شدهٔ Clipchamp را از حساب فعلی حذف می‌کند. Revifox نمی‌تواند آن را برگرداند؛ می‌توانید دوباره از Microsoft Store نصبش کنید."
+    ]
+  },
+  "remove-solitaire-collection-package": {
+    "en": [
+      "Remove Microsoft Solitaire Collection app",
+      "Uninstalls the preinstalled Microsoft Solitaire Collection game app for the current user. Not reversible by Revifox; reinstallable from Microsoft Store."
+    ],
+    "fa": [
+      "حذف بازی Microsoft Solitaire Collection",
+      "بازی از پیش نصب‌شدهٔ Microsoft Solitaire Collection را از حساب فعلی حذف می‌کند. Revifox نمی‌تواند آن را برگرداند؛ می‌توانید دوباره از Microsoft Store نصبش کنید."
+    ]
+  },
+  "remove-mcafee-webadvisor-bloat": {
+    "en": [
+      "Remove McAfee preinstalled OEM promo app",
+      "Uninstalls preinstalled OEM promotional app package for the current user. Classified as OEM bloat; app removal is always NeedsOk and not reversible by Revifox."
+    ],
+    "fa": [
+      "حذف برنامهٔ تبلیغاتی McAfee که سازندهٔ دستگاه نصب کرده",
+      "بستهٔ برنامهٔ تبلیغاتیِ از پیش نصب‌شده توسط سازندهٔ دستگاه (OEM) را از حساب فعلی حذف می‌کند. جزو نرم‌افزارهای اضافهٔ سازنده است. حذف برنامه همیشه به تأیید شما نیاز دارد و Revifox نمی‌تواند آن را برگرداند."
+    ]
+  },
+  "set-ac-display-timeout-15m": {
+    "en": [
+      "Set display turn-off timeout on AC power to 15 minutes",
+      "Sets the active power plan display timeout on wall power to 900 seconds so the screen turns off when idle without interrupting active work."
+    ],
+    "fa": [
+      "خاموش شدن نمایشگر پس از ۱۵ دقیقه هنگام اتصال به برق",
+      "زمان خاموش شدن نمایشگر در طرح توان فعلی را برای حالت برق روی ۹۰۰ ثانیه می‌گذارد تا صفحه هنگام بیکاری خاموش شود و کار در حال انجام قطع نشود."
+    ]
+  },
+  "set-dc-display-timeout-5m": {
+    "en": [
+      "Set display turn-off timeout on battery to 5 minutes",
+      "Sets the active power plan display timeout on battery power to 300 seconds to reduce screen power draw when unattended."
+    ],
+    "fa": [
+      "خاموش شدن نمایشگر پس از ۵ دقیقه روی باتری",
+      "زمان خاموش شدن نمایشگر در طرح توان فعلی را برای حالت باتری روی ۳۰۰ ثانیه می‌گذارد تا وقتی پای سیستم نیستید برق کمتری مصرف شود."
+    ]
+  },
+  "set-ac-sleep-timeout-30m": {
+    "en": [
+      "Set sleep timeout on AC power to 30 minutes",
+      "Sets the active power plan sleep timeout on wall power to 1800 seconds. Reversible back to your journalled original timeout."
+    ],
+    "fa": [
+      "رفتن به حالت Sleep پس از ۳۰ دقیقه هنگام اتصال به برق",
+      "زمان Sleep در طرح توان فعلی را برای حالت برق روی ۱۸۰۰ ثانیه می‌گذارد. می‌توانید آن را به زمان قبلیِ ثبت‌شده برگردانید."
+    ]
+  },
+  "set-dc-sleep-timeout-15m": {
+    "en": [
+      "Set sleep timeout on battery to 15 minutes",
+      "Sets the active power plan sleep timeout on battery power to 900 seconds to save battery when idle."
+    ],
+    "fa": [
+      "رفتن به حالت Sleep پس از ۱۵ دقیقه روی باتری",
+      "زمان Sleep در طرح توان فعلی را برای حالت باتری روی ۹۰۰ ثانیه می‌گذارد تا هنگام بیکاری در باتری صرفه‌جویی شود."
+    ]
+  },
+  "enable-usb-selective-suspend-dc": {
+    "en": [
+      "Enable USB selective suspend on battery",
+      "Allows Windows to suspend idle USB ports on battery power to lower background power draw. Fully reversible."
+    ],
+    "fa": [
+      "روشن کردن USB selective suspend روی باتری",
+      "به ویندوز اجازه می‌دهد درگاه‌های USB بیکار را روی باتری معلق کند تا مصرف پس‌زمینه کم شود. کاملاً قابل بازگردانی است."
+    ]
+  },
+  "lower-ac-processor-min-state": {
+    "en": [
+      "Allow CPU idle downclocking on AC power (5 percent min)",
+      "Sets minimum processor state on wall power to 5 percent so the CPU can idle cooler and quieter when not under load."
+    ],
+    "fa": [
+      "کاهش فرکانس CPU در زمان بیکاری هنگام اتصال به برق (حداقل ۵٪)",
+      "حداقل وضعیت پردازنده را در حالت برق روی ۵٪ می‌گذارد تا CPU وقتی زیر بار نیست خنک‌تر و کم‌صداتر بماند."
+    ]
+  },
+  "profile:gaming": {
+    "en": [
+      "Gaming",
+      "Settings and launchers that matter while you play: Game Mode on, background capture off, no game launchers at startup, no USB device sleep on wall power. Every item still needs your OK and can be undone one by one."
+    ],
+    "fa": [
+      "بازی",
+      "تنظیمات و لانچرهایی که هنگام بازی مهم‌اند: Game Mode روشن، ضبط پس‌زمینه خاموش، بدون لانچر بازی در استارتاپ و بدون خواب رفتن دستگاه‌های USB هنگام اتصال به برق. هر مورد همچنان به تأیید شما نیاز دارد و می‌توانید تک‌تک برگردانید."
+    ]
+  },
+  "profile:laptop-battery": {
+    "en": [
+      "Laptop battery",
+      "Shorter screen and sleep timeouts on battery, USB device power saving and lighter visuals, plus fewer launchers at startup. Every item still needs your OK and can be undone one by one."
+    ],
+    "fa": [
+      "باتری لپ‌تاپ",
+      "زمان کوتاه‌تر برای خاموشی صفحه و Sleep روی باتری، صرفه‌جویی انرژی دستگاه‌های USB، جلوه‌های سبک‌تر و لانچرهای کمتر در استارتاپ. هر مورد همچنان به تأیید شما نیاز دارد و می‌توانید تک‌تک برگردانید."
+    ]
+  },
+  "profile:work": {
+    "en": [
+      "Work",
+      "Fewer distractions: no tips and suggestions, no game launchers at startup, and a few unused preinstalled apps removed. App removal cannot be undone by Revifox, so every item needs your OK."
+    ],
+    "fa": [
+      "کار",
+      "حواس‌پرتی کمتر: بدون نکته‌ها و پیشنهادها، بدون لانچر بازی در استارتاپ و حذف چند برنامهٔ از پیش نصب‌شدهٔ بلااستفاده. Revifox نمی‌تواند برنامهٔ حذف‌شده را برگرداند، برای همین هر مورد به تأیید شما نیاز دارد."
+    ]
+  },
+  "disable-adobe-arm-service": {
+    "en": [
+      "Set Adobe Acrobat Update service to Manual",
+      "Changes AdobeARMservice from Automatic to Manual so it does not run continuously in the background. Warning: Adobe Acrobat and Reader security updates will be delayed until you check manually inside the app. Needs your OK; reversible back to your original start type."
+    ],
+    "fa": [
+      "تغییر سرویس به‌روزرسانی Adobe Acrobat به «دستی»",
+      "سرویس AdobeARMservice را از «خودکار» به «دستی» تغییر می‌دهد تا دائم در پس‌زمینه اجرا نشود. هشدار: به‌روزرسانی‌های امنیتی Adobe Acrobat و Reader تا وقتی خودتان از داخل برنامه بررسی نکنید عقب می‌افتند. به تأیید شما نیاز دارد. می‌توانید آن را به نوع شروع قبلی برگردانید."
+    ]
+  },
+  "disable-print-spooler-no-printers": {
+    "en": [
+      "Disable Print Spooler when no printers are installed",
+      "Disables the Windows Print Spooler service only when dependency checks confirm no printers are installed. Automatically blocked if any printer exists; reversible."
+    ],
+    "fa": [
+      "غیرفعال کردن Print Spooler وقتی چاپگری نصب نیست",
+      "سرویس Print Spooler ویندوز را فقط وقتی غیرفعال می‌کند که بررسی وابستگی‌ها تأیید کند هیچ چاپگری نصب نیست. اگر چاپگری وجود داشته باشد خودکار مسدود می‌شود. قابل بازگردانی است."
+    ]
+  },
+  "disable-bluetooth-support-no-adapter": {
+    "en": [
+      "Disable Bluetooth Support Service when no adapter exists",
+      "Disables the Windows Bluetooth Support Service (bthserv) only when no Bluetooth adapter is detected. Blocked whenever a Bluetooth radio is present; reversible."
+    ],
+    "fa": [
+      "غیرفعال کردن سرویس Bluetooth Support وقتی آداپتوری وجود ندارد",
+      "سرویس Bluetooth Support ویندوز (bthserv) را فقط وقتی غیرفعال می‌کند که هیچ آداپتور بلوتوثی شناسایی نشود. اگر بلوتوث وجود داشته باشد مسدود می‌شود. قابل بازگردانی است."
+    ]
+  },
+  "disable-windows-search-indexing": {
+    "en": [
+      "Disable Windows Search background indexing",
+      "Disables Windows Search (WSearch) to reduce continuous disk indexing load on slow HDD systems when no dependent apps such as Outlook require it. Start menu file search will be slower; reversible."
+    ],
+    "fa": [
+      "غیرفعال کردن نمایه‌سازی پس‌زمینهٔ Windows Search",
+      "سرویس Windows Search (WSearch) را غیرفعال می‌کند تا بار دائمی نمایه‌سازی روی هارددیسک‌های کند کم شود، فقط وقتی برنامه‌ای مثل Outlook به آن نیاز نداشته باشد. جست‌وجوی فایل در منوی Start کندتر می‌شود. قابل بازگردانی است."
+    ]
+  },
+  "disable-window-animations": {
+    "en": [
+      "Turn off window minimize and maximize animations",
+      "Turns off window open, close, and minimize animations in Windows visual preferences. This changes a per-user visual preference only and can be undone back to your original setting."
+    ],
+    "fa": [
+      "خاموش کردن انیمیشن کوچک و بزرگ شدن پنجره‌ها",
+      "انیمیشن باز شدن، بسته شدن و کوچک شدن پنجره‌ها را در تنظیمات ظاهری ویندوز خاموش می‌کند. فقط یک ترجیح ظاهریِ حساب شما تغییر می‌کند و می‌توانید آن را به تنظیم قبلی برگردانید."
+    ]
+  },
+  "reduce-menu-show-delay": {
+    "en": [
+      "Reduce classic menu show delay to 100 ms",
+      "Shortens the delay before cascading menus open from the Windows default of 400 ms to 100 ms. This changes a per-user UI preference only and can be undone."
+    ],
+    "fa": [
+      "کم کردن تأخیر باز شدن منوهای کلاسیک به ۱۰۰ میلی‌ثانیه",
+      "تأخیر پیش از باز شدن زیرمنوها را از مقدار پیش‌فرض ۴۰۰ میلی‌ثانیهٔ ویندوز به ۱۰۰ میلی‌ثانیه کم می‌کند. فقط یک ترجیح رابط کاربریِ حساب شما تغییر می‌کند و قابل بازگردانی است."
+    ]
+  },
+  "disable-shell-tips-and-suggestions": {
+    "en": [
+      "Turn off Windows tips and suggestion notifications",
+      "Turns off Windows soft-landing tip and suggestion notifications in the current user profile. This does not affect Windows updates or security alerts and can be undone."
+    ],
+    "fa": [
+      "خاموش کردن اعلان نکته‌ها و پیشنهادهای ویندوز",
+      "اعلان‌های نکته و پیشنهاد ویندوز را در پروفایل فعلی خاموش می‌کند. روی به‌روزرسانی‌های ویندوز و هشدارهای امنیتی اثری ندارد و قابل بازگردانی است."
+    ]
+  },
+  "disable-spotify-startup": {
+    "en": [
+      "Stop Spotify from starting with Windows",
+      "Disables Spotify automatic startup via Windows StartupApproved. Spotify remains installed and can be opened manually or re-enabled at any time."
+    ],
+    "fa": [
+      "جلوگیری از اجرای Spotify همراه ویندوز",
+      "اجرای خودکار Spotify را از طریق StartupApproved ویندوز غیرفعال می‌کند. Spotify نصب می‌ماند و می‌توانید خودتان بازش کنید یا هر زمان دوباره فعالش کنید."
+    ]
+  },
+  "disable-discord-startup": {
+    "en": [
+      "Stop Discord from starting with Windows",
+      "Disables Discord automatic sign-in launch via Windows StartupApproved. Discord stays installed and can be opened whenever you need it."
+    ],
+    "fa": [
+      "جلوگیری از اجرای Discord همراه ویندوز",
+      "اجرای خودکار Discord هنگام ورود را از طریق StartupApproved ویندوز غیرفعال می‌کند. Discord نصب می‌ماند و هر وقت بخواهید می‌توانید بازش کنید."
+    ]
+  },
+  "disable-steam-startup": {
+    "en": [
+      "Stop Steam from starting with Windows",
+      "Disables Steam client launch at sign-in via Windows StartupApproved. Your games stay installed and Steam opens normally when launched."
+    ],
+    "fa": [
+      "جلوگیری از اجرای Steam همراه ویندوز",
+      "اجرای Steam هنگام ورود را از طریق StartupApproved ویندوز غیرفعال می‌کند. بازی‌هایتان نصب می‌مانند و Steam با اجرای خودتان عادی باز می‌شود."
+    ]
+  },
+  "disable-epic-launcher-startup": {
+    "en": [
+      "Stop Epic Games Launcher from starting with Windows",
+      "Disables Epic Games Launcher at sign-in via Windows StartupApproved. Reversible at any time."
+    ],
+    "fa": [
+      "جلوگیری از اجرای Epic Games Launcher همراه ویندوز",
+      "اجرای Epic Games Launcher هنگام ورود را از طریق StartupApproved ویندوز غیرفعال می‌کند. هر زمان خواستید می‌توانید آن را برگردانید."
+    ]
+  },
+  "disable-adobe-arm-startup": {
+    "en": [
+      "Stop Adobe Reader updater from starting with Windows",
+      "Disables Adobe ARM startup helper via Windows StartupApproved. Warning: Adobe Reader will no longer check for security updates automatically at sign-in; check manually inside the app. Needs your OK; reversible at any time."
+    ],
+    "fa": [
+      "جلوگیری از اجرای به‌روزرسان Adobe Reader همراه ویندوز",
+      "ابزار شروع Adobe ARM را از طریق StartupApproved ویندوز غیرفعال می‌کند. هشدار: Adobe Reader دیگر هنگام ورود به‌روزرسانی امنیتی را خودکار بررسی نمی‌کند؛ از داخل برنامه خودتان بررسی کنید. به تأیید شما نیاز دارد. هر زمان خواستید می‌توانید آن را برگردانید."
+    ]
+  },
+  "disable-onedrive-startup": {
+    "en": [
+      "Stop OneDrive from starting with Windows",
+      "Disables Microsoft OneDrive at sign-in via Windows StartupApproved. Cloud sync will pause until you open OneDrive manually; reversible at any time."
+    ],
+    "fa": [
+      "جلوگیری از اجرای OneDrive همراه ویندوز",
+      "اجرای Microsoft OneDrive هنگام ورود را از طریق StartupApproved ویندوز غیرفعال می‌کند. تا خودتان OneDrive را باز نکنید همگام‌سازی ابری متوقف می‌ماند. هر زمان خواستید می‌توانید آن را برگردانید."
+    ]
+  },
+  "disable-edge-autolaunch-startup": {
+    "en": [
+      "Stop Microsoft Edge auto-launch at sign-in",
+      "Disables Microsoft Edge automatic startup via Windows StartupApproved. Edge remains installed and opens normally when clicked."
+    ],
+    "fa": [
+      "جلوگیری از اجرای خودکار Microsoft Edge هنگام ورود",
+      "اجرای خودکار Microsoft Edge را از طریق StartupApproved ویندوز غیرفعال می‌کند. Edge نصب می‌ماند و با کلیک خودتان عادی باز می‌شود."
+    ]
+  },
+  "disable-oem-vantage-startup": {
+    "en": [
+      "Stop Lenovo Vantage helper from starting with Windows",
+      "Disables Lenovo Vantage startup entry via Windows StartupApproved. Classified as OEM hardware-function software because it may manage battery charge thresholds or thermal profiles; always requires your OK."
+    ],
+    "fa": [
+      "جلوگیری از اجرای ابزار Lenovo Vantage همراه ویندوز",
+      "مورد استارتاپ Lenovo Vantage را از طریق StartupApproved ویندوز غیرفعال می‌کند. این نرم‌افزار سازندهٔ دستگاه به سخت‌افزار مربوط است، چون ممکن است حد شارژ باتری یا پروفایل دمایی را مدیریت کند. همیشه به تأیید شما نیاز دارد."
+    ]
+  },
+  "disable-itunes-helper-startup": {
+    "en": [
+      "Stop iTunes Helper from starting with Windows",
+      "Disables the iTunes Helper startup entry via Windows StartupApproved. iTunes stays installed and works as before; it only loses the quick launch when an iPhone or iPod is connected until you open iTunes. Reversible at any time."
+    ],
+    "fa": [
+      "جلوگیری از اجرای iTunes Helper همراه ویندوز",
+      "مورد استارتاپ iTunes Helper را از طریق StartupApproved ویندوز غیرفعال می‌کند. iTunes نصب می‌ماند و مثل قبل کار می‌کند؛ فقط با وصل کردن iPhone یا iPod دیگر خودکار باز نمی‌شود تا خودتان iTunes را اجرا کنید. هر زمان خواستید می‌توانید آن را برگردانید."
+    ]
+  },
+  "disable-battlenet-startup": {
+    "en": [
+      "Stop Battle.net from starting with Windows",
+      "Disables the Battle.net launcher at sign-in via Windows StartupApproved. Your games stay installed and the launcher opens normally when you start it. Reversible at any time."
+    ],
+    "fa": [
+      "جلوگیری از اجرای Battle.net همراه ویندوز",
+      "اجرای لانچر Battle.net هنگام ورود را از طریق StartupApproved ویندوز غیرفعال می‌کند. بازی‌هایتان نصب می‌مانند و لانچر با اجرای خودتان عادی باز می‌شود. هر زمان خواستید می‌توانید آن را برگردانید."
+    ]
+  },
+  "disable-adobe-aam-updater-startup": {
+    "en": [
+      "Stop the Adobe Application Manager updater from starting with Windows",
+      "Disables the Adobe Application Manager update helper at sign-in via Windows StartupApproved. Adobe apps stay installed; check for updates from inside the app. Reversible at any time."
+    ],
+    "fa": [
+      "جلوگیری از اجرای به‌روزرسان Adobe Application Manager همراه ویندوز",
+      "ابزار به‌روزرسانی Adobe Application Manager را هنگام ورود از طریق StartupApproved ویندوز غیرفعال می‌کند. برنامه‌های Adobe نصب می‌مانند؛ به‌روزرسانی را از داخل برنامه بررسی کنید. هر زمان خواستید می‌توانید آن را برگردانید."
+    ]
+  },
+  "disable-overwolf-startup": {
+    "en": [
+      "Stop Overwolf from starting with Windows",
+      "Disables the Overwolf in-game app platform at sign-in via Windows StartupApproved. Overwolf and its apps stay installed and start when you open them. Reversible at any time."
+    ],
+    "fa": [
+      "جلوگیری از اجرای Overwolf همراه ویندوز",
+      "اجرای Overwolf هنگام ورود را از طریق StartupApproved ویندوز غیرفعال می‌کند. Overwolf و برنامه‌هایش نصب می‌مانند و با باز کردن خودتان اجرا می‌شوند. هر زمان خواستید می‌توانید آن را برگردانید."
+    ]
+  },
+  "disable-java-update-startup": {
+    "en": [
+      "Stop the Java update scheduler from starting with Windows",
+      "Disables the Java update scheduler at sign-in via Windows StartupApproved. Java stays installed, but it will no longer check for security updates by itself, so update Java manually from time to time. Needs your OK. Reversible at any time."
+    ],
+    "fa": [
+      "جلوگیری از اجرای زمان‌بند به‌روزرسانی Java همراه ویندوز",
+      "زمان‌بند به‌روزرسانی Java را هنگام ورود از طریق StartupApproved ویندوز غیرفعال می‌کند. Java نصب می‌ماند، اما دیگر خودش به‌روزرسانی امنیتی را بررسی نمی‌کند؛ هر از گاهی Java را دستی به‌روز کنید. به تأیید شما نیاز دارد. هر زمان خواستید می‌توانید آن را برگردانید."
+    ]
+  },
+  "disable-dropbox-startup": {
+    "en": [
+      "Stop Dropbox from starting with Windows",
+      "Disables Dropbox at sign-in via Windows StartupApproved. Syncing pauses until you open Dropbox yourself, so recent changes may not reach your other devices in the meantime. Needs your OK. Reversible at any time."
+    ],
+    "fa": [
+      "جلوگیری از اجرای Dropbox همراه ویندوز",
+      "اجرای Dropbox هنگام ورود را از طریق StartupApproved ویندوز غیرفعال می‌کند. تا خودتان Dropbox را باز نکنید همگام‌سازی متوقف می‌ماند و ممکن است تغییرات اخیر در این فاصله به دستگاه‌های دیگرتان نرسد. به تأیید شما نیاز دارد. هر زمان خواستید می‌توانید آن را برگردانید."
+    ]
+  },
+  "disable-webex-startup": {
+    "en": [
+      "Stop Webex from starting with Windows",
+      "Disables the Webex meeting host at sign-in via Windows StartupApproved. Webex stays installed and starts when you open it or join a meeting, but reminders and one-click joins may be slower. Needs your OK. Reversible at any time."
+    ],
+    "fa": [
+      "جلوگیری از اجرای Webex همراه ویندوز",
+      "اجرای میزبان جلسهٔ Webex هنگام ورود را از طریق StartupApproved ویندوز غیرفعال می‌کند. Webex نصب می‌ماند و با باز کردن آن یا پیوستن به جلسه اجرا می‌شود، اما ممکن است یادآورها و پیوستن با یک کلیک کندتر شوند. به تأیید شما نیاز دارد. هر زمان خواستید می‌توانید آن را برگردانید."
+    ]
+  },
+  "disable-apple-push-startup": {
+    "en": [
+      "Stop the Apple push service from starting with Windows",
+      "Disables the Apple push helper used by iCloud for Windows via Windows StartupApproved. iCloud notifications and background updates pause until you open an Apple app. Needs your OK. Reversible at any time."
+    ],
+    "fa": [
+      "جلوگیری از اجرای سرویس اعلان Apple همراه ویندوز",
+      "ابزار اعلان Apple را که iCloud for Windows از آن استفاده می‌کند، از طریق StartupApproved ویندوز غیرفعال می‌کند. تا یک برنامهٔ Apple را باز نکنید، اعلان‌ها و به‌روزرسانی‌های پس‌زمینهٔ iCloud متوقف می‌مانند. به تأیید شما نیاز دارد. هر زمان خواستید می‌توانید آن را برگردانید."
+    ]
+  },
+  "disable-discovered-startup-item": {
+    "en": [
+      "Turn off an unknown third-party startup item",
+      "Turns off one startup item that Revifox found on this PC but does not recognise. It is explained first, always needs your OK, and is never part of Fix safe issues. Windows and Microsoft items are never offered. You can turn it back on at any time."
+    ],
+    "fa": [
+      "خاموش کردن یک مورد استارتاپ ناشناخته از شرکت‌های دیگر",
+      "یک مورد استارتاپ را که Revifox روی این سیستم پیدا کرده اما نمی‌شناسد خاموش می‌کند. اول توضیح داده می‌شود، همیشه به تأیید شما نیاز دارد و هیچ‌وقت جزو اصلاح‌های امن نیست. موارد ویندوز و مایکروسافت هرگز پیشنهاد نمی‌شوند. هر زمان خواستید می‌توانید دوباره روشنش کنید."
+    ]
+  },
+  "disable-ceip-consolidator-task": {
+    "en": [
+      "Disable Windows CEIP Consolidator scheduled task",
+      "Disables the Windows Customer Experience Improvement Program Consolidator task. This is a Microsoft task so it always requires your OK; reversible."
+    ],
+    "fa": [
+      "غیرفعال کردن وظیفهٔ زمان‌بندی‌شدهٔ CEIP Consolidator",
+      "وظیفهٔ Consolidator از برنامهٔ بهبود تجربهٔ کاربری ویندوز (CEIP) را غیرفعال می‌کند. چون وظیفهٔ خود مایکروسافت است، همیشه به تأیید شما نیاز دارد. قابل بازگردانی است."
+    ]
+  },
+  "run-selected-game-on-high-performance-gpu": {
+    "en": [
+      "Run a game you choose on the high-performance graphics card",
+      "Tells Windows to run one game you pick on the high-performance graphics card. You choose the .exe file; Revifox shows its exact path and whether it is signed before anything changes. Only your own account is changed, and only that one program. It always needs your OK and can be undone exactly."
+    ],
+    "fa": [
+      "اجرای بازی انتخابی روی کارت گرافیک پرقدرت",
+      "به ویندوز می‌گوید یک بازی را که خودتان انتخاب می‌کنید روی کارت گرافیک پرقدرت اجرا کند. فایل .exe را شما انتخاب می‌کنید؛ Revifox پیش از هر تغییر، مسیر دقیق آن و امضادار بودنش را نشان می‌دهد. فقط حساب کاربری خودتان و فقط همان یک برنامه تغییر می‌کند. همیشه به تأیید شما نیاز دارد و دقیقاً قابل برگشت است."
+    ]
+  },
+  "run-selected-game-on-power-saving-gpu": {
+    "en": [
+      "Run a game you choose on the power-saving graphics card",
+      "Tells Windows to run one game you pick on the power-saving graphics card to save battery and heat. You choose the .exe file; Revifox shows its exact path and whether it is signed before anything changes. Only your own account is changed, and only that one program. It always needs your OK and can be undone exactly."
+    ],
+    "fa": [
+      "اجرای بازی انتخابی روی کارت گرافیک کم‌مصرف",
+      "به ویندوز می‌گوید یک بازی را که خودتان انتخاب می‌کنید برای صرفه‌جویی در باتری و کاهش گرما روی کارت گرافیک کم‌مصرف اجرا کند. فایل .exe را شما انتخاب می‌کنید؛ Revifox پیش از هر تغییر، مسیر دقیق آن و امضادار بودنش را نشان می‌دهد. فقط حساب کاربری خودتان و فقط همان یک برنامه تغییر می‌کند. همیشه به تأیید شما نیاز دارد و دقیقاً قابل برگشت است."
+    ]
+  }
+}

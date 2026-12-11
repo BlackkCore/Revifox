@@ -1,0 +1,1413 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>Revifox</value></data>
+  <data name="Heading" xml:space="preserve"><value>Boot time</value></data>
+  <data name="NoWatcherRunYet" xml:space="preserve"><value>No measurements yet. Run the watcher once.</value></data>
+  <data name="NeedsAdminRun" xml:space="preserve"><value>Boot history needs one administrator run of the watcher, because Windows only lets administrators read this log. The install guide shows how.</value></data>
+  <data name="NotEnoughData" xml:space="preserve"><value>Not enough full restarts recorded yet.</value></data>
+  <data name="DatabaseError" xml:space="preserve"><value>Could not read the measurement database.</value></data>
+  <data name="MedianLabel" xml:space="preserve"><value>Median</value></data>
+  <data name="MedianPreliminaryLabel" xml:space="preserve"><value>Median (preliminary)</value></data>
+  <data name="SecondsFormat" xml:space="preserve"><value>{0} s</value></data>
+  <data name="ChartName" xml:space="preserve"><value>Boot time per full restart, in seconds</value></data>
+  <data name="ChartSummaryOne" xml:space="preserve"><value>1 restart, {0}. {1}: {2}.</value></data>
+  <data name="ChartSummaryMany" xml:space="preserve"><value>{0} restarts, shortest {1}, longest {2}. {3}: {4}.</value></data>
+  <data name="LogUnavailable" xml:space="preserve"><value>Windows' boot-performance log is not available on this PC (it may be disabled).</value></data>
+  <data name="BannerPrefix" xml:space="preserve"><value>Note:</value></data>
+  <data name="BannerBootLogDenied" xml:space="preserve"><value>The last watcher run could not read the boot log. Run the watcher once as administrator to refresh; the install guide shows how.</value></data>
+  <data name="BannerBootLogUnavailable" xml:space="preserve"><value>The Windows boot-performance log was not available on the last watcher run.</value></data>
+  <data name="BannerInterrupted" xml:space="preserve"><value>The last watcher run did not finish, so some measurements may be missing. It will complete on its next run.</value></data>
+  <data name="EventsHeading" xml:space="preserve"><value>Timeline</value></data>
+  <data name="EventsListName" xml:space="preserve"><value>Timeline events, newest first</value></data>
+  <data name="EventsFootnote" xml:space="preserve"><value>New startup items and configuration changes are only recorded from the day the watcher was installed; earlier ones cannot be shown. Software installs from before that day appear only when Windows logged them.</value></data>
+  <data name="KindWindowsUpdateInstalled" xml:space="preserve"><value>Update installed</value></data>
+  <data name="KindWindowsUpdateFailed" xml:space="preserve"><value>Update failed</value></data>
+  <data name="KindSoftwareInstalled" xml:space="preserve"><value>Software installed</value></data>
+  <data name="KindSoftwareRemoved" xml:space="preserve"><value>Software removed</value></data>
+  <data name="KindDriverInstalled" xml:space="preserve"><value>Driver installed</value></data>
+  <data name="KindAppCrash" xml:space="preserve"><value>App crash</value></data>
+  <data name="KindBlueScreen" xml:space="preserve"><value>Blue screen</value></data>
+  <data name="KindUnexpectedShutdown" xml:space="preserve"><value>Unexpected shutdown</value></data>
+  <data name="KindStartupItemAdded" xml:space="preserve"><value>Startup item added</value></data>
+  <data name="KindStartupItemRemoved" xml:space="preserve"><value>Startup item removed</value></data>
+  <data name="KindOsBuildChanged" xml:space="preserve"><value>Windows version changed</value></data>
+  <data name="KindBoot" xml:space="preserve"><value>Boot</value></data>
+  <data name="BootDurationUnknown" xml:space="preserve"><value>duration not recorded</value></data>
+  <data name="BootNotComparable" xml:space="preserve"><value>{0} (not in the median: not a full restart, or right after an update)</value></data>
+  <data name="StepSlower" xml:space="preserve"><value>Boot got slower</value></data>
+  <data name="StepFaster" xml:space="preserve"><value>Boot got faster</value></data>
+  <data name="StepTitle" xml:space="preserve"><value>median {0} to {1}</value></data>
+  <data name="CauseConfirmed" xml:space="preserve"><value>Confirmed by Windows: {0} (Windows measured a delay of about {1})</value></data>
+  <data name="CauseSuspected" xml:space="preserve"><value>Suspected, not proven: {0}</value></data>
+  <data name="CauseSuspectedMore" xml:space="preserve"><value>Suspected, not proven: {0} and {1} more recorded events just before</value></data>
+  <data name="CauseUnknown" xml:space="preserve"><value>Cause unknown: no recorded event explains it</value></data>
+  <data name="CauseRelated" xml:space="preserve"><value>Related: Windows reported {0} starting about {1} slower after the change, which does not explain the full slowdown.</value></data>
+  <data name="CauseFootnote" xml:space="preserve"><value>Causes marked suspected are guesses from events recorded just before the change. Only a Windows degradation report can confirm one.</value></data>
+  <data name="FindingTitle" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="FindingStartupLoad" xml:space="preserve"><value>Finding: startup load</value></data>
+  <data name="FindingInstalledApps" xml:space="preserve"><value>Finding: installed apps</value></data>
+  <data name="FindingFreeSpace" xml:space="preserve"><value>Finding: free space</value></data>
+  <data name="FindingDiskLatency" xml:space="preserve"><value>Finding: disk speed</value></data>
+  <data name="FindingMemoryPressure" xml:space="preserve"><value>Finding: memory pressure</value></data>
+  <data name="FindingBootTime" xml:space="preserve"><value>Finding: boot time</value></data>
+  <data name="FindingHardwareLimit" xml:space="preserve"><value>Finding: hardware limit</value></data>
+  <data name="FindingStepChange" xml:space="preserve"><value>Finding: boot time change</value></data>
+  <data name="FindingManagedPc" xml:space="preserve"><value>Finding: managed PC</value></data>
+  <data name="FindingDataGap" xml:space="preserve"><value>Finding: missing data</value></data>
+  <data name="SeverityInfo" xml:space="preserve"><value>Info</value></data>
+  <data name="SeverityNotice" xml:space="preserve"><value>Notice</value></data>
+  <data name="SeverityWarning" xml:space="preserve"><value>Warning</value></data>
+  <data name="BasisMeasured" xml:space="preserve"><value>measured</value></data>
+  <data name="BasisEstimated" xml:space="preserve"><value>estimated</value></data>
+  <data name="BasisObservedCount" xml:space="preserve"><value>observed</value></data>
+  <data name="KindOptimizationChange" xml:space="preserve"><value>Optimization change</value></data>
+  <data name="GalleryTitle" xml:space="preserve"><value>Revifox design gallery</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>Gallery page</value></data>
+  <data name="PagePreview" xml:space="preserve"><value>Composed preview</value></data>
+  <data name="PageCatalogue" xml:space="preserve"><value>Component catalogue</value></data>
+  <data name="StateGroup" xml:space="preserve"><value>Fixture state</value></data>
+  <data name="FixtureHealthy" xml:space="preserve"><value>Healthy PC (fixture)</value></data>
+  <data name="FixtureFinding" xml:space="preserve"><value>PC with one finding (fixture)</value></data>
+  <data name="ThemeToggle" xml:space="preserve"><value>Switch light / dark</value></data>
+  <data name="BannerPrefixFixture" xml:space="preserve"><value>Fixture data:</value></data>
+  <data name="BannerFixture" xml:space="preserve"><value>These numbers and names are made up to show the design. They are not measurements of this PC.</value></data>
+  <data name="BannerPrefixNote" xml:space="preserve"><value>Note:</value></data>
+  <data name="BannerPrefixAllGood" xml:space="preserve"><value>All good:</value></data>
+  <data name="BannerPrefixHeadsUp" xml:space="preserve"><value>Heads-up:</value></data>
+  <data name="BannerPrefixProblem" xml:space="preserve"><value>Problem:</value></data>
+  <data name="BannerPrefixPreview" xml:space="preserve"><value>Preview only:</value></data>
+  <data name="BannerHealthy" xml:space="preserve"><value>Nothing on this PC needs fixing. We only suggest a change when it would move a number we measured.</value></data>
+  <data name="BannerBootLogOld" xml:space="preserve"><value>The Windows boot log was last read 3 days ago. Run the watcher once as administrator to refresh it.</value></data>
+  <data name="CatalogueBannerInfo" xml:space="preserve"><value>A neutral note about this PC or the last scan.</value></data>
+  <data name="CatalogueBannerPositive" xml:space="preserve"><value>Something is confirmed healthy.</value></data>
+  <data name="CatalogueBannerCaution" xml:space="preserve"><value>Something may be incomplete or out of date.</value></data>
+  <data name="CatalogueBannerCritical" xml:space="preserve"><value>Something failed and needs attention.</value></data>
+  <data name="ButtonReview" xml:space="preserve"><value>Review what could help</value></data>
+  <data name="ButtonKeep" xml:space="preserve"><value>Keep as is</value></data>
+  <data name="ButtonSeePlan" xml:space="preserve"><value>See the plan (preview only)</value></data>
+  <data name="ButtonRetry" xml:space="preserve"><value>Try again</value></data>
+  <data name="ButtonCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SectionScore" xml:space="preserve"><value>Health score</value></data>
+  <data name="SectionContributions" xml:space="preserve"><value>What makes up the score</value></data>
+  <data name="SectionMetrics" xml:space="preserve"><value>Key measurements</value></data>
+  <data name="SectionFindings" xml:space="preserve"><value>Findings</value></data>
+  <data name="SectionCompare" xml:space="preserve"><value>Change over time</value></data>
+  <data name="SectionApproval" xml:space="preserve"><value>Needs your OK</value></data>
+  <data name="SectionParts" xml:space="preserve"><value>Areas checked</value></data>
+  <data name="SectionGaps" xml:space="preserve"><value>Not measured yet</value></data>
+  <data name="SectionChips" xml:space="preserve"><value>Chips: words, glyph and fill style</value></data>
+  <data name="SectionBanners" xml:space="preserve"><value>Banners</value></data>
+  <data name="SectionStates" xml:space="preserve"><value>Empty, error and data-gap states</value></data>
+  <data name="SectionFindingVariants" xml:space="preserve"><value>Finding cards</value></data>
+  <data name="SectionComparisonVariants" xml:space="preserve"><value>Comparison cards</value></data>
+  <data name="SectionConflict" xml:space="preserve"><value>Undo conflict dialog</value></data>
+  <data name="ScoreResponsiveness" xml:space="preserve"><value>Responsiveness</value></data>
+  <data name="ScoreBoot" xml:space="preserve"><value>Startup</value></data>
+  <data name="ScoreMemoryPressure" xml:space="preserve"><value>Memory pressure</value></data>
+  <data name="ScoreStorage" xml:space="preserve"><value>Storage</value></data>
+  <data name="ScoreStability" xml:space="preserve"><value>Stability</value></data>
+  <data name="ScoreBackgroundLoad" xml:space="preserve"><value>Background load</value></data>
+  <data name="ScoreOutOf" xml:space="preserve"><value>out of 100</value></data>
+  <data name="ScoreLegend" xml:space="preserve"><value>Ring: the score. Thin arc beside its end: the ± uncertainty.</value></data>
+  <data name="ScoreSummaryFormat" xml:space="preserve"><value>Health score {0} out of 100, plus or minus {1}, based on {2} of {3} measurements.</value></data>
+  <data name="BasisFormat" xml:space="preserve"><value>Based on {0} of {1} measurements</value></data>
+  <data name="WeightFormat" xml:space="preserve"><value>Weight {0}%</value></data>
+  <data name="ValueNotMeasured" xml:space="preserve"><value>Not measured</value></data>
+  <data name="GapStability" xml:space="preserve"><value>The event logs could not be read, or they cover too few days.</value></data>
+  <data name="CatalogueGapReason" xml:space="preserve"><value>The reason a value is missing is always written in words.</value></data>
+  <data name="TileBoot" xml:space="preserve"><value>Windows startup time</value></data>
+  <data name="TileFreeSpace" xml:space="preserve"><value>Free space (system drive)</value></data>
+  <data name="TileLatency" xml:space="preserve"><value>Disk read delay (95th percentile)</value></data>
+  <data name="TileStartup" xml:space="preserve"><value>Startup items</value></data>
+  <data name="UnitSeconds" xml:space="preserve"><value>s</value></data>
+  <data name="UnitGb" xml:space="preserve"><value>GB</value></data>
+  <data name="UnitMs" xml:space="preserve"><value>ms</value></data>
+  <data name="UnitItems" xml:space="preserve"><value>items</value></data>
+  <data name="SpreadFormat" xml:space="preserve"><value>±{0} {1}</value></data>
+  <data name="PercentFormat" xml:space="preserve"><value>{0}% of the drive</value></data>
+  <data name="SecondsFormat2" xml:space="preserve"><value>{0} s</value></data>
+  <data name="MsFormat" xml:space="preserve"><value>{0} ms</value></data>
+  <data name="ItemsFormat" xml:space="preserve"><value>{0} items</value></data>
+  <data name="EmptyFindingsTitle" xml:space="preserve"><value>No findings</value></data>
+  <data name="EmptyFindingsBody" xml:space="preserve"><value>Every measured value is in its normal range for this PC, so nothing is recommended.</value></data>
+  <data name="EmptyChecklistTitle" xml:space="preserve"><value>Nothing needs your OK</value></data>
+  <data name="EmptyChecklistBody" xml:space="preserve"><value>When a change would help, it will be listed here for you to approve.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Couldn't read the measurements</value></data>
+  <data name="ErrorBody" xml:space="preserve"><value>The measurement database could not be opened. Nothing was changed. You can try again.</value></data>
+  <data name="FindingDetails" xml:space="preserve"><value>What we measured</value></data>
+  <data name="FindingBootTitle" xml:space="preserve"><value>Starting Windows takes {0} s longer than usual</value></data>
+  <data name="FindingBootBody" xml:space="preserve"><value>Your recent full restarts took about {0} s. Before the change they took about {1} s, and the difference is larger than the normal run-to-run spread.</value></data>
+  <data name="CauseUnknownText" xml:space="preserve"><value>No recorded event explains a change.</value></data>
+  <data name="FactRecent" xml:space="preserve"><value>Recent median {0} s ({1} restarts, spread ±{2} s)</value></data>
+  <data name="FactEarlier" xml:space="preserve"><value>Earlier median {0} s ({1} restarts, spread ±{2} s)</value></data>
+  <data name="FactStartupItems" xml:space="preserve"><value>Startup items: {0} now, {1} before the change</value></data>
+  <data name="FactConfidenceConfirmed" xml:space="preserve"><value>Comparison confidence: Confirmed</value></data>
+  <data name="FindingHddTitle" xml:space="preserve"><value>The system drive is a hard disk</value></data>
+  <data name="FindingHddBody" xml:space="preserve"><value>Hard disks are much slower than SSDs for starting Windows and opening apps. Software changes cannot fix this; an SSD would.</value></data>
+  <data name="FindingStartupTitle" xml:space="preserve"><value>Programs start with Windows</value></data>
+  <data name="FindingStartupBody" xml:space="preserve"><value>Counted from the list of startup items. A high count alone does not prove they slow this PC down.</value></data>
+  <data name="LabelEarlier" xml:space="preserve"><value>Earlier</value></data>
+  <data name="LabelRecent" xml:space="preserve"><value>Recent</value></data>
+  <data name="LabelBefore" xml:space="preserve"><value>Before</value></data>
+  <data name="LabelAfter" xml:space="preserve"><value>After</value></data>
+  <data name="DeltaNone" xml:space="preserve"><value>No measurable change</value></data>
+  <data name="DeltaSlower" xml:space="preserve"><value>{0} s slower</value></data>
+  <data name="DeltaFaster" xml:space="preserve"><value>{0} s faster</value></data>
+  <data name="DeltaFewer" xml:space="preserve"><value>{0} fewer items</value></data>
+  <data name="DeltaUnknown" xml:space="preserve"><value>Can't say yet</value></data>
+  <data name="NoteWithinSpread" xml:space="preserve"><value>The ±{0} s spread is larger than the {1} s difference, so we don't call this a change.</value></data>
+  <data name="NotePreliminary" xml:space="preserve"><value>Only a few restarts since the change. This may still move.</value></data>
+  <data name="NoteLimitedBaseline" xml:space="preserve"><value>Only a short history before the change, so the starting point is uncertain.</value></data>
+  <data name="NoteNotEnoughData" xml:space="preserve"><value>Not enough restarts after the change to compare yet.</value></data>
+  <data name="TimelineTitle" xml:space="preserve"><value>Startup time per restart</value></data>
+  <data name="TimelineSummaryFormat" xml:space="preserve"><value>{0} full restarts, median {1} s.</value></data>
+  <data name="TimelineFootnote" xml:space="preserve"><value>Events are recorded from the day the watcher was installed; earlier ones cannot be shown.</value></data>
+  <data name="StepSlowerTitle" xml:space="preserve"><value>Startup got slower</value></data>
+  <data name="StepSlowerDetail" xml:space="preserve"><value>About {0} s longer than before.</value></data>
+  <data name="ChecklistHeading" xml:space="preserve"><value>Changes that need your OK</value></data>
+  <data name="ChecklistIntro" xml:space="preserve"><value>Preview only right now: nothing on this PC changes. This shows what would change and whether it can be undone.</value></data>
+  <data name="ChecklistSummary" xml:space="preserve"><value>{0} of {1} selected</value></data>
+  <data name="ItemStartupTitle" xml:space="preserve"><value>Turn off {0} at startup</value></data>
+  <data name="ItemStartupBody" xml:space="preserve"><value>It stops starting with Windows. You can still open it yourself.</value></data>
+  <data name="ItemRemoveTitle" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="ItemRemoveBody" xml:space="preserve"><value>Uninstalls the program. Its settings may not come back if you reinstall it.</value></data>
+  <data name="ConflictTitle" xml:space="preserve"><value>This setting changed after we changed it</value></data>
+  <data name="ConflictBody" xml:space="preserve"><value>Putting back your earlier value would overwrite something changed since. Nothing happens until you choose.</value></data>
+  <data name="ConflictWeChanged" xml:space="preserve"><value>We turned off Example Sync Helper at startup on 12 Nov.</value></data>
+  <data name="ConflictNow" xml:space="preserve"><value>Now it is turned on again, by something else.</value></data>
+  <data name="ConflictRestore" xml:space="preserve"><value>Restore my earlier setting anyway</value></data>
+  <data name="ConflictKeep" xml:space="preserve"><value>Keep the current setting</value></data>
+  <data name="ConflictOpenDialog" xml:space="preserve"><value>Open as a dialog</value></data>
+  <data name="GroupEvidence" xml:space="preserve"><value>Evidence quality</value></data>
+  <data name="GroupSeverity" xml:space="preserve"><value>Severity</value></data>
+  <data name="GroupActionability" xml:space="preserve"><value>What can be done</value></data>
+  <data name="GroupConfidence" xml:space="preserve"><value>Comparison confidence</value></data>
+  <data name="GroupCause" xml:space="preserve"><value>Cause label</value></data>
+  <data name="GroupReversibility" xml:space="preserve"><value>Reversibility</value></data>
+  <data name="GroupOutcome" xml:space="preserve"><value>Comparison outcome</value></data>
+  <data name="ChipMeasured" xml:space="preserve"><value>Measured</value></data>
+  <data name="ChipMeasuredHint" xml:space="preserve"><value>Read directly on this PC.</value></data>
+  <data name="ChipEstimated" xml:space="preserve"><value>Estimated</value></data>
+  <data name="ChipEstimatedHint" xml:space="preserve"><value>Worked out from other measurements, not read directly.</value></data>
+  <data name="ChipCounted" xml:space="preserve"><value>Counted</value></data>
+  <data name="ChipCountedHint" xml:space="preserve"><value>A count of items found, not a speed measurement.</value></data>
+  <data name="ChipNotMeasured" xml:space="preserve"><value>Not measured</value></data>
+  <data name="ChipNotMeasuredHint" xml:space="preserve"><value>There is no data for this yet.</value></data>
+  <data name="ChipInfo" xml:space="preserve"><value>Info</value></data>
+  <data name="ChipInfoHint" xml:space="preserve"><value>For your information.</value></data>
+  <data name="ChipNotice" xml:space="preserve"><value>Notice</value></data>
+  <data name="ChipNoticeHint" xml:space="preserve"><value>Worth a look.</value></data>
+  <data name="ChipWarning" xml:space="preserve"><value>Warning</value></data>
+  <data name="ChipWarningHint" xml:space="preserve"><value>Affects how this PC performs.</value></data>
+  <data name="ChipInfoOnly" xml:space="preserve"><value>Info only</value></data>
+  <data name="ChipInfoOnlyHint" xml:space="preserve"><value>There is nothing to change here.</value></data>
+  <data name="ChipHardwareAdvice" xml:space="preserve"><value>Hardware advice</value></data>
+  <data name="ChipHardwareAdviceHint" xml:space="preserve"><value>Software changes cannot fix this.</value></data>
+  <data name="ChipSafe" xml:space="preserve"><value>Safe</value></data>
+  <data name="ChipSafeHint" xml:space="preserve"><value>A low-risk change you can undo.</value></data>
+  <data name="ChipNeedsOk" xml:space="preserve"><value>Needs your OK</value></data>
+  <data name="ChipNeedsOkHint" xml:space="preserve"><value>Nothing changes until you approve it.</value></data>
+  <data name="ChipPreliminary" xml:space="preserve"><value>Preliminary</value></data>
+  <data name="ChipPreliminaryHint" xml:space="preserve"><value>Based on only a few measurements so far.</value></data>
+  <data name="ChipConfirmed" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="ChipConfirmedHint" xml:space="preserve"><value>Enough measurements, and the change is larger than the normal spread.</value></data>
+  <data name="ChipLimitedBaseline" xml:space="preserve"><value>Limited baseline</value></data>
+  <data name="ChipLimitedBaselineHint" xml:space="preserve"><value>Little history before the change, so read this with care.</value></data>
+  <data name="ChipCauseConfirmed" xml:space="preserve"><value>Confirmed by Windows</value></data>
+  <data name="ChipCauseConfirmedHint" xml:space="preserve"><value>Windows itself named the cause.</value></data>
+  <data name="ChipCauseSuspected" xml:space="preserve"><value>Suspected, not proven</value></data>
+  <data name="ChipCauseSuspectedHint" xml:space="preserve"><value>Something changed just before, which does not prove it caused this.</value></data>
+  <data name="ChipCauseUnknown" xml:space="preserve"><value>Cause unknown</value></data>
+  <data name="ChipCauseUnknownHint" xml:space="preserve"><value>Nothing recorded explains this.</value></data>
+  <data name="ChipReversible" xml:space="preserve"><value>Can be undone</value></data>
+  <data name="ChipReversibleHint" xml:space="preserve"><value>You can put it back exactly as it was.</value></data>
+  <data name="ChipPartlyReversible" xml:space="preserve"><value>Partly undoable</value></data>
+  <data name="ChipPartlyReversibleHint" xml:space="preserve"><value>Some of it may not come back.</value></data>
+  <data name="ChipNotReversible" xml:space="preserve"><value>Can't be undone</value></data>
+  <data name="ChipNotReversibleHint" xml:space="preserve"><value>It cannot be put back once it is done.</value></data>
+  <data name="ChipImproved" xml:space="preserve"><value>Improved</value></data>
+  <data name="ChipImprovedHint" xml:space="preserve"><value>Measurably better than before.</value></data>
+  <data name="ChipRegressed" xml:space="preserve"><value>Worse</value></data>
+  <data name="ChipRegressedHint" xml:space="preserve"><value>Measurably worse than before.</value></data>
+  <data name="ChipNoChange" xml:space="preserve"><value>No measurable change</value></data>
+  <data name="ChipNoChangeHint" xml:space="preserve"><value>The difference is within the normal spread.</value></data>
+  <data name="ChipNotEnoughData" xml:space="preserve"><value>Not enough data</value></data>
+  <data name="ChipNotEnoughDataHint" xml:space="preserve"><value>Too few measurements to compare.</value></data>
+  <data name="CauseDetailFormat" xml:space="preserve"><value>{0} was installed just before the change.</value></data>
+  <data name="ChecklistPartly" xml:space="preserve"><value> · {0} only partly undoable</value></data>
+  <data name="ChecklistNever" xml:space="preserve"><value> · {0} can't be undone</value></data>
+  <data name="BannerPrefixFixtureOnly" xml:space="preserve"><value>Fixture only:</value></data>
+  <data name="FixtureResponseFormat" xml:space="preserve"><value>“{0}” is a demo button. It changed nothing on this PC; in the real app it opens the matching screen or step.</value></data>
+  <data name="AppTitle" xml:space="preserve"><value>Revifox</value></data>
+  <data name="NavigationName" xml:space="preserve"><value>Main navigation</value></data>
+  <data name="NavHome" xml:space="preserve"><value>Home</value></data>
+  <data name="NavFindings" xml:space="preserve"><value>Findings</value></data>
+  <data name="NavReview" xml:space="preserve"><value>Review &amp; Apply</value></data>
+  <data name="NavResults" xml:space="preserve"><value>Results &amp; Report</value></data>
+  <data name="NavTimeline" xml:space="preserve"><value>Timeline</value></data>
+  <data name="NavLive" xml:space="preserve"><value>Live check</value></data>
+  <data name="NavChanges" xml:space="preserve"><value>Changes &amp; Undo</value></data>
+  <data name="NavSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="ModeSimple" xml:space="preserve"><value>Simple</value></data>
+  <data name="ModeAdvanced" xml:space="preserve"><value>Advanced</value></data>
+  <data name="BannerFixtureApp" xml:space="preserve"><value>Every number and name on these screens is made up to show the app. Nothing here was measured on this PC, and the scan, live check and engine are simulated.</value></data>
+  <data name="ButtonScan" xml:space="preserve"><value>Quick scan</value></data>
+  <data name="ButtonGoHome" xml:space="preserve"><value>Go to Home</value></data>
+  <data name="ButtonShowAgain" xml:space="preserve"><value>Show again</value></data>
+  <data name="ButtonPlan" xml:space="preserve"><value>Preview the plan (nothing changes)</value></data>
+  <data name="ButtonPlanSafe" xml:space="preserve"><value>Preview safe fixes (nothing changes)</value></data>
+  <data name="ButtonApplyUnavailable" xml:space="preserve"><value>Apply (preview only right now)</value></data>
+  <data name="ApplyUnavailableHelp" xml:space="preserve"><value>Applying needs your opt-in in Settings, a verified fix list, and a fix this PC can apply. Until then this screen only previews.</value></data>
+  <data name="ButtonUndo" xml:space="preserve"><value>Undo</value></data>
+  <data name="ButtonOpenChangeHistory" xml:space="preserve"><value>Open change history</value></data>
+  <data name="ButtonCopyReport" xml:space="preserve"><value>Copy report</value></data>
+  <data name="ButtonSaveReport" xml:space="preserve"><value>Save as a file…</value></data>
+  <data name="ButtonLiveStart" xml:space="preserve"><value>Check now (about 10 seconds)</value></data>
+  <data name="ButtonRevertAll" xml:space="preserve"><value>Revert all changes</value></data>
+  <data name="ConfidenceLow" xml:space="preserve"><value>low</value></data>
+  <data name="ConfidenceMedium" xml:space="preserve"><value>medium</value></data>
+  <data name="ConfidenceHigh" xml:space="preserve"><value>high</value></data>
+  <data name="ValueUnitFormat" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="TileApps" xml:space="preserve"><value>Installed apps</value></data>
+  <data name="TileFreeSpacePercent" xml:space="preserve"><value>Free space on the system drive</value></data>
+  <data name="SamplesFormat" xml:space="preserve"><value>Based on {0} earlier and {1} later measurements ({2} left out because Windows was updating).</value></data>
+  <data name="DeltaLowerFormat" xml:space="preserve"><value>{0} lower</value></data>
+  <data name="DeltaHigherFormat" xml:space="preserve"><value>{0} higher</value></data>
+  <data name="FindingIdFormat" xml:space="preserve"><value>Finding id: {0}</value></data>
+  <data name="HardwareLabelFormat" xml:space="preserve"><value>Evidence strength: {0}</value></data>
+  <data name="MetricItCanMoveFormat" xml:space="preserve"><value>A fix could move: {0}</value></data>
+  <data name="SourceFixture" xml:space="preserve"><value>Fixture data (made up)</value></data>
+  <data name="SourceLive" xml:space="preserve"><value>This PC (read-only)</value></data>
+  <data name="Engine_Unavailable" xml:space="preserve"><value>Engine: not running</value></data>
+  <data name="Engine_Connected" xml:space="preserve"><value>Engine: connected, preview mode</value></data>
+  <data name="Engine_Simulated" xml:space="preserve"><value>Engine: simulated stand-in (fixture)</value></data>
+  <data name="EngineLabelPrefix" xml:space="preserve"><value>Status:</value></data>
+  <data name="FactSourceFormat" xml:space="preserve"><value>Data source: {0}</value></data>
+  <data name="FactEngineFormat" xml:space="preserve"><value>{0}</value></data>
+  <data name="FactProtocolFormat" xml:space="preserve"><value>Engine protocol version: {0}</value></data>
+  <data name="RunHealth_NoRun" xml:space="preserve"><value>no run yet</value></data>
+  <data name="RunHealth_Ok" xml:space="preserve"><value>finished normally</value></data>
+  <data name="RunHealth_BootLogDenied" xml:space="preserve"><value>could not read the boot log (needs administrator once)</value></data>
+  <data name="RunHealth_BootLogUnavailable" xml:space="preserve"><value>the Windows boot log is not available</value></data>
+  <data name="RunHealth_Interrupted" xml:space="preserve"><value>did not finish</value></data>
+  <data name="WatcherLastRunFormat" xml:space="preserve"><value>Background watcher: last ran {0} ({1}).</value></data>
+  <data name="WatcherNoRun" xml:space="preserve"><value>Background watcher: it has not run yet.</value></data>
+  <data name="WatcherNoDatabase" xml:space="preserve"><value>Background watcher: no measurements have been stored on this PC yet.</value></data>
+  <data name="CatalogNone" xml:space="preserve"><value>Fix catalog: none could be read, so no fixes are listed.</value></data>
+  <data name="CatalogIncluded" xml:space="preserve"><value>Fix catalog: included with this build.</value></data>
+  <data name="TelemetryOff" xml:space="preserve"><value>Telemetry: off. Revifox collects and sends no usage data. Checking for updates, and the WinGet checks under Apps, may connect to the internet.</value></data>
+  <data name="SettingsMode" xml:space="preserve"><value>Detail level</value></data>
+  <data name="SettingsModeHelp" xml:space="preserve"><value>Simple shows plain explanations. Advanced adds the numbers, confidence, sample counts and ids behind them.</value></data>
+  <data name="SettingsTheme" xml:space="preserve"><value>Theme</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Follow Windows</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="SettingsLanguage" xml:space="preserve"><value>Language</value></data>
+  <data name="SettingsLanguageHelp" xml:space="preserve"><value>Switching reloads the window in the new language and direction.</value></data>
+  <data name="SettingsStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="SettingsRevert" xml:space="preserve"><value>Revert all changes</value></data>
+  <data name="SettingsRevertHelp" xml:space="preserve"><value>Previews every journalled change in reverse order and restores eligible original values after your confirmation. Conflicts, policy-controlled items, and irreversible actions are reported honestly and never overwritten silently.</value></data>
+  <data name="NoScanTitle" xml:space="preserve"><value>Nothing has been measured yet</value></data>
+  <data name="NoScanBody" xml:space="preserve"><value>Press “Quick scan”. The scan only reads; it does not change anything on this PC. It stores its measurements in this app's own database.</value></data>
+  <data name="LastScanFormat" xml:space="preserve"><value>Last scan: {0}</value></data>
+  <data name="LastScanNever" xml:space="preserve"><value>No scan yet.</value></data>
+  <data name="ScanRunning" xml:space="preserve"><value>Scanning… this takes up to a minute and only reads.</value></data>
+  <data name="ScanRunningSimulated" xml:space="preserve"><value>Simulated scan (fixture data)…</value></data>
+  <data name="ScanFailed" xml:space="preserve"><value>The scan could not store its results. Nothing on this PC was changed.</value></data>
+  <data name="GapResponsiveness" xml:space="preserve"><value>The responsiveness check has not run or could not run, or this PC's drive type could not be identified (it sets what counts as fast).</value></data>
+  <data name="GapBoot" xml:space="preserve"><value>No comparable full restarts are stored yet.</value></data>
+  <data name="GapMemoryPressure" xml:space="preserve"><value>Memory pressure could not be read.</value></data>
+  <data name="GapStorage" xml:space="preserve"><value>Free space or drive speed could not be read.</value></data>
+  <data name="GapBackgroundLoad" xml:space="preserve"><value>Background load was not measured: the PC was not idle long enough, or processor load could not be read.</value></data>
+  <data name="FindingsIntro" xml:space="preserve"><value>What the measurements say. We only suggest a change when it would move a number we measured; a PC with nothing to fix gets no suggestions.</value></data>
+  <data name="FindingsNoScanBody" xml:space="preserve"><value>Findings come from a scan. Scan this PC on the Home screen first.</value></data>
+  <data name="GroupFixable" xml:space="preserve"><value>Can be improved (needs your OK)</value></data>
+  <data name="GroupAdvice" xml:space="preserve"><value>Hardware advice</value></data>
+  <data name="GroupInfo" xml:space="preserve"><value>For your information</value></data>
+  <data name="SectionKept" xml:space="preserve"><value>Kept as is</value></data>
+  <data name="KeptAsIsDone" xml:space="preserve"><value>Kept as is. We will not flag it again; you can show it again below.</value></data>
+  <data name="ShownAgainDone" xml:space="preserve"><value>It will be flagged again if it is still true.</value></data>
+  <data name="KeptAsIsFailed" xml:space="preserve"><value>Could not save that choice (the database is read-only here). Nothing was changed.</value></data>
+  <data name="CauseText_Unknown" xml:space="preserve"><value>No recorded event explains the change.</value></data>
+  <data name="CauseText_Suspected" xml:space="preserve"><value>Something changed shortly before. That does not prove it is the cause; see the Timeline.</value></data>
+  <data name="CauseText_Confirmed" xml:space="preserve"><value>Windows itself named the cause; see the Timeline.</value></data>
+  <data name="ChipPolicyControlled" xml:space="preserve"><value>Managed by your organization</value></data>
+  <data name="ChipPolicyControlledHint" xml:space="preserve"><value>Your organization may control this setting, so changes to it are not offered.</value></data>
+  <data name="FT_startup_count_high_T" xml:space="preserve"><value>Many programs start with Windows</value></data>
+  <data name="FT_startup_count_high_B" xml:space="preserve"><value>{0} startup items were counted; a PC like this usually has about {1}. The count alone does not prove they slow startup.</value></data>
+  <data name="FT_apps_count_high_T" xml:space="preserve"><value>Many apps are installed</value></data>
+  <data name="FT_apps_count_high_B" xml:space="preserve"><value>{0} apps are installed (more than about {1}). This is only information; nothing is wrong by itself.</value></data>
+  <data name="FT_storage_freespace_low_T" xml:space="preserve"><value>The system drive is getting full</value></data>
+  <data name="FT_storage_freespace_low_B" xml:space="preserve"><value>{0}% of the system drive is free. Below about {1}% Windows gets slower and updates can fail.</value></data>
+  <data name="FT_storage_latency_high_T" xml:space="preserve"><value>The system drive answers slowly</value></data>
+  <data name="FT_storage_latency_high_B" xml:space="preserve"><value>Reads from the system drive take about {0} ms (95th percentile); a healthy drive of this kind stays under {1} ms.</value></data>
+  <data name="FT_memory_pressure_elevated_T" xml:space="preserve"><value>Memory is under some pressure</value></data>
+  <data name="FT_memory_pressure_elevated_B" xml:space="preserve"><value>{0}% of the memory Windows can promise is already promised.</value></data>
+  <data name="FT_memory_pressure_high_T" xml:space="preserve"><value>Memory is under high pressure</value></data>
+  <data name="FT_memory_pressure_high_B" xml:space="preserve"><value>{0}% of the memory Windows can promise is already promised, so apps may slow down or close.</value></data>
+  <data name="FT_boot_slow_T" xml:space="preserve"><value>How long Windows takes to start</value></data>
+  <data name="FT_boot_slow_B" xml:space="preserve"><value>Windows startup takes about {0} s. Revifox has no tested limit for this PC. If it feels slow, look first at the programs that start with Windows.</value></data>
+  <data name="FT_hardware_hdd_system_drive_T" xml:space="preserve"><value>The system drive is a hard disk</value></data>
+  <data name="FT_hardware_hdd_system_drive_B" xml:space="preserve"><value>Hard disks are much slower than SSDs for starting Windows and opening apps. Software changes cannot fix this; an SSD would.</value></data>
+  <data name="FT_hardware_ram_low_T" xml:space="preserve"><value>This PC has little memory</value></data>
+  <data name="FT_hardware_ram_low_B" xml:space="preserve"><value>It has the smallest memory class and {0}% of what Windows can promise is already promised. More memory would help; software cannot add it.</value></data>
+  <data name="FT_hardware_thermal_T" xml:space="preserve"><value>The CPU slows down because of heat</value></data>
+  <data name="FT_hardware_thermal_B" xml:space="preserve"><value>Windows reported a heat limit while the CPU was busy. Better cooling or cleaner vents can help; software cannot.</value></data>
+  <data name="FT_hardware_gpu_vram_T" xml:space="preserve"><value>The graphics card's own memory is nearly full</value></data>
+  <data name="FT_hardware_gpu_vram_B" xml:space="preserve"><value>Lower the graphics quality or use a card with more memory. Software cleanup cannot add graphics memory.</value></data>
+  <data name="FT_hardware_gpu_engine_T" xml:space="preserve"><value>The graphics card is working at its limit</value></data>
+  <data name="FT_hardware_gpu_engine_B" xml:space="preserve"><value>Lowering the graphics quality or a faster card would help; software cleanup cannot.</value></data>
+  <data name="FT_hardware_battery_wear_T" xml:space="preserve"><value>The battery has lost capacity</value></data>
+  <data name="FT_hardware_battery_wear_B" xml:space="preserve"><value>The battery holds about {0}% less than when it was new. A new battery would restore the runtime.</value></data>
+  <data name="FT_hardware_drive_wear_T" xml:space="preserve"><value>A drive is close to its rated wear</value></data>
+  <data name="FT_hardware_drive_wear_B" xml:space="preserve"><value>A drive has used about {0}% of its rated endurance. Keep backups; it may need replacing.</value></data>
+  <data name="FT_timeline_step_change_T" xml:space="preserve"><value>Startup time changed</value></data>
+  <data name="FT_timeline_step_change_B" xml:space="preserve"><value>Startup went from about {0} s to about {1} s (a change of {2} s). The Timeline shows what happened around then.</value></data>
+  <data name="FT_managed_pc_T" xml:space="preserve"><value>This PC may be managed by an organization</value></data>
+  <data name="FT_managed_pc_B" xml:space="preserve"><value>Some settings may belong to the organization, so changes to them are not offered. Information only.</value></data>
+  <data name="FT_datagap_startup_count_T" xml:space="preserve"><value>Startup items were not counted</value></data>
+  <data name="FT_datagap_startup_count_B" xml:space="preserve"><value>Without the count, nothing can be said about startup load.</value></data>
+  <data name="FT_datagap_storage_space_T" xml:space="preserve"><value>Free space was not measured</value></data>
+  <data name="FT_datagap_storage_space_B" xml:space="preserve"><value>Without it, nothing can be said about how full the system drive is.</value></data>
+  <data name="FT_datagap_memory_pressure_T" xml:space="preserve"><value>Memory pressure was not measured</value></data>
+  <data name="FT_datagap_memory_pressure_B" xml:space="preserve"><value>Without it, nothing can be said about memory.</value></data>
+  <data name="FT_datagap_boot_T" xml:space="preserve"><value>Startup time was not measured</value></data>
+  <data name="FT_datagap_boot_B" xml:space="preserve"><value>No comparable full restarts are stored, so startup cannot be judged.</value></data>
+  <data name="FK_StartupLoad_T" xml:space="preserve"><value>Startup load</value></data>
+  <data name="FK_StartupLoad_B" xml:space="preserve"><value>Something about startup programs.</value></data>
+  <data name="FK_InstalledApps_T" xml:space="preserve"><value>Installed apps</value></data>
+  <data name="FK_InstalledApps_B" xml:space="preserve"><value>Something about installed apps.</value></data>
+  <data name="FK_FreeSpace_T" xml:space="preserve"><value>Free space</value></data>
+  <data name="FK_FreeSpace_B" xml:space="preserve"><value>Something about free space.</value></data>
+  <data name="FK_DiskLatency_T" xml:space="preserve"><value>Drive speed</value></data>
+  <data name="FK_DiskLatency_B" xml:space="preserve"><value>Something about drive speed.</value></data>
+  <data name="FK_MemoryPressure_T" xml:space="preserve"><value>Memory</value></data>
+  <data name="FK_MemoryPressure_B" xml:space="preserve"><value>Something about memory.</value></data>
+  <data name="FK_BootTime_T" xml:space="preserve"><value>Startup time</value></data>
+  <data name="FK_BootTime_B" xml:space="preserve"><value>Something about startup time.</value></data>
+  <data name="FK_HardwareLimit_T" xml:space="preserve"><value>Hardware limit</value></data>
+  <data name="FK_HardwareLimit_B" xml:space="preserve"><value>A hardware limit that software cannot fix.</value></data>
+  <data name="FK_StepChange_T" xml:space="preserve"><value>Startup time changed</value></data>
+  <data name="FK_StepChange_B" xml:space="preserve"><value>Startup time changed.</value></data>
+  <data name="FK_ManagedPc_T" xml:space="preserve"><value>Managed PC</value></data>
+  <data name="FK_ManagedPc_B" xml:space="preserve"><value>This PC may be managed.</value></data>
+  <data name="FK_DataGap_T" xml:space="preserve"><value>Not measured</value></data>
+  <data name="FK_DataGap_B" xml:space="preserve"><value>This could not be measured.</value></data>
+  <data name="Fact_startup_count" xml:space="preserve"><value>Startup items counted</value></data>
+  <data name="Fact_startup_baseline" xml:space="preserve"><value>Typical for this kind of PC</value></data>
+  <data name="Fact_apps_count" xml:space="preserve"><value>Installed apps counted</value></data>
+  <data name="Fact_apps_notable" xml:space="preserve"><value>Noted above</value></data>
+  <data name="Fact_storage_freePercent" xml:space="preserve"><value>Free space</value></data>
+  <data name="Fact_storage_freeHealthyPercent" xml:space="preserve"><value>Healthy at or above</value></data>
+  <data name="Fact_storage_latencyMs" xml:space="preserve"><value>Read time (95th percentile)</value></data>
+  <data name="Fact_storage_latencyHealthyMs" xml:space="preserve"><value>Healthy at or below</value></data>
+  <data name="Fact_memory_commitRatio" xml:space="preserve"><value>Memory already promised</value></data>
+  <data name="Fact_boot_seconds" xml:space="preserve"><value>Startup time</value></data>
+  <data name="Fact_boot_score" xml:space="preserve"><value>Startup score</value></data>
+  <data name="Fact_battery_wearPercent" xml:space="preserve"><value>Battery capacity lost</value></data>
+  <data name="Fact_drive_wearPercentUsed" xml:space="preserve"><value>Drive endurance used</value></data>
+  <data name="Fact_step_direction" xml:space="preserve"><value>Direction</value></data>
+  <data name="Fact_step_beforeMedian" xml:space="preserve"><value>Median before</value></data>
+  <data name="Fact_step_afterMedian" xml:space="preserve"><value>Median after</value></data>
+  <data name="Fact_step_delta" xml:space="preserve"><value>Change</value></data>
+  <data name="Fact_cause_label" xml:space="preserve"><value>Cause label</value></data>
+  <data name="Fact_cause_timeCostMs" xml:space="preserve"><value>Time cost named by Windows</value></data>
+  <data name="Fact_cause_candidateCount" xml:space="preserve"><value>Things changed just before</value></data>
+  <data name="Fact_managed_state" xml:space="preserve"><value>Management</value></data>
+  <data name="Fact_gap_source" xml:space="preserve"><value>Not measured</value></data>
+  <data name="Fact_hardware_latency" xml:space="preserve"><value>Read time</value></data>
+  <data name="FactTag_managed" xml:space="preserve"><value>managed</value></data>
+  <data name="FactTag_possiblyManaged" xml:space="preserve"><value>possibly managed</value></data>
+  <data name="FactTag_degradation" xml:space="preserve"><value>slower</value></data>
+  <data name="FactTag_improvement" xml:space="preserve"><value>faster</value></data>
+  <data name="FactTag_confirmed" xml:space="preserve"><value>confirmed by Windows</value></data>
+  <data name="FactTag_suspected" xml:space="preserve"><value>suspected, not proven</value></data>
+  <data name="FactTag_unknown" xml:space="preserve"><value>unknown</value></data>
+  <data name="FactTag_startup_count" xml:space="preserve"><value>startup items</value></data>
+  <data name="FactTag_storage_freePercent" xml:space="preserve"><value>free space</value></data>
+  <data name="FactTag_memory_commitRatio" xml:space="preserve"><value>memory pressure</value></data>
+  <data name="FactTag_boot_seconds" xml:space="preserve"><value>startup time</value></data>
+  <data name="Availability_Available" xml:space="preserve"><value>Available on this PC.</value></data>
+  <data name="Availability_NotTestedHere" xml:space="preserve"><value>Preview only on this PC: not yet tested on this Windows version and edition.</value></data>
+  <data name="Availability_OutsideTestedRange" xml:space="preserve"><value>Preview only on this PC: outside the Windows versions, editions and hardware this fix was tested on.</value></data>
+  <data name="Availability_VersionNotServiced" xml:space="preserve"><value>Preview only on this PC: Microsoft no longer updates this Windows version.</value></data>
+  <data name="Availability_ManagedPc" xml:space="preserve"><value>Preview only on this PC: it is managed by an organization (or that could not be ruled out).</value></data>
+  <data name="Availability_Unknown" xml:space="preserve"><value>Preview only on this PC.</value></data>
+  <data name="Availability_AvailableUntested" xml:space="preserve"><value>Not tested on your Windows version or edition. You can apply it after accepting the warning.</value></data>
+  <data name="Availability_AvailableOutOfSupport" xml:space="preserve"><value>Microsoft no longer supports this version of Windows. You can apply it after accepting the warning.</value></data>
+  <data name="Availability_AvailableUntestedOutOfSupport" xml:space="preserve"><value>Not tested on your Windows version or edition, and Microsoft no longer supports this version of Windows. You can apply it after accepting the warning.</value></data>
+  <data name="Availability_HardwareNotVerified" xml:space="preserve"><value>Preview only: Revifox cannot yet check that your graphics card and driver support this.</value></data>
+  <data name="WarningPrefix" xml:space="preserve"><value>Warning</value></data>
+  <data name="WarningUntested" xml:space="preserve"><value>Not tested on your Windows version or edition.</value></data>
+  <data name="WarningOutOfSupport" xml:space="preserve"><value>Microsoft no longer supports this version of Windows.</value></data>
+  <data name="WarningAcceptLabel" xml:space="preserve"><value>I understand the warning and want to make these changes.</value></data>
+  <data name="AvailabilitySummary" xml:space="preserve"><value>{0} of {1} fixes can be applied on this PC; the rest are preview only here.</value></data>
+  <data name="ReviewDryRunNote" xml:space="preserve"><value>Preview only right now: nothing on this PC changes. This screen asks the engine for a plan and shows what would change, and whether it can be undone.</value></data>
+  <data name="ReviewEmptyTitle" xml:space="preserve"><value>No fixes to review</value></data>
+  <data name="ReviewEmptyBody" xml:space="preserve"><value>There is nothing to approve: either nothing needs fixing, or no fix catalog is installed in this version.</value></data>
+  <data name="ItemLeftoversTitle" xml:space="preserve"><value>Delete leftover files of {0}</value></data>
+  <data name="ItemLeftoversBody" xml:space="preserve"><value>Permanently deletes what the uninstaller left behind. Files you own go to quarantine for 7 days first.</value></data>
+  <data name="SectionPlan" xml:space="preserve"><value>The plan (preview)</value></data>
+  <data name="SectionBeforeYouApply" xml:space="preserve"><value>Before anything is applied</value></data>
+  <data name="PlanModeDryRun" xml:space="preserve"><value>The engine confirmed preview mode: nothing was changed.</value></data>
+  <data name="PlanSimulated" xml:space="preserve"><value>Simulated engine: this plan is made up from fixture data and nothing was sent to a real engine.</value></data>
+  <data name="PlanReal" xml:space="preserve"><value>The engine answered in preview mode. Nothing on this PC was changed.</value></data>
+  <data name="PlanHalted" xml:space="preserve"><value>The engine stopped the plan early; see the entries below.</value></data>
+  <data name="PlanNotDryRun" xml:space="preserve"><value>The engine answered a preview as if it were not a preview, so the answer was not shown. Nothing was changed.</value></data>
+  <data name="SafePlanHealthy" xml:space="preserve"><value>No safe changes recommended: measured metrics are healthy. Nothing was changed.</value></data>
+  <data name="SafePlanManaged" xml:space="preserve"><value>This PC is managed by an organization: safe fixes are withheld (diagnosis-only). Nothing was changed.</value></data>
+  <data name="SafePlanNoneEligible" xml:space="preserve"><value>No safe fixes are currently eligible on this PC. Nothing was changed.</value></data>
+  <data name="EngineUnavailable" xml:space="preserve"><value>The engine is not running, so no plan could be made. Nothing was changed.</value></data>
+  <data name="Disposition_Planned" xml:space="preserve"><value>Planned (preview):</value></data>
+  <data name="Disposition_Executed" xml:space="preserve"><value>Done:</value></data>
+  <data name="Disposition_Refused" xml:space="preserve"><value>Refused:</value></data>
+  <data name="Disposition_Skipped" xml:space="preserve"><value>Skipped:</value></data>
+  <data name="ChangeFromToFormat" xml:space="preserve"><value>{0}: {1} → {2}</value></data>
+  <data name="ChangeToFormat" xml:space="preserve"><value>{0}: → {1}</value></data>
+  <data name="DisclosureRestorePoint" xml:space="preserve"><value>Before a batch is applied, the app asks Windows for a restore point (if System Protection is on). A restore point helps but never guarantees full recovery; the change journal is what undoes each change.</value></data>
+  <data name="DisclosureQuarantine" xml:space="preserve"><value>Files you own are moved to quarantine for 7 days before they are deleted. Space counts as freed only when it is really freed.</value></data>
+  <data name="DisclosureUndo" xml:space="preserve"><value>Every change shows whether it can be undone. Most can; some can only be partly undone, and some cannot be undone at all.</value></data>
+  <data name="ResultsEmptyTitle" xml:space="preserve"><value>No changes to compare yet</value></data>
+  <data name="ResultsEmptyBody" xml:space="preserve"><value>Before-and-after results appear here once a fix has been applied. Nothing has been applied yet, so there is nothing to compare. The report below describes this PC as it is now.</value></data>
+  <data name="RegressionBanner" xml:space="preserve"><value>Something got worse after the change. It is shown first so you can undo the whole batch.</value></data>
+  <data name="SectionShare" xml:space="preserve"><value>Share a report</value></data>
+  <data name="ReportExplain" xml:space="preserve"><value>The report is built only from the items ticked here: measured numbers and counts. It never contains the PC name, your user name, serial numbers or the name of any app unless you tick that exact name. Check the preview before you copy or save it.</value></data>
+  <data name="ReportIncludeMetrics" xml:space="preserve"><value>Key measurements</value></data>
+  <data name="ReportIncludeComparisons" xml:space="preserve"><value>Before and after results</value></data>
+  <data name="ReportIncludeNames" xml:space="preserve"><value>Program names (off by default; tick each name you want in the report)</value></data>
+  <data name="ReportNamesHelp" xml:space="preserve"><value>Names appear here only when the timeline holds a suspected cause with a program name. Nothing is named unless you tick it.</value></data>
+  <data name="ReportPreview" xml:space="preserve"><value>Report preview</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Revifox report</value></data>
+  <data name="ReportDateFormat" xml:space="preserve"><value>Scan date: {0}</value></data>
+  <data name="ReportSuspectsHeading" xml:space="preserve"><value>Programs suspected of slowing startup (not proven):</value></data>
+  <data name="ReportFooterNoNames" xml:space="preserve"><value>This report contains no PC name, user name, serial number or app name.</value></data>
+  <data name="ReportFooterWithNames" xml:space="preserve"><value>This report contains the program names you chose to include. It contains no PC name, user name or serial number.</value></data>
+  <data name="ReportCopied" xml:space="preserve"><value>Copied to the clipboard.</value></data>
+  <data name="ReportCopyFailed" xml:space="preserve"><value>Could not copy to the clipboard.</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>Saved.</value></data>
+  <data name="ReportNotSaved" xml:space="preserve"><value>Not saved.</value></data>
+  <data name="TimelineNoChartTitle" xml:space="preserve"><value>No startup chart yet</value></data>
+  <data name="LiveIntro" xml:space="preserve"><value>A 10-second look at what the PC is doing right now. It only reads counters; it does not change anything. Names of programs are shown here and never stored.</value></data>
+  <data name="LiveRunning" xml:space="preserve"><value>Checking for about 10 seconds…</value></data>
+  <data name="LiveRunningSimulated" xml:space="preserve"><value>Simulated check (fixture data)…</value></data>
+  <data name="LiveCancelled" xml:space="preserve"><value>The check was cancelled.</value></data>
+  <data name="LiveFailed" xml:space="preserve"><value>The check could not run. Nothing was changed.</value></data>
+  <data name="LiveFooter" xml:space="preserve"><value>Measured over {0} s, finished at {1}.</value></data>
+  <data name="LiveFooterSimulated" xml:space="preserve"><value>Simulated: made-up numbers for a {0}-second check, finished at {1}.</value></data>
+  <data name="LD_live_healthy" xml:space="preserve"><value>Nothing wrong found: the CPU, memory and disk show no problem in this short check.</value></data>
+  <data name="LD_live_healthy_partial" xml:space="preserve"><value>Nothing wrong found in the parts that could be measured; some parts could not be measured.</value></data>
+  <data name="LD_live_nodata" xml:space="preserve"><value>Not enough could be measured to say whether anything is wrong.</value></data>
+  <data name="LD_cpu_busy_1" xml:space="preserve"><value>The CPU is busy ({0}), but no single program was measured using a large share of it.</value></data>
+  <data name="LD_cpu_busy_3" xml:space="preserve"><value>The CPU is busy ({0}). The busiest program is {1}, using about {2} of it.</value></data>
+  <data name="LD_disk_slow_1" xml:space="preserve"><value>The disk is answering slowly: about {0} ms per request.</value></data>
+  <data name="LD_disk_busy_1" xml:space="preserve"><value>Disk at {0}, but which program is using it could not be measured.</value></data>
+  <data name="LD_disk_busy_indexing_1" xml:space="preserve"><value>Disk at {0}: Windows Search is probably indexing files on a hard drive, which is slow at that.</value></data>
+  <data name="LD_disk_busy_program_3" xml:space="preserve"><value>Disk at {0}. The program doing the most input and output (disk and network together) is {1}, about {2} MB/s.</value></data>
+  <data name="LD_memory_pressure_high_1" xml:space="preserve"><value>Memory is under high pressure: {0} of the memory Windows can promise is already promised.</value></data>
+  <data name="LD_memory_pressure_elevated_1" xml:space="preserve"><value>Memory is under some pressure: {0} of the memory Windows can promise is already promised.</value></data>
+  <data name="LD_gpu_vram" xml:space="preserve"><value>The graphics card's own memory is almost full.</value></data>
+  <data name="LD_gpu_busy_1" xml:space="preserve"><value>The graphics card is working at its limit ({0} on its busiest part).</value></data>
+  <data name="LD_cpu_slow_thermal_1" xml:space="preserve"><value>The CPU is running at {0} of its rated speed while busy, and Windows reports a heat limit.</value></data>
+  <data name="LD_cpu_slow_powersaving_1" xml:space="preserve"><value>The CPU is running at {0} of its rated speed while busy, because power saving is on (battery, battery saver or the power-saving mode).</value></data>
+  <data name="LD_cpu_slow_powerlimit_1" xml:space="preserve"><value>The CPU is running at {0} of its rated speed while busy, and Windows reports a performance limit; its cause could not be confirmed.</value></data>
+  <data name="LD_cpu_slow_unknown_1" xml:space="preserve"><value>The CPU is running at {0} of its rated speed while busy; the cause could not be determined.</value></data>
+  <data name="LiveGapName_cpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="LiveGap_cpu" xml:space="preserve"><value>CPU load could not be read.</value></data>
+  <data name="LiveGapName_cpu_clock" xml:space="preserve"><value>CPU speed</value></data>
+  <data name="LiveGap_cpu_clock" xml:space="preserve"><value>The CPU's current speed could not be read.</value></data>
+  <data name="LiveGapName_memory" xml:space="preserve"><value>Memory</value></data>
+  <data name="LiveGap_memory" xml:space="preserve"><value>Memory use could not be read.</value></data>
+  <data name="LiveGapName_memory_paging" xml:space="preserve"><value>Memory paging</value></data>
+  <data name="LiveGap_memory_paging" xml:space="preserve"><value>How much Windows swaps memory to disk could not be read.</value></data>
+  <data name="LiveGapName_disk" xml:space="preserve"><value>Disk</value></data>
+  <data name="LiveGap_disk" xml:space="preserve"><value>The disk could not be measured.</value></data>
+  <data name="LiveGapName_disk_activity" xml:space="preserve"><value>Disk activity</value></data>
+  <data name="LiveGap_disk_activity" xml:space="preserve"><value>How busy the disk is could not be read.</value></data>
+  <data name="LiveGapName_disk_latency" xml:space="preserve"><value>Disk response time</value></data>
+  <data name="LiveGap_disk_latency" xml:space="preserve"><value>How quickly the disk answers could not be read.</value></data>
+  <data name="LiveGapName_gpu" xml:space="preserve"><value>Graphics card</value></data>
+  <data name="LiveGap_gpu" xml:space="preserve"><value>The graphics card could not be measured.</value></data>
+  <data name="LiveGapName_processes" xml:space="preserve"><value>Programs</value></data>
+  <data name="LiveGap_processes" xml:space="preserve"><value>Which programs use the most could not be measured.</value></data>
+  <data name="ChangesEmptyTitle" xml:space="preserve"><value>No changes recorded</value></data>
+  <data name="ChangesEmptyBody" xml:space="preserve"><value>The engine's journal is empty: this PC has not been changed by this app.</value></data>
+  <data name="EngineUnavailableTitle" xml:space="preserve"><value>The engine is not running</value></data>
+  <data name="EngineUnavailableBody" xml:space="preserve"><value>The list of changes comes from the engine, which is not running right now, so earlier changes cannot be shown. "Try again" starts it; Windows may ask for permission.</value></data>
+  <data name="InterruptedBatch" xml:space="preserve"><value>A batch was interrupted before it finished. When the engine starts, crash recovery checks the real system state and flags any change that needs your decision.</value></data>
+  <data name="ChangeState_Planned" xml:space="preserve"><value>Planned.</value></data>
+  <data name="ChangeState_OriginalRecorded" xml:space="preserve"><value>Original value saved.</value></data>
+  <data name="ChangeState_Applying" xml:space="preserve"><value>Being applied.</value></data>
+  <data name="ChangeState_Undoing" xml:space="preserve"><value>Being undone.</value></data>
+  <data name="ChangeState_Applied" xml:space="preserve"><value>Applied.</value></data>
+  <data name="ChangeState_Verified" xml:space="preserve"><value>Applied and checked.</value></data>
+  <data name="ChangeState_VerifyFailed" xml:space="preserve"><value>The check failed.</value></data>
+  <data name="ChangeState_RolledBack" xml:space="preserve"><value>Rolled back.</value></data>
+  <data name="ChangeState_Conflict" xml:space="preserve"><value>Conflict.</value></data>
+  <data name="ChangeState_NotApplied" xml:space="preserve"><value>Not applied (preview).</value></data>
+  <data name="ChangeState_Reverted" xml:space="preserve"><value>Undone.</value></data>
+  <data name="ChangeState_NoLongerApplicable" xml:space="preserve"><value>No longer applicable.</value></data>
+  <data name="ChangeState_Kept" xml:space="preserve"><value>Kept as is.</value></data>
+  <data name="ConflictBodyLive" xml:space="preserve"><value>Putting back the earlier value would overwrite something changed since. The current value stays unless you choose otherwise.</value></data>
+  <data name="ConflictKept" xml:space="preserve"><value>The current setting was kept. Nothing was changed.</value></data>
+  <data name="Verdict_Restore" xml:space="preserve"><value>Restored</value></data>
+  <data name="Verdict_AlreadyReverted" xml:space="preserve"><value>Already back to the original</value></data>
+  <data name="Verdict_Conflict" xml:space="preserve"><value>It changed after our change; the current value was kept.</value></data>
+  <data name="Verdict_NoLongerApplicable" xml:space="preserve"><value>No longer applicable</value></data>
+  <data name="Verdict_PolicyControlled" xml:space="preserve"><value>Controlled by your organization</value></data>
+  <data name="Verdict_Withheld" xml:space="preserve"><value>Not offered</value></data>
+  <data name="Verdict_NotReversible" xml:space="preserve"><value>Can't be undone</value></data>
+  <data name="Verdict_NotUndoable" xml:space="preserve"><value>Can't be undone from here</value></data>
+  <data name="Verdict_Failed" xml:space="preserve"><value>Could not be undone</value></data>
+  <data name="UndoResultFormat" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="SimChangeStartup" xml:space="preserve"><value>Example Sync Helper at startup</value></data>
+  <data name="SimChangeRemove" xml:space="preserve"><value>Example Old Tool 2.0</value></data>
+  <data name="SimChangeDelete" xml:space="preserve"><value>Leftover files of Example Old Tool 2.0</value></data>
+  <data name="SimStateOn" xml:space="preserve"><value>on</value></data>
+  <data name="SimStateOff" xml:space="preserve"><value>off</value></data>
+  <data name="SimStateInstalled" xml:space="preserve"><value>installed</value></data>
+  <data name="SimStateRemoved" xml:space="preserve"><value>removed</value></data>
+  <data name="SimStateDeleted" xml:space="preserve"><value>deleted</value></data>
+  <data name="SimNoteVerified" xml:space="preserve"><value>Simulated entry: applied and checked.</value></data>
+  <data name="SimNoteChanged" xml:space="preserve"><value>Simulated entry: the value changed afterwards.</value></data>
+  <data name="SimUndoRestored" xml:space="preserve"><value>Put back exactly as it was (simulated).</value></data>
+  <data name="SimUndoConflict" xml:space="preserve"><value>We turned this off on 17 Nov; since then something else turned it back on.</value></data>
+  <data name="GapStabilityDays" xml:space="preserve"><value>The event log only covers {0} of the last {1} days, so stability cannot be judged yet.</value></data>
+  <data name="CaptionMinimize" xml:space="preserve"><value>Minimize</value></data>
+  <data name="CaptionMaximize" xml:space="preserve"><value>Maximize</value></data>
+  <data name="CaptionRestore" xml:space="preserve"><value>Restore down</value></data>
+  <data name="CaptionClose" xml:space="preserve"><value>Close</value></data>
+  <data name="ReportIllustrative" xml:space="preserve"><value>ILLUSTRATIVE NUMBERS - NOT MEASURED RESULTS. This report was made from made-up fixture data, not from a real PC.</value></data>
+  <data name="ChangesReadOnly" xml:space="preserve"><value>The system change history is read-only.</value></data>
+  <data name="ChooseQuarantineFile" xml:space="preserve"><value>Choose a file to quarantine…</value></data>
+  <data name="QuarantineSampleFile" xml:space="preserve"><value>Quarantine a sample file…</value></data>
+  <data name="ConfirmQuarantineFile" xml:space="preserve"><value>Move this file to quarantine? You can restore it for 7 days before it becomes eligible for permanent deletion.
+
+{0}</value></data>
+  <data name="QuarantineRequiresStandardUser" xml:space="preserve"><value>Open Revifox without administrator rights to quarantine a file.</value></data>
+  <data name="ButtonShowMoreEvents" xml:space="preserve"><value>Show more events</value></data>
+  <data name="TimelineShownFormat" xml:space="preserve"><value>Showing {0} of {1} events.</value></data>
+  <data name="SectionQuarantine" xml:space="preserve"><value>Quarantined user files (7-day retention)</value></data>
+  <data name="QuarantineIntro" xml:space="preserve"><value>Handled without administrator rights in your own profile. Quarantined files stay restorable for 7 days and count as freed only after permanent deletion.</value></data>
+  <data name="QuarantineEmpty" xml:space="preserve"><value>No user files are currently in quarantine.</value></data>
+  <data name="QuarantineAccountingFormat" xml:space="preserve"><value>Freed now: {0} · +{1} when quarantine clears ({2} items)</value></data>
+  <data name="QuarantineExpiryFormat" xml:space="preserve"><value>{0} · kept until {1}</value></data>
+  <data name="QuarantineConfirmIrreversible" xml:space="preserve"><value>I understand this can't be undone; allow permanent deletion</value></data>
+  <data name="ButtonQuarantineRestore" xml:space="preserve"><value>Restore file</value></data>
+  <data name="ButtonQuarantineDeleteNow" xml:space="preserve"><value>Delete permanently now</value></data>
+  <data name="ButtonQuarantinePurgeExpired" xml:space="preserve"><value>Remove expired items</value></data>
+  <data name="QuarantineTamperedBanner" xml:space="preserve"><value>The quarantine manifest failed verification and was stopped safely. Existing files were left untouched.</value></data>
+  <data name="QuarantineRestoredBanner" xml:space="preserve"><value>Restored {0} to its original folder.</value></data>
+  <data name="QuarantineDeletedBanner" xml:space="preserve"><value>Permanently deleted item ({0} freed now).</value></data>
+  <data name="QuarantinePurgedBanner" xml:space="preserve"><value>Removed {0} expired quarantine items ({1} freed now).</value></data>
+  <data name="QuarantineMovedBanner" xml:space="preserve"><value>Moved {0} to 7-day quarantine (not counted as freed now).</value></data>
+  <data name="QuarantineActionRefusedFormat" xml:space="preserve"><value>Quarantine action refused: {0}</value></data>
+  <data name="HomeHeadlineNoScan" xml:space="preserve"><value>Let’s see how this PC is doing</value></data>
+  <data name="HomeHeadlineClear" xml:space="preserve"><value>Nothing to optimize was found</value></data>
+  <data name="HomeHeadlineOne" xml:space="preserve"><value>One thing is worth a look</value></data>
+  <data name="HomeHeadlineMany" xml:space="preserve"><value>{0} things are worth a look</value></data>
+  <data name="HomeMattersTitle" xml:space="preserve"><value>What matters most</value></data>
+  <data name="HomeClearBody" xml:space="preserve"><value>Nothing in what this scan measured calls for a change. This is not a verdict on the whole PC.</value></data>
+  <data name="ButtonAllFindings" xml:space="preserve"><value>See all findings</value></data>
+  <data name="PreviewOnlyTitle" xml:space="preserve"><value>Preview only</value></data>
+  <data name="PreviewOnlyBody" xml:space="preserve"><value>Nothing changes until you approve it.</value></data>
+  <data name="PartStatus_Measured" xml:space="preserve"><value>Measured</value></data>
+  <data name="TileMemoryCommit" xml:space="preserve"><value>Memory committed</value></data>
+  <data name="PartStatus_NeedsLook" xml:space="preserve"><value>Needs a look</value></data>
+  <data name="PartStatus_NotMeasured" xml:space="preserve"><value>Not measured</value></data>
+  <data name="ButtonReviewFixes" xml:space="preserve"><value>Review fixes</value></data>
+  <data name="LatencyCaptionFormat" xml:space="preserve"><value>Disk read delay {0} {1}</value></data>
+  <data name="StorageFreeUnit" xml:space="preserve"><value>% free</value></data>
+  <data name="HistoryTitle" xml:space="preserve"><value>Startup time, recent restarts</value></data>
+  <data name="FixturePill" xml:space="preserve"><value>Fixture data: made-up numbers, simulated scan</value></data>
+  <data name="FixturePillShort" xml:space="preserve"><value>Fixture data</value></data>
+  <data name="CardStartup" xml:space="preserve"><value>Startup time</value></data>
+  <data name="HomeNoFixNote" xml:space="preserve"><value>No fix is offered for this one.</value></data>
+  <data name="BasisShortFormat" xml:space="preserve"><value>{0} of {1} measured</value></data>
+  <data name="HistoryStepSlower" xml:space="preserve"><value>Slower from here</value></data>
+  <data name="HistoryStepFaster" xml:space="preserve"><value>Faster from here</value></data>
+  <data name="HistoryOlder" xml:space="preserve"><value>Older restarts</value></data>
+  <data name="HistoryLatest" xml:space="preserve"><value>Latest</value></data>
+  <data name="HistoryEarlierFormat" xml:space="preserve"><value>Earlier about {0} s</value></data>
+  <data name="HistoryRecentFormat" xml:space="preserve"><value>Recent about {0} s</value></data>
+  <data name="NavigationApp" xml:space="preserve"><value>App navigation</value></data>
+  <data name="NavStartup" xml:space="preserve"><value>Startup</value></data>
+  <data name="StartupIntro" xml:space="preserve"><value>Programs that start with Windows. Turning one off only stops it starting by itself; you can still open it and turn it back on.</value></data>
+  <data name="StartupCostNote" xml:space="preserve"><value>Windows records a startup cost only for slow items, and only when it is allowed to, so most items show “not measured”. A missing cost does not mean zero.</value></data>
+  <data name="StartupNoScanBody" xml:space="preserve"><value>The startup list comes from a scan. Run a scan from Home first.</value></data>
+  <data name="StartupEmptyTitle" xml:space="preserve"><value>No startup items found</value></data>
+  <data name="StartupEmptyBody" xml:space="preserve"><value>The last scan did not find any program that starts with Windows.</value></data>
+  <data name="ButtonStartupPreview" xml:space="preserve"><value>Preview turning off the ticked items</value></data>
+  <data name="StartupPreviewNote" xml:space="preserve"><value>Ticked items open on Home. Nothing is changed until you approve it.</value></data>
+  <data name="StartupSelectedFormat" xml:space="preserve"><value>{0} ticked.</value></data>
+  <data name="StartupSummaryFormat" xml:space="preserve"><value>{0} startup items. {1} can be previewed. A cost was measured for {2}.</value></data>
+  <data name="StartupShownFormat" xml:space="preserve"><value>Showing {0} of {1} items.</value></data>
+  <data name="ButtonShowMoreItems" xml:space="preserve"><value>Show more</value></data>
+  <data name="StartupCostNotMeasured" xml:space="preserve"><value>Startup cost: not measured</value></data>
+  <data name="StartupCostFormat" xml:space="preserve"><value>Startup cost: {0} s</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>%</value></data>
+  <data name="StartupStateOn" xml:space="preserve"><value>Starts with Windows</value></data>
+  <data name="StartupStateOff" xml:space="preserve"><value>Turned off</value></data>
+  <data name="StartupStateUnknown" xml:space="preserve"><value>State unknown</value></data>
+  <data name="StartupSource_RunKeyMachine" xml:space="preserve"><value>Run list (all users)</value></data>
+  <data name="StartupSource_RunKeyUser" xml:space="preserve"><value>Run list (this user)</value></data>
+  <data name="StartupSource_RunKey32" xml:space="preserve"><value>Run list (all users, 32-bit)</value></data>
+  <data name="StartupSource_StartupFolderMachine" xml:space="preserve"><value>Startup folder (all users)</value></data>
+  <data name="StartupSource_StartupFolderUser" xml:space="preserve"><value>Startup folder (this user)</value></data>
+  <data name="StartupSource_ScheduledTaskLogon" xml:space="preserve"><value>Sign-in task</value></data>
+  <data name="StartupSource_ServiceAuto" xml:space="preserve"><value>Automatic service</value></data>
+  <data name="StartupReason_AlreadyDisabled" xml:space="preserve"><value>Already turned off in Windows.</value></data>
+  <data name="StartupReason_ExplainedOnly" xml:space="preserve"><value>This starts from a startup folder, a sign-in task or a service. This version cannot change it yet.</value></data>
+  <data name="StartupReason_MicrosoftPublisher" xml:space="preserve"><value>Published by Microsoft, so it is left as it is.</value></data>
+  <data name="StartupReason_NoTemplate" xml:space="preserve"><value>This version cannot preview turning this one off yet.</value></data>
+  <data name="StartupDetailFormat" xml:space="preserve"><value>Id: {0}. Fix: {1}</value></data>
+  <data name="StartupDetailDiscovered" xml:space="preserve"><value>found on this PC (not in the catalog)</value></data>
+  <data name="ChipStartupOff" xml:space="preserve"><value>Already off</value></data>
+  <data name="ChipStartupOffHint" xml:space="preserve"><value>Windows already stops this one from starting.</value></data>
+  <data name="ChipStartupMicrosoft" xml:space="preserve"><value>Microsoft</value></data>
+  <data name="ChipStartupMicrosoftHint" xml:space="preserve"><value>Published by Microsoft and left as it is.</value></data>
+  <data name="ChipStartupExplained" xml:space="preserve"><value>Explained only</value></data>
+  <data name="ChipStartupExplainedHint" xml:space="preserve"><value>Shown with a reason; this version cannot change it.</value></data>
+  <data name="SimChangeStartupItem" xml:space="preserve"><value>Startup item</value></data>
+  <data name="ReviewGroup_Startup" xml:space="preserve"><value>Startup</value></data>
+  <data name="ReviewGroup_Debloat" xml:space="preserve"><value>Debloat</value></data>
+  <data name="ReviewGroup_Gaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="ReviewGroup_Cleanup" xml:space="preserve"><value>Cleanup</value></data>
+  <data name="ReviewGroup_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="ReviewEntryFormat" xml:space="preserve"><value>Entry: {0}.</value></data>
+  <data name="ReviewSkippedFormat" xml:space="preserve"><value>{0} of the chosen fixes are not offered here and were skipped.</value></data>
+  <data name="StartupPreviewUnavailable" xml:space="preserve"><value>The engine cannot preview turning off discovered startup items yet. Nothing was changed.</value></data>
+  <data name="ProfilesHeading" xml:space="preserve"><value>Quick setups</value></data>
+  <data name="ProfilesIntro" xml:space="preserve"><value>Pick one to list its fixes on Home, ticked. Nothing runs until you approve it.</value></data>
+  <data name="ProfileCountFormat" xml:space="preserve"><value>{0} fixes</value></data>
+  <data name="ButtonProfileReview" xml:space="preserve"><value>Show on Home</value></data>
+  <data name="FixProfileGamingTitle" xml:space="preserve"><value>Gaming</value></data>
+  <data name="FixProfileGamingBody" xml:space="preserve"><value>Startup items and background programs that could get in the way during games.</value></data>
+  <data name="FixProfileBatteryTitle" xml:space="preserve"><value>Laptop battery</value></data>
+  <data name="FixProfileBatteryBody" xml:space="preserve"><value>Background items that keep running while you are on battery.</value></data>
+  <data name="FixProfileWorkTitle" xml:space="preserve"><value>Work</value></data>
+  <data name="FixProfileWorkBody" xml:space="preserve"><value>Startup extras and leftovers, keeping the tools you work with.</value></data>
+  <data name="PendingHeading" xml:space="preserve"><value>Waiting for enough restarts</value></data>
+  <data name="PendingIntro" xml:space="preserve"><value>These changes were really applied. A result appears once enough restarts are measured; previews never count.</value></data>
+  <data name="PendingProgressFormat" xml:space="preserve"><value>Collecting restarts: {0} of {1}</value></data>
+  <data name="PendingSinceFormat" xml:space="preserve"><value>Applied {0}.</value></data>
+  <data name="AttrHeading" xml:space="preserve"><value>Slower since an update or driver</value></data>
+  <data name="AttrIntro" xml:space="preserve"><value>Windows updates and driver installs that line up with a slowdown in your stored measurements. Suspected means the timing fits but is not proof; Confirmed means it was measured.</value></data>
+  <data name="AttrNoData" xml:space="preserve"><value>No data yet: this needs stored restarts and update history from the background check.</value></data>
+  <data name="AttrNone" xml:space="preserve"><value>No update or driver is linked to a slowdown.</value></data>
+  <data name="AttrLine_WindowsUpdate" xml:space="preserve"><value>{0} has been slower since the Windows update {1}.</value></data>
+  <data name="AttrLine_Driver" xml:space="preserve"><value>{0} has been slower since the driver {1}.</value></data>
+  <data name="AttrLine_Other" xml:space="preserve"><value>{0} has been slower since {1}.</value></data>
+  <data name="AttrMetricOther" xml:space="preserve"><value>Performance</value></data>
+  <data name="ConfigHeading" xml:space="preserve"><value>Configuration file</value></data>
+  <data name="ConfigIntro" xml:space="preserve"><value>A configuration file lists only fix ids, never settings values, paths or commands. Importing only lists the fixes on Home; nothing is changed.</value></data>
+  <data name="ConfigUnavailable" xml:space="preserve"><value>Saving and loading a configuration file is not available in this build yet.</value></data>
+  <data name="ButtonConfigExport" xml:space="preserve"><value>Export configuration…</value></data>
+  <data name="ButtonConfigImport" xml:space="preserve"><value>Import configuration…</value></data>
+  <data name="ButtonConfigReview" xml:space="preserve"><value>Show on Home</value></data>
+  <data name="ConfigSavedFormat" xml:space="preserve"><value>Saved a configuration with {0} applied fixes.</value></data>
+  <data name="ConfigNotSaved" xml:space="preserve"><value>Nothing was saved.</value></data>
+  <data name="ConfigRefused" xml:space="preserve"><value>That file could not be read as a configuration, so it was ignored.</value></data>
+  <data name="ConfigRead" xml:space="preserve"><value>File read.</value></data>
+  <data name="ConfigSummaryFormat" xml:space="preserve"><value>{0} fixes can be shown on Home. {1} were skipped because they are not offered here.</value></data>
+  <data name="WinGetHeading" xml:space="preserve"><value>Apps (WinGet)</value></data>
+  <data name="WinGetIntro" xml:space="preserve"><value>A read-only list of the apps WinGet knows about and which have an update. This app never installs or updates anything.</value></data>
+  <data name="ButtonWinGetCheck" xml:space="preserve"><value>Check now</value></data>
+  <data name="WinGetSummaryFormat" xml:space="preserve"><value>{0} apps found, {1} with an update available.</value></data>
+  <data name="WinGetState_OkEmpty" xml:space="preserve"><value>WinGet found no apps.</value></data>
+  <data name="WinGetState_NotInstalled" xml:space="preserve"><value>WinGet is not installed on this PC, so there is no list.</value></data>
+  <data name="WinGetState_Failed" xml:space="preserve"><value>WinGet could not be read this time. You can try again.</value></data>
+  <data name="WinGetState_NotChecked" xml:space="preserve"><value>Not checked yet. Press Check now.</value></data>
+  <data name="WinGetState_NotCheckedAfterTry" xml:space="preserve"><value>WinGet could not be read in this build, so there is no list.</value></data>
+  <data name="WinGetUpdateFormat" xml:space="preserve"><value>Update available: {0}</value></data>
+  <data name="WinGetShownFormat" xml:space="preserve"><value>Showing {0} of {1} apps.</value></data>
+  <data name="ConfirmHeading" xml:space="preserve"><value>Confirm the changes</value></data>
+  <data name="ConfirmIntro" xml:space="preserve"><value>Changes are allowed on this PC. The tier and whether each change can be undone are what the engine reports. Items that need your OK start unticked: tick each one you want. Nothing changes until you select Make these changes.</value></data>
+  <data name="ButtonApplyChanges" xml:space="preserve"><value>Make these changes</value></data>
+  <data name="PlanModeApplied" xml:space="preserve"><value>The engine reports what it did below. Each change it made is recorded so it can be undone where possible.</value></data>
+  <data name="ApplyPreviewChanged" xml:space="preserve"><value>The preview has changed. Preview the changes again and confirm them.</value></data>
+  <data name="ApplyDone" xml:space="preserve"><value>The changes were made. Each one is listed in History, where you can undo it.</value></data>
+  <data name="ApplyPartial" xml:space="preserve"><value>Not every change was made. See each entry below; the ones that were made are listed in History.</value></data>
+  <data name="ApplyNotLive" xml:space="preserve"><value>The engine is in preview mode, so nothing was changed.</value></data>
+  <data name="ChangeIdFormat" xml:space="preserve"><value>(change {0})</value></data>
+  <data name="ReviewLiveNote" xml:space="preserve"><value>Changes are allowed on this PC. A preview still changes nothing: after it, you confirm each change before anything is made.</value></data>
+  <data name="ChecklistIntroLive" xml:space="preserve"><value>Ticking items asks for a preview only. Nothing on this PC changes until you confirm the changes after the preview.</value></data>
+  <data name="Engine_ConnectedLive" xml:space="preserve"><value>Engine: connected, changes allowed</value></data>
+  <data name="ChangesLiveNote" xml:space="preserve"><value>Changes are allowed on this PC. Undo asks the engine to put back what was there before; it tells you plainly when it cannot.</value></data>
+  <data name="UndoNotLive" xml:space="preserve"><value>The engine is in preview mode, so nothing was undone.</value></data>
+  <data name="ApplyOptInHeading" xml:space="preserve"><value>Allow Revifox to make changes</value></data>
+  <data name="ApplyOptInHelp" xml:space="preserve"><value>Off until you turn it on. When it is on, only fixes the engine allows on this PC can run, each one only after you confirm it, and they are reversible wherever possible. A fix not tested on your Windows also asks you to accept a warning. Every change is recorded, and you can undo it from History while this is on. Windows asks for administrator permission each time you switch this.</value></data>
+  <data name="ApplyOptInMode_Live" xml:space="preserve"><value>The engine reports: changes allowed.</value></data>
+  <data name="ApplyOptInMode_DryRun" xml:space="preserve"><value>The engine reports: preview only, nothing is changed.</value></data>
+  <data name="ApplyOptInMode_Unknown" xml:space="preserve"><value>The engine is not running right now, so its mode is not known. It will be checked the next time it answers.</value></data>
+  <data name="ApplyOptInStillPreview" xml:space="preserve"><value>You turned this on, but the engine still reports preview only. That happens when its fix catalog is not a signed, verified catalog, when no fix can be applied on this PC, or when the engine was already running: it picks up the setting the next time it starts.</value></data>
+  <data name="ApplyOptInStillLive" xml:space="preserve"><value>You turned this off, but the engine was already running and still reports that changes are allowed until it restarts. Revifox will not offer to make changes in the meantime.</value></data>
+  <data name="ApplyOptInResult_Succeeded" xml:space="preserve"><value>Done. The engine&apos;s own report is shown below.</value></data>
+  <data name="ApplyOptInResult_Cancelled" xml:space="preserve"><value>Cancelled. Nothing was changed.</value></data>
+  <data name="ApplyOptInResult_Failed" xml:space="preserve"><value>The setting could not be changed. Nothing was changed.</value></data>
+  <data name="ApplyOptInResult_Unavailable" xml:space="preserve"><value>The installed engine was not found, so the setting could not be changed.</value></data>
+  <data name="ApplyOptInPortable" xml:space="preserve"><value>Portable mode is diagnosis-only. Install Revifox with its installer to allow changes.</value></data>
+  <data name="ApplyOptInFixture" xml:space="preserve"><value>Not available with example data: nothing on this PC can be changed.</value></data>
+  <data name="Engine_PortableDiagnosisOnly" xml:space="preserve"><value>Disabled in portable mode (scanning and diagnosis only)</value></data>
+  <data name="ReviewPortableNote" xml:space="preserve"><value>Portable mode is for scanning and diagnosis only. Fix previews and system changes are disabled here; install Revifox with its installer to preview or apply fixes.</value></data>
+  <data name="ReviewPortableMismatchNote" xml:space="preserve"><value>This portable copy is a different version from the Revifox installed on this PC, so it is scanning and diagnosis only. Use a portable copy of the same version, or update the installed one.</value></data>
+  <data name="ReviewPortableHelperNote" xml:space="preserve"><value>This portable copy makes changes through the Revifox installed on this PC. Changes and history are kept there, and Windows asks for your permission when it starts.</value></data>
+  <data name="ChangesPortableTitle" xml:space="preserve"><value>Portable mode is for scanning and diagnosis</value></data>
+  <data name="ChangesPortableBody" xml:space="preserve"><value>Portable mode is for scanning and diagnosis only. Change history, undo, and system fixes are unavailable here; install Revifox with its installer to make or undo changes.</value></data>
+  <data name="ApplyOptInDiagnosisOnly" xml:space="preserve"><value>This build is scan-and-diagnose only. Making changes is disabled here.</value></data>
+  <data name="DiagnosisOnlyTitle" xml:space="preserve"><value>Scan &amp; diagnose only</value></data>
+  <data name="DiagnosisOnlyBody" xml:space="preserve"><value>This build only scans and diagnoses. Nothing on this PC is changed.</value></data>
+  <data name="Engine_DiagnosisOnly" xml:space="preserve"><value>Scan &amp; diagnose only (changes disabled)</value></data>
+  <data name="ReviewDiagnosisOnlyNote" xml:space="preserve"><value>This build is scan-and-diagnose only. Fix previews and system changes are disabled here.</value></data>
+  <data name="ButtonShowOlder" xml:space="preserve"><value>Show older changes</value></data>
+  <data name="RevertAllRemainingFormat" xml:space="preserve"><value>{0} more are left for the next pass. Run “Revert all changes” again to continue.</value></data>
+  <data name="RevertAllDeclined" xml:space="preserve"><value>Approval was declined. Nothing was undone.</value></data>
+  <data name="RevertAllPlanChanged" xml:space="preserve"><value>The list changed before approval, so nothing was undone. Preview it again.</value></data>
+  <data name="RevertAllUnknown" xml:space="preserve"><value>The engine stopped answering, so some changes may already have been undone. Check the list above before trying again.</value></data>
+  <data name="ChangesDiagnosisOnlyBanner" xml:space="preserve"><value>This build is scan-and-diagnose only. No changes have been made; Apply and Undo are disabled.</value></data>
+  <data name="QuarantineDiagnosisOnly" xml:space="preserve"><value>This build is scan-and-diagnose only. File quarantine is disabled.</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>Welcome to Revifox</value></data>
+  <data name="WelcomeMessage" xml:space="preserve"><value>Revifox is free and open source. Support our development by joining the BlackCore community.</value></data>
+  <data name="WelcomeJoin" xml:space="preserve"><value>Join BlackCore on Telegram</value></data>
+  <data name="WelcomeLater" xml:space="preserve"><value>Maybe later</value></data>
+  <data name="AboutHeading" xml:space="preserve"><value>About</value></data>
+  <data name="AboutLicense" xml:space="preserve"><value>Free software under the GNU General Public License, version 3 only, with no warranty. You may share and change it under that license. The full text is in the LICENSE file in the folder where the app is installed or unzipped.</value></data>
+  <data name="AboutCommunityWebsite" xml:space="preserve"><value>BlackCore website</value></data>
+  <data name="AboutProductWebsite" xml:space="preserve"><value>Revifox website: {0}</value></data>
+  <data name="AboutOpenProductWebsite" xml:space="preserve"><value>Revifox website</value></data>
+  <data name="AboutComingSoon" xml:space="preserve"><value>Coming soon</value></data>
+  <data name="ResultPerFixHeadingFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="ResultAppliedDateFormat" xml:space="preserve"><value>Applied {0}.</value></data>
+  <data name="ResultAppliedRevertedDateFormat" xml:space="preserve"><value>Applied {0} (later reverted; only boots before revert were counted).</value></data>
+  <data name="ResultSharedBatchNote" xml:space="preserve"><value>Applied in the same batch as other changes; individual effect cannot be isolated.</value></data>
+  <data name="ApplyBlockedUnresolvedRecovery" xml:space="preserve"><value>New live changes are blocked until unresolved crash-recovery or conflict items on Changes &amp; Undo are reviewed.</value></data>
+  <data name="RecoverySummaryFormat" xml:space="preserve"><value>Crash recovery ran when the engine started: {0}</value></data>
+  <data name="RecoveryNeedsDecisionFormat" xml:space="preserve"><value>{0} change(s) need your decision on this screen (Undo or Keep current).</value></data>
+  <data name="ChangeOtherAccountNote" xml:space="preserve"><value>Revifox cannot change this from here: the setting belongs to another Windows account, or an earlier version recorded it without noting the account.</value></data>
+  <data name="KeepForfeitsUndo" xml:space="preserve"><value>Keeping the current setting gives up Undo for this change.</value></data>
+  <data name="RecoveryUncheckedFormat" xml:space="preserve"><value>The engine could not check {0} change(s), so new changes are paused. Try again, or keep the current setting.</value></data>
+  <data name="ReviewOtherAccountReason" xml:space="preserve"><value>This changes a setting of your own Windows account. Windows was approved with a different administrator account, so Revifox cannot change it.</value></data>
+  <data name="RevertAllConfirmCheck" xml:space="preserve"><value>I reviewed the list above and want to revert all eligible changes</value></data>
+  <data name="ButtonRevertAllConfirm" xml:space="preserve"><value>Confirm revert all</value></data>
+  <data name="RevertAllNothingToRevert" xml:space="preserve"><value>There are no applied changes to revert.</value></data>
+  <data name="RevertAllPreviewFormat" xml:space="preserve"><value>Preview: {0} can be restored, {1} already clean, {2} skipped (conflicts, policy, or other account), {3} failed.</value></data>
+  <data name="RevertAllResultSummaryFormat" xml:space="preserve"><value>Summary: {0} restored, {1} already clean, {2} skipped or unchanged, {3} failed.</value></data>
+  <data name="RevertAllDoneClean" xml:space="preserve"><value>All eligible tracked changes were restored cleanly.</value></data>
+  <data name="RevertAllDonePartial" xml:space="preserve"><value>Revert finished with items skipped or unresolved. Review the details above — restoration is not complete.</value></data>
+  <data name="RevertAllNotLive" xml:space="preserve"><value>The engine is in preview mode, so nothing was reverted. Turn on “Allow Revifox to make changes” first.</value></data>
+  <data name="UpdatesHeading" xml:space="preserve"><value>Updates</value></data>
+  <data name="UpdatesCurrentVersionFormat" xml:space="preserve"><value>Installed version: {0}</value></data>
+  <data name="UpdatesAutoCheck" xml:space="preserve"><value>Automatically check for updates on startup</value></data>
+  <data name="UpdatesIncludePrereleases" xml:space="preserve"><value>Include pre-releases (Beta and RC)</value></data>
+  <data name="ButtonCheckForUpdates" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="UpdatesNotConfigured" xml:space="preserve"><value>Update checks are inactive until the official GitHub repository is configured.</value></data>
+  <data name="UpdatesUpToDateFormat" xml:space="preserve"><value>Revifox {0} is up to date.</value></data>
+  <data name="UpdatesChannelStable" xml:space="preserve"><value>Stable</value></data>
+  <data name="UpdatesChannelPrerelease" xml:space="preserve"><value>Pre-release</value></data>
+  <data name="UpdatesAvailableFormat" xml:space="preserve"><value>Version {0} ({1}) · {2}</value></data>
+  <data name="UpdatesFoundStatusFormat" xml:space="preserve"><value>A verified release ({0}) is available. Review the notes below before downloading.</value></data>
+  <data name="UpdatesReleaseNotesLabel" xml:space="preserve"><value>Release notes</value></data>
+  <data name="UpdatesConfirmInstall" xml:space="preserve"><value>I want to download, verify the signature and checksum, and launch the installer</value></data>
+  <data name="ButtonDownloadInstallUpdate" xml:space="preserve"><value>Download and install update</value></data>
+  <data name="UpdatesDownloadingFormat" xml:space="preserve"><value>Downloading and verifying Revifox {0}…</value></data>
+  <data name="UpdatesVerifyFailedFormat" xml:space="preserve"><value>Update refused: {0}</value></data>
+  <data name="UpdatesInstallerLaunchedFormat" xml:space="preserve"><value>The update to Revifox {0} has started. Revifox closes now; open it again when the update window says it is done.</value></data>
+  <data name="UpdatesInstallerLaunchFailed" xml:space="preserve"><value>The verified installer could not be started.</value></data>
+  <data name="UpdatesRateLimited" xml:space="preserve"><value>GitHub API rate limit reached. Try again later.</value></data>
+  <data name="UpdatesRateLimitedUntilFormat" xml:space="preserve"><value>GitHub API rate limit reached. Try again after {0}.</value></data>
+  <data name="UpdatesOfflineOrError" xml:space="preserve"><value>Could not check for updates right now (offline or network error).</value></data>
+  <data name="ApplyConsentDenied" xml:space="preserve"><value>Protected confirmation was declined. Your selection was kept and nothing was changed.</value></data>
+  <data name="ApplyConsentUnavailable" xml:space="preserve"><value>The protected confirmation screen could not be shown, so you were not asked and nothing was changed. Your selection was kept. Try again; if it keeps happening, restart Revifox.</value></data>
+  <data name="ConsentUnavailable" xml:space="preserve"><value>The protected confirmation screen could not be shown, so nothing was changed. Try again.</value></data>
+  <data name="RevertAllConsentUnavailable" xml:space="preserve"><value>The protected confirmation screen could not be shown, so nothing was undone. Try again.</value></data>
+  <data name="ApplyConsentExpired" xml:space="preserve"><value>The protected confirmation timed out before it was decided, so nothing was changed. Your selection was kept. Try again.</value></data>
+  <data name="ConsentExpired" xml:space="preserve"><value>The protected confirmation timed out before it was decided, so nothing was changed. Try again.</value></data>
+  <data name="RevertAllExpired" xml:space="preserve"><value>The protected confirmation timed out before it was decided, so nothing was undone. Try again.</value></data>
+  <data name="ApplyRest_Expired" xml:space="preserve"><value>The next protected confirmation then timed out, so the rest were not changed. They are still selected.</value></data>
+  <data name="ApplyRest_Unavailable" xml:space="preserve"><value>The protected confirmation screen then could not be shown, so the rest were not changed. They are still selected.</value></data>
+  <data name="ButtonOptimizeSelected" xml:space="preserve"><value>Optimize selected</value></data>
+  <data name="ButtonViewResults" xml:space="preserve"><value>View results</value></data>
+  <data name="ButtonViewUndo" xml:space="preserve"><value>Undo &amp; history</value></data>
+  <data name="HomeStartupHeading" xml:space="preserve"><value>Startup optimization</value></data>
+  <data name="HomeStartupSelectedFormat" xml:space="preserve"><value>{0} selected</value></data>
+  <data name="HomeStartupRecommendedTag" xml:space="preserve"><value>Recommended</value></data>
+  <data name="HomeStartupManualTag" xml:space="preserve"><value>Manual option</value></data>
+  <data name="HomeStartupTradeOff" xml:space="preserve"><value>App remains installed and opens normally on demand; reversible at any time.</value></data>
+  <data name="HomePendingSummaryFormat" xml:space="preserve"><value>{0} applied change(s) pending comparable boots.</value></data>
+  <data name="HomeResultsSummaryFormat" xml:space="preserve"><value>{0} measured optimization outcome(s) ready to review.</value></data>
+  <data name="OutcomeHeading" xml:space="preserve"><value>Measured optimization outcomes</value></data>
+  <data name="OutcomeStatePrefix" xml:space="preserve"><value>State</value></data>
+  <data name="OutcomeStabilityPrefix" xml:space="preserve"><value>Stability</value></data>
+  <data name="OutcomePerformancePrefix" xml:space="preserve"><value>Performance</value></data>
+  <data name="OutcomeSamplesFormat" xml:space="preserve"><value>Before: {0} · After: {1} · Excluded: {2}</value></data>
+  <data name="OutcomeAttributionVerified" xml:space="preserve"><value>Target launch attribution verified</value></data>
+  <data name="OutcomeAttributionBatchOnly" xml:space="preserve"><value>Batch-scoped (shared window)</value></data>
+  <data name="OutcomeAttributionUnverified" xml:space="preserve"><value>Target attribution unverified</value></data>
+  <data name="OutcomeState_Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="OutcomeState_Applied" xml:space="preserve"><value>State verified</value></data>
+  <data name="OutcomeState_PendingReboot" xml:space="preserve"><value>Pending reboot</value></data>
+  <data name="OutcomeState_Reverted" xml:space="preserve"><value>Reverted</value></data>
+  <data name="OutcomeState_Conflict" xml:space="preserve"><value>Conflict</value></data>
+  <data name="OutcomeState_Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="OutcomeStability_Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="OutcomeStability_PendingWindow" xml:space="preserve"><value>Observing stability window</value></data>
+  <data name="OutcomeStability_Stable" xml:space="preserve"><value>Stable</value></data>
+  <data name="OutcomeStability_AdverseSignal" xml:space="preserve"><value>Adverse signal</value></data>
+  <data name="OutcomePerformance_Pending" xml:space="preserve"><value>Pending comparable boots</value></data>
+  <data name="OutcomePerformance_Improved" xml:space="preserve"><value>Improved</value></data>
+  <data name="OutcomePerformance_NoMeasurableChange" xml:space="preserve"><value>No measurable change</value></data>
+  <data name="OutcomePerformance_Regressed" xml:space="preserve"><value>Regressed</value></data>
+  <data name="OutcomePerformance_Inconclusive" xml:space="preserve"><value>Inconclusive</value></data>
+  <data name="ButtonDeepScan" xml:space="preserve"><value>Deep scan</value></data>
+  <data name="BenchmarkRunCompute" xml:space="preserve"><value>Run compute benchmark</value></data>
+  <data name="BenchmarkRunMemory" xml:space="preserve"><value>Run memory benchmark</value></data>
+  <data name="BenchmarkRunning" xml:space="preserve"><value>Benchmark running…</value></data>
+  <data name="BenchmarkCanceled" xml:space="preserve"><value>Benchmark canceled.</value></data>
+  <data name="BenchmarkFailed" xml:space="preserve"><value>The benchmark result could not be collected or saved.</value></data>
+  <data name="BenchmarkCompleted" xml:space="preserve"><value>Completed. Median {0} {1}.</value></data>
+  <data name="MonitorStart" xml:space="preserve"><value>Start CPU monitor</value></data>
+  <data name="MonitorStop" xml:space="preserve"><value>Stop CPU monitor</value></data>
+  <data name="MonitorWaiting" xml:space="preserve"><value>Waiting for a CPU sample…</value></data>
+  <data name="MonitorCpu" xml:space="preserve"><value>Last CPU sample: {0}%</value></data>
+  <data name="MonitorUnavailable" xml:space="preserve"><value>CPU monitoring is unavailable.</value></data>
+  <data name="BenchmarkRunStorage" xml:space="preserve"><value>Run cached storage read</value></data>
+  <data name="BenchmarkRunRender" xml:space="preserve"><value>Run offscreen WPF rendering</value></data>
+  <data name="BenchmarkHistoryTitle" xml:space="preserve"><value>Recent benchmarks</value></data>
+  <data name="BenchmarkUndoTitle" xml:space="preserve"><value>Post-Undo benchmark comparisons</value></data>
+  <data name="BenchmarkHistoryLine" xml:space="preserve"><value>{0} · {1} · {2}</value></data>
+  <data name="BenchmarkUndoLine" xml:space="preserve"><value>After Undo of {0} · {1} · {2} ({3} active, {4} after Undo)</value></data>
+  <data name="BenchmarkDomain_Compute" xml:space="preserve"><value>Compute</value></data>
+  <data name="BenchmarkDomain_Memory" xml:space="preserve"><value>Memory</value></data>
+  <data name="BenchmarkDomain_Storage" xml:space="preserve"><value>Cached storage read</value></data>
+  <data name="BenchmarkDomain_Responsiveness" xml:space="preserve"><value>WPF bitmap rendering (p95)</value></data>
+  <data name="BenchmarkStatus_HighNoiseInconclusive" xml:space="preserve"><value>Inconclusive due to noise</value></data>
+  <data name="BenchmarkStatus_AbortedPower" xml:space="preserve"><value>Stopped due to power state</value></data>
+  <data name="BenchmarkStatus_AbortedLowMemory" xml:space="preserve"><value>Stopped due to low memory</value></data>
+  <data name="BenchmarkStatus_SkippedUnsupportedOrDamaged" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="BenchmarkStatus_ChecksumMismatch" xml:space="preserve"><value>Dataset integrity check failed</value></data>
+  <data name="BenchmarkStatus_Canceled" xml:space="preserve"><value>Canceled</value></data>
+  <data name="BenchmarkStatus_AbortedSafety" xml:space="preserve"><value>Stopped by safety limit</value></data>
+  <data name="DebloatAdvisoryHeading" xml:space="preserve"><value>Application recommendations</value></data>
+  <data name="DebloatAdvisoryIntro" xml:space="preserve"><value>Read-only application review. Nothing is preselected for removal.</value></data>
+  <data name="DriverAdvisoryHeading" xml:space="preserve"><value>Driver advisories</value></data>
+  <data name="NavLibrary" xml:space="preserve"><value>Library</value></data>
+  <data name="NavApps" xml:space="preserve"><value>Apps</value></data>
+  <data name="NavGaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="NavDiagnostics" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="NavHistory" xml:space="preserve"><value>History</value></data>
+  <data name="NavToggle" xml:space="preserve"><value>Collapse or expand navigation</value></data>
+  <data name="NavOverview" xml:space="preserve"><value>Overview</value></data>
+  <data name="HomeSystemHeading" xml:space="preserve"><value>This PC</value></data>
+  <data name="SystemWindows" xml:space="preserve"><value>Windows</value></data>
+  <data name="SystemProcessor" xml:space="preserve"><value>Processor</value></data>
+  <data name="SystemMemory" xml:space="preserve"><value>Memory</value></data>
+  <data name="SystemDrive" xml:space="preserve"><value>System drive, free of total</value></data>
+  <data name="JourneyName" xml:space="preserve"><value>Optimization steps</value></data>
+  <data name="JourneyScan" xml:space="preserve"><value>Scan</value></data>
+  <data name="JourneySelect" xml:space="preserve"><value>Select</value></data>
+  <data name="JourneyOptimize" xml:space="preserve"><value>Optimize</value></data>
+  <data name="JourneyResults" xml:space="preserve"><value>Results</value></data>
+  <data name="JourneyUndo" xml:space="preserve"><value>Undo</value></data>
+  <data name="JourneyStepFormat" xml:space="preserve"><value>Step {0}: {1}</value></data>
+  <data name="JourneyCurrentFormat" xml:space="preserve"><value>Step {0}: {1}, current step</value></data>
+  <data name="HomeLevelHeading" xml:space="preserve"><value>Optimization level</value></data>
+  <data name="Level_Conservative" xml:space="preserve"><value>Conservative</value></data>
+  <data name="Level_Balanced" xml:space="preserve"><value>Balanced</value></data>
+  <data name="Level_Aggressive" xml:space="preserve"><value>Aggressive</value></data>
+  <data name="LevelHelp_Conservative" xml:space="preserve"><value>Suggests only low-risk changes that are easy to undo.</value></data>
+  <data name="LevelHelp_Balanced" xml:space="preserve"><value>Suggests more changes where there is evidence they help.</value></data>
+  <data name="LevelHelp_Aggressive" xml:space="preserve"><value>Suggests the widest set of changes. Protected items and exclusions still apply.</value></data>
+  <data name="HomePrioritiesHeading" xml:space="preserve"><value>Priorities</value></data>
+  <data name="Priority_Responsiveness" xml:space="preserve"><value>Responsiveness</value></data>
+  <data name="Priority_Gaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="Priority_Productivity" xml:space="preserve"><value>Work</value></data>
+  <data name="Priority_Battery" xml:space="preserve"><value>Battery life</value></data>
+  <data name="HomeChangesHeading" xml:space="preserve"><value>Changes you can make</value></data>
+  <data name="HomeAddedHeading" xml:space="preserve"><value>Added by you</value></data>
+  <data name="HomeStartupChange" xml:space="preserve"><value>On at startup → Off at startup</value></data>
+  <data name="HomeNothingToChange" xml:space="preserve"><value>Nothing is suggested right now. You can still choose individual changes in the Library.</value></data>
+  <data name="ButtonBrowseLibrary" xml:space="preserve"><value>Browse all changes</value></data>
+  <data name="ButtonDiscardPlan" xml:space="preserve"><value>Close this preview</value></data>
+  <data name="HomeOptimizeHelp" xml:space="preserve"><value>Optimize checks your selection first. Windows then asks you to approve the exact changes.</value></data>
+  <data name="LibraryCategory_Performance" xml:space="preserve"><value>Performance</value></data>
+  <data name="LibraryCategory_Gaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="LibraryCategory_Privacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="LibraryCategory_Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="LibraryCategory_Apps" xml:space="preserve"><value>Apps</value></data>
+  <data name="LibraryCategory_Repair" xml:space="preserve"><value>Repair and cleanup</value></data>
+  <data name="LibraryCategory_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="LibrarySub_Startup" xml:space="preserve"><value>Startup apps</value></data>
+  <data name="LibrarySub_Services" xml:space="preserve"><value>Background services</value></data>
+  <data name="LibrarySub_Power" xml:space="preserve"><value>Power and sleep</value></data>
+  <data name="LibrarySub_Network" xml:space="preserve"><value>Network</value></data>
+  <data name="LibrarySub_Telemetry" xml:space="preserve"><value>Data and suggestions</value></data>
+  <data name="LibrarySub_Effects" xml:space="preserve"><value>Visual effects</value></data>
+  <data name="LibrarySub_Desktop" xml:space="preserve"><value>Desktop and input</value></data>
+  <data name="LibrarySub_GameFeatures" xml:space="preserve"><value>Game features</value></data>
+  <data name="LibrarySub_Graphics" xml:space="preserve"><value>Graphics</value></data>
+  <data name="LibrarySub_Removal" xml:space="preserve"><value>Remove apps</value></data>
+  <data name="LibrarySub_Cleanup" xml:space="preserve"><value>Disk cleanup</value></data>
+  <data name="LibrarySub_Features" xml:space="preserve"><value>Windows features</value></data>
+  <data name="LibrarySub_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Scope_User" xml:space="preserve"><value>Your account</value></data>
+  <data name="Scope_Machine" xml:space="preserve"><value>Whole PC</value></data>
+  <data name="Scope_WhereFound" xml:space="preserve"><value>Where it is registered</value></data>
+  <data name="Risk_Safe" xml:space="preserve"><value>Low risk</value></data>
+  <data name="Risk_NeedsOk" xml:space="preserve"><value>Needs your OK</value></data>
+  <data name="Risk_Permanent" xml:space="preserve"><value>Cannot be fully undone</value></data>
+  <data name="FilterAllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="FilterAllScopes" xml:space="preserve"><value>Any scope</value></data>
+  <data name="FilterAllRisks" xml:space="preserve"><value>Any risk</value></data>
+  <data name="FilterAllAvailability" xml:space="preserve"><value>Any availability</value></data>
+  <data name="Filter_CanApply" xml:space="preserve"><value>Can be applied here</value></data>
+  <data name="Filter_PreviewOnly" xml:space="preserve"><value>Preview only here</value></data>
+  <data name="FilterCategoryName" xml:space="preserve"><value>Category</value></data>
+  <data name="FilterScopeName" xml:space="preserve"><value>Scope</value></data>
+  <data name="FilterRiskName" xml:space="preserve"><value>Risk</value></data>
+  <data name="FilterAvailabilityName" xml:space="preserve"><value>Availability</value></data>
+  <data name="LibrarySearch" xml:space="preserve"><value>Search changes</value></data>
+  <data name="LibraryCurrentLabel" xml:space="preserve"><value>Now:</value></data>
+  <data name="LibraryProposedLabel" xml:space="preserve"><value>After:</value></data>
+  <data name="LibraryCurrentNotRead" xml:space="preserve"><value>Not read yet</value></data>
+  <data name="LibraryCurrentUnknown" xml:space="preserve"><value>Not known</value></data>
+  <data name="LibraryStartupNotFound" xml:space="preserve"><value>Not found on this PC</value></data>
+  <data name="LibraryChecking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="LibraryCheckFailed" xml:space="preserve"><value>Could not check. The engine is not available or approval was not given. Nothing was changed.</value></data>
+  <data name="ButtonCheckCurrent" xml:space="preserve"><value>Check current value</value></data>
+  <data name="CheckCurrentHelp" xml:space="preserve"><value>Starts the Revifox engine, so Windows may ask for administrator approval. Nothing is changed.</value></data>
+  <data name="StateOn" xml:space="preserve"><value>On</value></data>
+  <data name="StateOff" xml:space="preserve"><value>Off</value></data>
+  <data name="StateRemoved" xml:space="preserve"><value>Removed from your account</value></data>
+  <data name="StateDeleted" xml:space="preserve"><value>Files deleted</value></data>
+  <data name="StateMillisecondsFormat" xml:space="preserve"><value>{0:0} ms</value></data>
+  <data name="StateMinutesFormat" xml:space="preserve"><value>{0:0} minutes</value></data>
+  <data name="StatePercentFormat" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="StateServiceFormat" xml:space="preserve"><value>Start type: {0}</value></data>
+  <data name="ServiceStart_Automatic" xml:space="preserve"><value>Automatic</value></data>
+  <data name="ServiceStart_AutomaticDelayed" xml:space="preserve"><value>Automatic (delayed)</value></data>
+  <data name="ServiceStart_Manual" xml:space="preserve"><value>Manual</value></data>
+  <data name="ServiceStart_Disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="RestartNeeded" xml:space="preserve"><value>Needs a restart to take effect.</value></data>
+  <data name="RestartNone" xml:space="preserve"><value>No restart is listed for this change.</value></data>
+  <data name="LibraryNoRequirements" xml:space="preserve"><value>No prerequisites.</value></data>
+  <data name="LibraryPrerequisiteFormat" xml:space="preserve"><value>Needs {0} to be selected too.</value></data>
+  <data name="Dependency_PrintersInstalled" xml:space="preserve"><value>Only when no printer is installed.</value></data>
+  <data name="Dependency_BluetoothAdapter" xml:space="preserve"><value>Only when there is no Bluetooth adapter.</value></data>
+  <data name="Dependency_SearchDependents" xml:space="preserve"><value>Only when nothing depends on Windows Search.</value></data>
+  <data name="Dependency_BatteryPresent" xml:space="preserve"><value>Only on a PC with a battery.</value></data>
+  <data name="LibraryPolicyNote" xml:space="preserve"><value>Organization policy and Windows state are checked again at preview and apply.</value></data>
+  <data name="LibraryVersionsFormat" xml:space="preserve"><value>Windows versions: {0}</value></data>
+  <data name="LibraryDiscoveredAvailability" xml:space="preserve"><value>Checked for this item at preview.</value></data>
+  <data name="LibraryAnyStartupTitle" xml:space="preserve"><value>Turn off another startup app</value></data>
+  <data name="LibraryAnyStartupBody" xml:space="preserve"><value>Pick any app found starting with Windows from the startup list.</value></data>
+  <data name="ButtonOpenStartupList" xml:space="preserve"><value>Open startup list</value></data>
+  <data name="ButtonClearSelection" xml:space="preserve"><value>Clear</value></data>
+  <data name="ButtonContinueOnHome" xml:space="preserve"><value>Continue on Home</value></data>
+  <data name="LibraryContinueHelp" xml:space="preserve"><value>Nothing changes here. Your picks are listed on Home, where you optimize.</value></data>
+  <data name="LibraryNoMatchTitle" xml:space="preserve"><value>No changes match</value></data>
+  <data name="LibraryNoMatchBody" xml:space="preserve"><value>Try another word or set the filters back to all.</value></data>
+  <data name="LibraryUnavailableTitle" xml:space="preserve"><value>The list of changes could not be read</value></data>
+  <data name="LibraryUnavailableBody" xml:space="preserve"><value>The catalog is missing or failed its checks, so no change is offered.</value></data>
+  <data name="ButtonDetails" xml:space="preserve"><value>Details</value></data>
+  <data name="TabInstalled" xml:space="preserve"><value>Installed</value></data>
+  <data name="TabFindApps" xml:space="preserve"><value>Find apps</value></data>
+  <data name="TabUpdates" xml:space="preserve"><value>Updates</value></data>
+  <data name="AppsSearch" xml:space="preserve"><value>Search installed apps</value></data>
+  <data name="AppsFilterName" xml:space="preserve"><value>Show</value></data>
+  <data name="AppsFilterAll" xml:space="preserve"><value>All apps</value></data>
+  <data name="AppsFilterAdvice" xml:space="preserve"><value>With advice</value></data>
+  <data name="AppsFilterProtected" xml:space="preserve"><value>Protected</value></data>
+  <data name="ButtonRemovableInLibrary" xml:space="preserve"><value>Removal options and previews</value></data>
+  <data name="AppsIntro" xml:space="preserve"><value>Read from this PC's program list and your account's Store apps. Apps installed only for other accounts are not read. Nothing is selected for removal.</value></data>
+  <data name="AppsReadFailed" xml:space="preserve"><value>The list of installed apps could not be read.</value></data>
+  <data name="AppsCountFormat" xml:space="preserve"><value>{0} installed apps</value></data>
+  <data name="AppsUnknownPublisher" xml:space="preserve"><value>Unknown publisher</value></data>
+  <data name="AppsKind_Win32Arp" xml:space="preserve"><value>Desktop program</value></data>
+  <data name="AppsKind_Win32Msi" xml:space="preserve"><value>Windows Installer package</value></data>
+  <data name="AppsKind_AppXMsix" xml:space="preserve"><value>Store app</value></data>
+  <data name="AppsKind_ProvisionedAppX" xml:space="preserve"><value>Store app</value></data>
+  <data name="AppsKind_WinGetMapped" xml:space="preserve"><value>Known to WinGet</value></data>
+  <data name="AppsScopeEveryone" xml:space="preserve"><value>For everyone on this PC</value></data>
+  <data name="AppsScopeYou" xml:space="preserve"><value>For your account</value></data>
+  <data name="AppsLinkStartup" xml:space="preserve"><value>Starts with Windows: {0}</value></data>
+  <data name="AppsLinkService" xml:space="preserve"><value>Background service: {0}</value></data>
+  <data name="AppsLinkTask" xml:space="preserve"><value>Scheduled task: {0}</value></data>
+  <data name="AppsNoLinks" xml:space="preserve"><value>No startup entry, service or task was linked to this app.</value></data>
+  <data name="AppsProtected_Edge" xml:space="preserve"><value>Protected: Revifox never removes Microsoft Edge.</value></data>
+  <data name="AppsProtected_SystemComponent" xml:space="preserve"><value>Protected: part of Windows.</value></data>
+  <data name="AppsProtected_WindowsUpdate" xml:space="preserve"><value>Protected: part of Windows updates.</value></data>
+  <data name="AppsProtected_AppFramework" xml:space="preserve"><value>Protected: other apps need this component to run.</value></data>
+  <data name="AppsProtected_StoreOrPackageManager" xml:space="preserve"><value>Protected: Windows uses it to install and update apps.</value></data>
+  <data name="AppsProtected_DriverOrHardwareUtility" xml:space="preserve"><value>Protected: drives or controls your hardware.</value></data>
+  <data name="AppsProtected_SecurityOrServicing" xml:space="preserve"><value>Protected: security or Windows servicing.</value></data>
+  <data name="AppsProtected_AccessibilityOrInput" xml:space="preserve"><value>Protected: accessibility or text input.</value></data>
+  <data name="AppsRemovalProtected" xml:space="preserve"><value>Revifox does not suggest or perform its removal.</value></data>
+  <data name="AppsRemovalImplications" xml:space="preserve"><value>Revifox does not uninstall desktop programs. Remove it from Windows Settings, Apps. Reinstalling needs the original installer, and its settings or data may not come back.</value></data>
+  <data name="FindIntro" xml:space="preserve"><value>Searches the official WinGet source. Revifox does not install, update or remove apps.</value></data>
+  <data name="FindPlaceholder" xml:space="preserve"><value>App name</value></data>
+  <data name="ButtonSearch" xml:space="preserve"><value>Search</value></data>
+  <data name="FindSearching" xml:space="preserve"><value>Asking WinGet…</value></data>
+  <data name="FindCancelled" xml:space="preserve"><value>Search cancelled.</value></data>
+  <data name="FindCountFormat" xml:space="preserve"><value>{0} results</value></data>
+  <data name="FindState_Ok" xml:space="preserve"><value>Done.</value></data>
+  <data name="FindState_NotInstalled" xml:space="preserve"><value>WinGet is not available on this PC.</value></data>
+  <data name="FindState_Offline" xml:space="preserve"><value>The WinGet source could not be reached. Check the connection and try again.</value></data>
+  <data name="FindState_AgreementRequired" xml:space="preserve"><value>WinGet needs you to accept its source agreement first. Run "winget search" once in a terminal.</value></data>
+  <data name="FindState_SourceUnverified" xml:space="preserve"><value>The WinGet source could not be verified, so no results are shown.</value></data>
+  <data name="FindState_Ambiguous" xml:space="preserve"><value>WinGet returned more than one match for this package.</value></data>
+  <data name="FindState_Failed" xml:space="preserve"><value>WinGet did not answer.</value></data>
+  <data name="FindState_PackageNotFound" xml:space="preserve"><value>No app matched.</value></data>
+  <data name="FindSummaryFormat" xml:space="preserve"><value>{0}, version {1}, source {2}</value></data>
+  <data name="FindPackage_Unknown" xml:space="preserve"><value>Install state unknown</value></data>
+  <data name="FindPackage_NotInstalled" xml:space="preserve"><value>Not installed</value></data>
+  <data name="FindPackage_InstalledCurrent" xml:space="preserve"><value>Installed and up to date</value></data>
+  <data name="FindPackage_UpdateAvailable" xml:space="preserve"><value>Installed, update available</value></data>
+  <data name="FindPublisherFormat" xml:space="preserve"><value>Publisher: {0}</value></data>
+  <data name="FindScope_Unknown" xml:space="preserve"><value>Install scope not stated</value></data>
+  <data name="FindScope_User" xml:space="preserve"><value>Installs for your account</value></data>
+  <data name="FindScope_Machine" xml:space="preserve"><value>Installs for everyone on this PC</value></data>
+  <data name="FindSourceVerified" xml:space="preserve"><value>From the verified official source</value></data>
+  <data name="FindSourceUnverified" xml:space="preserve"><value>The source is not verified</value></data>
+  <data name="UpdatesNoInstall" xml:space="preserve"><value>Revifox cannot install updates yet. Use WinGet or the app's own updater.</value></data>
+  <data name="AppsAdvice_Keep" xml:space="preserve"><value>Keep. Nothing measured says it causes a problem.</value></data>
+  <data name="AppsAdvice_KeepStartup" xml:space="preserve"><value>Keep. It starts with Windows; if you want less running at sign-in, turn that off first.</value></data>
+  <data name="AppsAdvice_KeepBackground" xml:space="preserve"><value>Keep. It runs in the background; nothing measured says that costs much.</value></data>
+  <data name="AppsAdvice_DisableStartup" xml:space="preserve"><value>Its startup cost {0:0.#} s at the last measured start. Turn that off before thinking about removal.</value></data>
+  <data name="ReadingNow" xml:space="preserve"><value>Reading…</value></data>
+  <data name="ReadFailed" xml:space="preserve"><value>It could not be read.</value></data>
+  <data name="ButtonReadAgain" xml:space="preserve"><value>Read again</value></data>
+  <data name="TabGamingSession" xml:space="preserve"><value>Current session</value></data>
+  <data name="TabGamingGlobal" xml:space="preserve"><value>Global settings</value></data>
+  <data name="TabGamingProfiles" xml:space="preserve"><value>Per-game profiles</value></data>
+  <data name="TabGamingBenchmarks" xml:space="preserve"><value>Frame captures</value></data>
+  <data name="TabHardware" xml:space="preserve"><value>Hardware</value></data>
+  <data name="TabBenchmarks" xml:space="preserve"><value>Benchmarks</value></data>
+  <data name="HardwarePc" xml:space="preserve"><value>This PC</value></data>
+  <data name="HardwareGraphics" xml:space="preserve"><value>Graphics</value></data>
+  <data name="HardwareStorage" xml:space="preserve"><value>Storage</value></data>
+  <data name="HardwareNetwork" xml:space="preserve"><value>Network</value></data>
+  <data name="HardwareFirmware" xml:space="preserve"><value>Mainboard and firmware</value></data>
+  <data name="HardwarePower" xml:space="preserve"><value>Power</value></data>
+  <data name="HardwareNotRead" xml:space="preserve"><value>Not read on this PC.</value></data>
+  <data name="HardwareReadAtFormat" xml:space="preserve"><value>Read {0}. Read-only; nothing is changed.</value></data>
+  <data name="SourceFormat" xml:space="preserve"><value>Source: {0}</value></data>
+  <data name="ButtonDriverAdvice" xml:space="preserve"><value>Findings and driver advice</value></data>
+  <data name="DriveHealthy" xml:space="preserve"><value>reports healthy</value></data>
+  <data name="DriveUnhealthy" xml:space="preserve"><value>reports a problem</value></data>
+  <data name="DriveHealthUnknown" xml:space="preserve"><value>health not reported</value></data>
+  <data name="NetworkLineFormat" xml:space="preserve"><value>{0} Mbit/s, {1} DNS servers</value></data>
+  <data name="GpuRole_Unknown" xml:space="preserve"><value>type unknown</value></data>
+  <data name="GpuRole_Integrated" xml:space="preserve"><value>integrated</value></data>
+  <data name="GpuRole_Dedicated" xml:space="preserve"><value>dedicated</value></data>
+  <data name="GpuRole_SoftwareOrRemote" xml:space="preserve"><value>software or remote</value></data>
+  <data name="GpuMemoryFormat" xml:space="preserve"><value>{0} GB video memory</value></data>
+  <data name="GpuDriverFormat" xml:space="preserve"><value>driver {0}</value></data>
+  <data name="PowerMains" xml:space="preserve"><value>Running on mains power.</value></data>
+  <data name="PowerBattery" xml:space="preserve"><value>Running on battery.</value></data>
+  <data name="PowerUnknown" xml:space="preserve"><value>Power source unknown.</value></data>
+  <data name="GpuAdviceUnknown" xml:space="preserve"><value>The graphics hardware could not be read, so there is no advice.</value></data>
+  <data name="GpuAdviceSingle" xml:space="preserve"><value>This PC does not switch between two graphics chips, so a per-game choice is not needed.</value></data>
+  <data name="GpuAdviceBattery" xml:space="preserve"><value>Two graphics chips. On battery, forcing the dedicated one is not advised.</value></data>
+  <data name="GpuAdviceHybrid" xml:space="preserve"><value>Two graphics chips. A game can be asked to use the dedicated one; that alone does not prove it runs faster.</value></data>
+  <data name="SessionHeading" xml:space="preserve"><value>Running game</value></data>
+  <data name="SessionNoDetection" xml:space="preserve"><value>Revifox does not detect running games yet, so nothing about a current session is shown.</value></data>
+  <data name="Capture_BlockedPendingProductionGate" xml:space="preserve"><value>Frame capture is switched off in this build until it has been validated on real hardware.</value></data>
+  <data name="GlobalIntro" xml:space="preserve"><value>These apply to every game. Choose them in the Library and apply them from Home, with the usual confirmation and Undo.</value></data>
+  <data name="ButtonGamingInLibrary" xml:space="preserve"><value>Choose gaming changes in Library</value></data>
+  <data name="GlobalRulesHeading" xml:space="preserve"><value>What wins when rules disagree</value></data>
+  <data name="GlobalRules" xml:space="preserve"><value>Recording or streaming keeps capture on. On battery, battery life comes before the fast graphics chip. Excluding a game comes before any other setting for it. Accessibility settings are never touched.</value></data>
+  <data name="NeverHeading" xml:space="preserve"><value>What Revifox never does for games</value></data>
+  <data name="Never_force_realtime_or_high_process_priority" xml:space="preserve"><value>Force a game to real-time or high process priority</value></data>
+  <data name="Never_force_global_timer_resolution" xml:space="preserve"><value>Force a global timer resolution</value></data>
+  <data name="Never_disable_cpu_core_parking_globally" xml:space="preserve"><value>Turn off CPU core parking for the whole PC</value></data>
+  <data name="Never_disable_defender_or_security_for_gaming" xml:space="preserve"><value>Turn off Defender or other security for gaming</value></data>
+  <data name="Never_modify_game_files_or_anti_cheat" xml:space="preserve"><value>Change game files or anti-cheat software</value></data>
+  <data name="Never_undocumented_gaming_registry_hacks" xml:space="preserve"><value>Apply undocumented registry tweaks</value></data>
+  <data name="ProfilesGpuUnavailable" xml:space="preserve"><value>Choosing a graphics chip for one game is not available in Revifox yet. In Windows, use Settings, System, Display, Graphics.</value></data>
+  <data name="NoGamesTitle" xml:space="preserve"><value>No games listed</value></data>
+  <data name="NoGamesBody" xml:space="preserve"><value>Revifox does not keep a game list yet.</value></data>
+  <data name="PlanCaptureOff" xml:space="preserve"><value>Background recording: would be turned off</value></data>
+  <data name="PlanCaptureKeep" xml:space="preserve"><value>Background recording: left as it is</value></data>
+  <data name="PlanGpu_None" xml:space="preserve"><value>Graphics chip: left to Windows</value></data>
+  <data name="PlanGpu_SystemDefault" xml:space="preserve"><value>Graphics chip: Windows default</value></data>
+  <data name="PlanGpu_PowerSaving" xml:space="preserve"><value>Graphics chip: power saving would be requested</value></data>
+  <data name="PlanGpu_HighPerformance" xml:space="preserve"><value>Graphics chip: high performance would be requested</value></data>
+  <data name="Bottleneck_UnknownOrInsufficientEvidence" xml:space="preserve"><value>Limit: unknown, not enough evidence</value></data>
+  <data name="Bottleneck_CpuBound" xml:space="preserve"><value>Limit: processor</value></data>
+  <data name="Bottleneck_GpuBound" xml:space="preserve"><value>Limit: graphics</value></data>
+  <data name="Bottleneck_Balanced" xml:space="preserve"><value>Limit: balanced</value></data>
+  <data name="Bottleneck_MemoryOrThermalConstrained" xml:space="preserve"><value>Limit: memory or heat</value></data>
+  <data name="NoCapturesTitle" xml:space="preserve"><value>No frame captures</value></data>
+  <data name="NoCapturesBody" xml:space="preserve"><value>When capture is available, average FPS, 1% lows, frame times and before/after runs appear here. Nothing is estimated.</value></data>
+  <data name="CaptureBefore" xml:space="preserve"><value>Before the change</value></data>
+  <data name="CaptureAfter" xml:space="preserve"><value>After the change</value></data>
+  <data name="CaptureShort" xml:space="preserve"><value>A run that was too short</value></data>
+  <data name="CaptureDurationFormat" xml:space="preserve"><value>{0} s captured</value></data>
+  <data name="CaptureQuality_Valid" xml:space="preserve"><value>Usable capture</value></data>
+  <data name="CaptureQuality_InconclusiveTraceLoss" xml:space="preserve"><value>Inconclusive: too many events were lost</value></data>
+  <data name="CaptureQuality_InconclusiveShortCapture" xml:space="preserve"><value>Inconclusive: the run was too short</value></data>
+  <data name="CaptureQuality_InconclusiveMixedStream" xml:space="preserve"><value>Inconclusive: more than one process or window was mixed</value></data>
+  <data name="CaptureQuality_InconclusiveInsufficientFrames" xml:space="preserve"><value>Inconclusive: not enough frames</value></data>
+  <data name="SeriesPresented" xml:space="preserve"><value>Presented</value></data>
+  <data name="SeriesDisplayed" xml:space="preserve"><value>Displayed</value></data>
+  <data name="SeriesFpsFormat" xml:space="preserve"><value>{0}: {1} average FPS, {2} 1% low</value></data>
+  <data name="SeriesPercentilesFormat" xml:space="preserve"><value>Frame time: median {0} ms, 95th percentile {1} ms, 99th {2} ms</value></data>
+  <data name="SeriesFramesFormat" xml:space="preserve"><value>{0} frames, {1} dropped, {2} generated</value></data>
+  <data name="GraphScaleFormat" xml:space="preserve"><value>Frame time, 0 to {0} ms (bottom to top); time runs left to right</value></data>
+  <data name="BenchmarksIntro" xml:space="preserve"><value>Short local measurements. Each runs only when you start it, can be cancelled, and is kept in History. Compare results only from the same PC under the same conditions.</value></data>
+  <data name="BenchmarksSampleOnly" xml:space="preserve"><value>Benchmarks measure a real PC, so they do not run on sample data.</value></data>
+  <data name="BenchmarkDetailFormat" xml:space="preserve"><value>{0} runs, 95th percentile {1} {2}, variation {3}%</value></data>
+  <data name="ButtonBenchmarkHistory" xml:space="preserve"><value>See benchmark history</value></data>
+  <data name="ButtonRunBenchmarks" xml:space="preserve"><value>Run benchmarks</value></data>
+  <data name="LibraryProtect" xml:space="preserve"><value>Protect: never recommend or change this</value></data>
+  <data name="ProtectedHeading" xml:space="preserve"><value>Protected changes</value></data>
+  <data name="ProtectedHelp" xml:space="preserve"><value>Revifox does not recommend these and does not include them when you press Optimize. Protect a change from its details in the Library.</value></data>
+  <data name="ProtectedNone" xml:space="preserve"><value>Nothing is protected.</value></data>
+  <data name="ButtonUnprotect" xml:space="preserve"><value>Stop protecting</value></data>
+  <data name="IntentHeading" xml:space="preserve"><value>Recommendations</value></data>
+  <data name="IntentSummaryFormat" xml:space="preserve"><value>Level: {0}. Priorities: {1}.</value></data>
+  <data name="IntentNoPriorities" xml:space="preserve"><value>none</value></data>
+  <data name="ButtonChangeOnHome" xml:space="preserve"><value>Change on Home</value></data>
+  <data name="MonitoringHeading" xml:space="preserve"><value>Monitoring</value></data>
+  <data name="MonitoringHelp" xml:space="preserve"><value>Live monitoring is off until you start it. It pauses while the window is minimized or a benchmark runs, and stops when you close Revifox.</value></data>
+  <data name="ButtonOpenLive" xml:space="preserve"><value>Open Live check</value></data>
+  <data name="TrustHeading" xml:space="preserve"><value>Trust and verification</value></data>
+  <data name="TrustCatalog" xml:space="preserve"><value>List of changes</value></data>
+  <data name="TrustProduction" xml:space="preserve"><value>Production signing trust</value></data>
+  <data name="TrustUpdates" xml:space="preserve"><value>Update checking</value></data>
+  <data name="TrustState_NotVerifiedHere" xml:space="preserve"><value>Not verified by this window</value></data>
+  <data name="TrustState_Blocked" xml:space="preserve"><value>Blocked</value></data>
+  <data name="TrustState_Unavailable" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="TrustState_Configured" xml:space="preserve"><value>Set up</value></data>
+  <data name="TrustCatalogIncluded" xml:space="preserve"><value>Included with the app. The engine checks it before any change.</value></data>
+  <data name="TrustCatalogMissing" xml:space="preserve"><value>No list of changes was found beside the app.</value></data>
+  <data name="TrustProductionBlocked" xml:space="preserve"><value>Not activated in this build.</value></data>
+  <data name="TrustUpdatesConfigured" xml:space="preserve"><value>A downloaded installer must match the release checksum and the expected publisher signature before it can run.</value></data>
+  <data name="TrustUpdatesNotConfigured" xml:space="preserve"><value>No update source is set up in this build.</value></data>
+  <data name="LibraryProtectedTag" xml:space="preserve"><value>Protected</value></data>
+  <data name="ListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="UpdatesDiagnosisOnly" xml:space="preserve"><value>This scan-only edition cannot update itself or start an installer. Install the full version to get updates.</value></data>
+  <data name="UpdatesSampleData" xml:space="preserve"><value>Update checks, downloads and installers are turned off with example data.</value></data>
+  <data name="LinksSampleData" xml:space="preserve"><value>Links do not open with example data. The addresses are shown below.</value></data>
+  <data name="PlanSuperseded" xml:space="preserve"><value>Your selection or protection settings changed while this was being checked, so the preview was dropped. Nothing was changed. Press Optimize again.</value></data>
+  <data name="ApplySuperseded" xml:space="preserve"><value>Your selection or protection settings changed, so nothing was sent and nothing was changed. Press Optimize again.</value></data>
+  <data name="ApplyStopped" xml:space="preserve"><value>Stopped before anything was sent. Nothing was changed.</value></data>
+  <data name="ApplyUnknown" xml:space="preserve"><value>The engine stopped answering, so Revifox cannot confirm whether this step was applied. Check History before trying again.</value></data>
+  <data name="ApplySomeDoneFormat" xml:space="preserve"><value>{0} of {1} changes were made and are listed in History.</value></data>
+  <data name="ApplyRest_Denied" xml:space="preserve"><value>Approval was declined for the next step, so the rest were not changed. They are still selected.</value></data>
+  <data name="ApplyRest_PreviewChanged" xml:space="preserve"><value>The plan for the rest changed, so they were not applied. Check the new preview and tick them again.</value></data>
+  <data name="ApplyRest_Recovery" xml:space="preserve"><value>The rest were not applied: earlier recovery or conflict items need review in History first.</value></data>
+  <data name="ApplyRest_NotLive" xml:space="preserve"><value>The rest were not applied: the engine is now in preview mode.</value></data>
+  <data name="ApplyRest_Unknown" xml:space="preserve"><value>The engine then stopped answering, so the result of the next step is unknown. Check History before trying again.</value></data>
+  <data name="ApplyRest_Changed" xml:space="preserve"><value>The rest were not applied because your selection or protection settings changed.</value></data>
+  <data name="ApplyRest_Requested" xml:space="preserve"><value>You stopped before the rest. They were not changed and are still selected.</value></data>
+  <data name="ApplyRest_Partial" xml:space="preserve"><value>Some of the others were not made; each one is listed below.</value></data>
+  <data name="Outcome_Done" xml:space="preserve"><value>Done:</value></data>
+  <data name="Outcome_Satisfied" xml:space="preserve"><value>Already set this way:</value></data>
+  <data name="Outcome_NotMade" xml:space="preserve"><value>Not made:</value></data>
+  <data name="Outcome_Partial" xml:space="preserve"><value>Partly made:</value></data>
+  <data name="ApplySatisfied" xml:space="preserve"><value>Nothing needed changing: your PC already had these settings.</value></data>
+  <data name="Outcome_NotStarted" xml:space="preserve"><value>Not started:</value></data>
+  <data name="Outcome_Declined" xml:space="preserve"><value>Not approved:</value></data>
+  <data name="Outcome_Changed" xml:space="preserve"><value>Plan changed:</value></data>
+  <data name="Outcome_Unknown" xml:space="preserve"><value>Result unknown:</value></data>
+  <data name="PlanWasFormat" xml:space="preserve"><value>Earlier preview: {0}</value></data>
+  <data name="ButtonStopRemaining" xml:space="preserve"><value>Stop after this step</value></data>
+  <data name="GpuPreference_SystemDefault" xml:space="preserve"><value>Windows decides</value></data>
+  <data name="GpuPreference_PowerSaving" xml:space="preserve"><value>Power saving GPU</value></data>
+  <data name="GpuPreference_HighPerformance" xml:space="preserve"><value>High performance GPU</value></data>
+  <data name="DnsAutomatic" xml:space="preserve"><value>Automatic (DHCP)</value></data>
+  <data name="AppsScopeYouAndNew" xml:space="preserve"><value>For your account; Windows records also list it for new accounts (not verified)</value></data>
+  <data name="AppsScopeNewAccounts" xml:space="preserve"><value>Windows records list it for new accounts (not verified); it is not installed for yours</value></data>
+  <data name="AppsScopeUnknown" xml:space="preserve"><value>Windows records list it for new accounts (not verified); whether yours has it is unknown</value></data>
+  <data name="AppsRemovalStore" xml:space="preserve"><value>Revifox does not remove it from this page. Windows Settings, Apps can uninstall it for your account. Reinstalling usually needs the Microsoft Store, and its data may be lost.</value></data>
+  <data name="AppsStoreDenied" xml:space="preserve"><value>Windows refused access to your Store apps, so they are missing here.</value></data>
+  <data name="AppsStoreUnknown" xml:space="preserve"><value>Your Store apps could not be read, so this list may be incomplete.</value></data>
+  <data name="AppsProvisionedDenied" xml:space="preserve"><value>Windows refused access to the list of apps it adds to new accounts.</value></data>
+  <data name="AppsProvisionedUnknown" xml:space="preserve"><value>Which apps Windows adds to new accounts is unknown.</value></data>
+  <data name="ReportLabelsNote" xml:space="preserve"><value>Measured, estimated and counted values are labelled.</value></data>
+  <data name="EngineDetailFormat" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="StartupBlock_Eligible" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="StartupBlock_AlreadyDesired" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="StartupBlock_BlockedByPolicy" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="StartupBlock_BlockedByProtection" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="StartupBlock_BlockedByCompatibility" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="StartupBlock_BlockedBySafetyUnknown" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="StartupBlock_BlockedByConflict" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="StartupBlock_Unsupported" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="BytesFormat_B" xml:space="preserve">
+    <value>{0} B</value>
+  </data>
+  <data name="BytesFormat_KB" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="BytesFormat_MB" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="BytesFormat_GB" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="EngineOtherVersion" xml:space="preserve"><value>Revifox and its engine are different versions, so nothing was sent. Reinstall Revifox so that both match.</value></data>
+  <data name="EngineCatalogRejected" xml:space="preserve"><value>The fix list stored on this PC failed its check, so nothing can be changed. This usually happens after Revifox 1.0.x. Close Revifox, delete the folder C:\ProgramData\Revifox\engine\catalog as administrator, then open Revifox again. Delete only that folder: the rest of Revifox's data holds your history and the way to undo changes.</value></data>
+  <data name="ButtonUndoRun" xml:space="preserve"><value>Undo this run</value></data>
+  <data name="UndoRunHeading" xml:space="preserve"><value>Undo one run</value></data>
+  <data name="UndoRunHelp" xml:space="preserve"><value>Undoes only what that press of Optimize changed. Later changes, values changed outside Revifox and removals are left as they are, and are listed.</value></data>
+  <data name="UndoRunConfirmCheck" xml:space="preserve"><value>I reviewed the list above and want to undo this run</value></data>
+  <data name="ButtonUndoRunConfirm" xml:space="preserve"><value>Confirm undo</value></data>
+  <data name="UndoRunRemainingFormat" xml:space="preserve"><value>{0} more are not listed here. Preview this run again to continue.</value></data>
+  <data name="RunGroup_Restore" xml:space="preserve"><value>Will be restored</value></data>
+  <data name="RunGroup_Partly" xml:space="preserve"><value>Will be partly restored</value></data>
+  <data name="RunGroup_Clean" xml:space="preserve"><value>Already as it was before</value></data>
+  <data name="RunGroup_Outside" xml:space="preserve"><value>Changed outside Revifox; left as it is</value></data>
+  <data name="RunGroup_Held" xml:space="preserve"><value>Held back; left as it is</value></data>
+  <data name="RunGroup_OtherAccount" xml:space="preserve"><value>Belongs to another account</value></data>
+  <data name="RunGroup_NeverMade" xml:space="preserve"><value>Was never changed</value></data>
+  <data name="ChangesListShortenedFormat" xml:space="preserve"><value>Showing {0} of {1} records. Changes that need a decision or can still be undone are listed ahead of other records, and “Revert all changes” also includes undoable changes that are not listed.</value></data>
+  <data name="ScanEyebrow" xml:space="preserve"><value>Revifox System Intelligence</value></data>
+  <data name="ScanReadyTitle" xml:space="preserve"><value>Ready to scan your system</value></data>
+  <data name="ScanReadyBody" xml:space="preserve"><value>Understand your PC before making changes.</value></data>
+  <data name="ScanRunningTitle" xml:space="preserve"><value>Scanning your system…</value></data>
+  <data name="ScanCompleteTitle" xml:space="preserve"><value>Scan complete</value></data>
+  <data name="ScanPartialTitle" xml:space="preserve"><value>Part of the scan could not be completed</value></data>
+  <data name="ScanPartialBody" xml:space="preserve"><value>Without the items below, Revifox cannot say that nothing needs attention.</value></data>
+  <data name="ScanCancelledTitle" xml:space="preserve"><value>Scan cancelled</value></data>
+  <data name="ScanCancelledBody" xml:space="preserve"><value>Measurements already taken are kept. Nothing on this PC was changed.</value></data>
+  <data name="ScanStaleTitle" xml:space="preserve"><value>These results are out of date</value></data>
+  <data name="ScanStaleBody" xml:space="preserve"><value>The last scan is more than 7 days old. Scan again before choosing changes.</value></data>
+  <data name="ScanFailedTitle" xml:space="preserve"><value>The scan could not finish</value></data>
+  <data name="ScanFindingsBodyFormat" xml:space="preserve"><value>With a change you can consider: {0}. Nothing runs until you choose it and approve it.</value></data>
+  <data name="ScanFindingsInfoBody" xml:space="preserve"><value>These are for your information. Revifox has no change to make for them.</value></data>
+  <data name="ScanNoCatalogBody" xml:space="preserve"><value>Nothing measured stands out, but without the catalog Revifox cannot tell which changes would apply.</value></data>
+  <data name="ScanCatalogMissing" xml:space="preserve"><value>This copy of Revifox has no catalog, so no change can be offered. That is not the same as having nothing to optimize. Use a complete copy of Revifox and start it again.</value></data>
+  <data name="ScanCatalogRejected" xml:space="preserve"><value>The catalog in this copy failed its checks and is not used, so no change can be offered. Do not edit it; get a fresh copy of Revifox and start it again.</value></data>
+  <data name="ScanNotMeasuredHeading" xml:space="preserve"><value>Not measured</value></data>
+  <data name="ScanStagesName" xml:space="preserve"><value>Scan stages</value></data>
+  <data name="ScanElapsedFormat" xml:space="preserve"><value>Elapsed: {0} s</value></data>
+  <data name="ScanQuickHelp" xml:space="preserve"><value>Quick scan: current facts and recorded history. It stops after 8 seconds.</value></data>
+  <data name="ScanDeepHelp" xml:space="preserve"><value>Deep scan: also measures memory, background load, drive reads and responsiveness. It stops after 30 seconds.</value></data>
+  <data name="ScanTrustNote" xml:space="preserve"><value>Scanning only reads: it changes no Windows setting. Results stay on this PC.</value></data>
+  <data name="ScanStage_policy_security" xml:space="preserve"><value>Security settings and pending restart</value></data>
+  <data name="ScanStage_quick_health" xml:space="preserve"><value>Startup history, recent crashes and free space</value></data>
+  <data name="ScanStage_startup_evidence" xml:space="preserve"><value>Apps that start with Windows</value></data>
+  <data name="ScanStage_deep_pdh_and_probes" xml:space="preserve"><value>Memory, drive speed, background load and responsiveness</value></data>
+  <data name="ScanStageState_Pending" xml:space="preserve"><value>Waiting</value></data>
+  <data name="ScanStageState_Running" xml:space="preserve"><value>Running</value></data>
+  <data name="ScanStageState_Completed" xml:space="preserve"><value>Done</value></data>
+  <data name="ScanStageState_Partial" xml:space="preserve"><value>Partly done</value></data>
+  <data name="ScanStageState_TimedOut" xml:space="preserve"><value>Ran out of time</value></data>
+  <data name="ScanStageState_Denied" xml:space="preserve"><value>Access denied</value></data>
+  <data name="ScanStageState_Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="ScanStageState_Canceled" xml:space="preserve"><value>Not done</value></data>
+  <data name="SystemGraphics" xml:space="preserve"><value>Graphics</value></data>
+  <data name="ButtonChooseGame" xml:space="preserve"><value>Choose a game…</value></data>
+  <data name="ChooseGameTitle" xml:space="preserve"><value>Choose the game program (.exe)</value></data>
+  <data name="ChooseGameFilter" xml:space="preserve"><value>Game program</value></data>
+  <data name="ChooseGameRefused" xml:space="preserve"><value>That file cannot be used. Choose a normal program file (.exe) on this PC, not a shortcut or a network location.</value></data>
+  <data name="ItemGameTitle" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="ItemGameBody" xml:space="preserve"><value>Windows will start this exact program on the chosen graphics card. Revifox checks the file again right before the change; if it was replaced since this preview, nothing is changed.</value></data>
+  <data name="HomeGameTradeOff" xml:space="preserve"><value>Windows starts this program on the chosen graphics card. A laptop can run hotter or use more battery, and you can undo it exactly.</value></data>
+  <data name="HomeGameManualTag" xml:space="preserve"><value>You chose this game</value></data>
+  <data name="Engine_AlreadyDesired" xml:space="preserve"><value>already in desired state</value></data>
+  <data name="Engine_RefusedAtApply" xml:space="preserve"><value>refused at apply time: {0}</value></data>
+  <data name="Engine_VerificationFailed" xml:space="preserve"><value>verification failed: {0}</value></data>
+  <data name="Engine_RefusedAtBoundary" xml:space="preserve"><value>refused at mutation boundary: {0}</value></data>
+  <data name="Engine_ApplyFailed" xml:space="preserve"><value>apply failed: {0}</value></data>
+  <data name="Engine_ApplyFailedReplaced" xml:space="preserve"><value>apply failed and target was replaced: {0}</value></data>
+  <data name="Engine_ApplyFailedPartWay" xml:space="preserve"><value>apply failed part-way: {0}</value></data>
+  <data name="Engine_RollbackGone" xml:space="preserve"><value>rollback refused: target no longer exists</value></data>
+  <data name="Engine_RollbackReplaced" xml:space="preserve"><value>rollback refused: target was replaced (fingerprint changed)</value></data>
+  <data name="Engine_RollbackPolicy" xml:space="preserve"><value>rollback refused: now controlled by organizational policy</value></data>
+  <data name="Engine_RollbackRemoteAccess" xml:space="preserve"><value>rollback refused: remote-access item is never re-enabled automatically</value></data>
+  <data name="Engine_RollbackRefused" xml:space="preserve"><value>rollback refused: {0}</value></data>
+  <data name="Engine_RollbackRefusedAtBoundary" xml:space="preserve"><value>rollback refused at mutation boundary: {0}</value></data>
+  <data name="Engine_RollbackDependency" xml:space="preserve"><value>rollback refused because a dependency changed: {0}</value></data>
+  <data name="Engine_RolledBackVerify" xml:space="preserve"><value>rolled back after failed verification</value></data>
+  <data name="Engine_RollbackNotRestored" xml:space="preserve"><value>rollback did not restore the original</value></data>
+  <data name="Engine_AlreadyOriginalValue" xml:space="preserve"><value>already at the original value</value></data>
+  <data name="Engine_ChangedAfterVerify" xml:space="preserve"><value>changed again after verification failed</value></data>
+  <data name="Engine_StartingUndo" xml:space="preserve"><value>starting undo</value></data>
+  <data name="Engine_BecameOriginal" xml:space="preserve"><value>the value already became the original before undo</value></data>
+  <data name="Engine_AlreadyOriginal" xml:space="preserve"><value>the value already is the original; marked as already reverted</value></data>
+  <data name="Engine_UndoNoEffect" xml:space="preserve"><value>the undo did not take effect ({0})</value></data>
+  <data name="Engine_UndoNoEffectRetry" xml:space="preserve"><value>the undo did not take effect ({0}); nothing changed, try again</value></data>
+  <data name="Engine_UndoNotRestored" xml:space="preserve"><value>the undo did not restore the original: the system now holds {0}</value></data>
+  <data name="Engine_NoLongerApplicable" xml:space="preserve"><value>no longer applicable: {0}</value></data>
+  <data name="Engine_KeptBeforeCheck" xml:space="preserve"><value>the user chose to keep the current value before the change could be checked</value></data>
+  <data name="Engine_UserKept" xml:space="preserve"><value>the user kept the current value</value></data>
+  <data name="Engine_KeptAsDecided" xml:space="preserve"><value>kept the current value as you decided; nothing was changed</value></data>
+  <data name="Engine_KeepOnlyConflict" xml:space="preserve"><value>only a change in conflict can be kept as it is (this one is {0})</value></data>
+  <data name="Engine_KeepOnlyConflictReply" xml:space="preserve"><value>Only a change in conflict can be kept as it is (this one is {0}).</value></data>
+  <data name="Engine_DryRunKeep" xml:space="preserve"><value>Dry-run: would mark this conflicted change as kept.</value></data>
+  <data name="Engine_NoAdapter" xml:space="preserve"><value>the real adapter is not available in this build; nothing was changed</value></data>
+  <data name="Engine_BadDependencyChecks" xml:space="preserve"><value>invalid dependency check configuration: {0}</value></data>
+  <data name="Engine_OnlyVerifiedUndo" xml:space="preserve"><value>this change is {0}; only a verified change can be undone</value></data>
+  <data name="Engine_NoOriginal" xml:space="preserve"><value>no original state was recorded for this change</value></data>
+  <data name="Engine_UnreadableEntry" xml:space="preserve"><value>the journal entry could not be read back</value></data>
+  <data name="Engine_CannotBeUndone" xml:space="preserve"><value>this change cannot be undone by Revifox</value></data>
+  <data name="Engine_WillNotTouch" xml:space="preserve"><value>the journal entry targets something the engine will not touch: {0}</value></data>
+  <data name="Engine_NotRestorable" xml:space="preserve"><value>the recorded original is not a restorable value: {0}</value></data>
+  <data name="Engine_CannotRead" xml:space="preserve"><value>could not read the current state: {0}</value></data>
+  <data name="Engine_ItemGone" xml:space="preserve"><value>the item no longer exists, so there is nothing to undo; it is never recreated</value></data>
+  <data name="Engine_ItemReplaced" xml:space="preserve"><value>the item was replaced after the change (its fingerprint changed), so the undo no longer applies</value></data>
+  <data name="Engine_NotEnumerated" xml:space="preserve"><value>the target is no longer enumerated by the engine, so the undo no longer applies</value></data>
+  <data name="Engine_PolicyControlled" xml:space="preserve"><value>this setting is now controlled by organizational policy; it is never overridden</value></data>
+  <data name="Engine_RemoteAccessWithheld" xml:space="preserve"><value>this is a remote-access item; Revifox never re-enables it. Turn it back on yourself in Windows if you need it.</value></data>
+  <data name="Engine_ChangedSince" xml:space="preserve"><value>Revifox set {0} on {1}, and the original was {2}, but the value is now {3}; it was changed since by Windows, you or another app (when is unknown). Keeping the current value; Advanced mode can restore anyway.</value></data>
+  <data name="Engine_Restored" xml:space="preserve"><value>restored the original {0}.</value></data>
+  <data name="Engine_WouldRestore" xml:space="preserve"><value>would restore the original {0}.</value></data>
+  <data name="Engine_RestoredAnyway" xml:space="preserve"><value>restored anyway at your request (the value was {0}, not the {1} Revifox set).</value></data>
+  <data name="Engine_WouldRestoreAnyway" xml:space="preserve"><value>would restore anyway at your request (the value was {0}, not the {1} Revifox set).</value></data>
+  <data name="Engine_OtherAccountSkipped" xml:space="preserve"><value>Per-user startup item belongs to another account and was skipped.</value></data>
+  <data name="Engine_DependentSkipped" xml:space="preserve"><value>Skipped undo because a dependent change in the reverse dependency chain could not be reverted.</value></data>
+  <data name="Engine_RecoveryUnreadable" xml:space="preserve"><value>The journal entry could not be read back.</value></data>
+  <data name="Engine_RecoveryReplaced" xml:space="preserve"><value>The target was replaced (fingerprint changed) during the interruption.</value></data>
+  <data name="Engine_RecoveryPolicy" xml:space="preserve"><value>The target became controlled by organizational policy during the interruption.</value></data>
+  <data name="Engine_RecoveryNeitherAfterUndo" xml:space="preserve"><value>The system holds neither the original nor the applied value after an interrupted undo.</value></data>
+  <data name="Engine_RecoveryNeither" xml:space="preserve"><value>The system holds neither the original nor the intended value.</value></data>
+  <data name="Engine_RecoveryVerifyRefused" xml:space="preserve"><value>Verification refused due to target change: {0}</value></data>
+  <data name="Engine_PreviewAlready" xml:space="preserve"><value>dry-run: already in the desired state, nothing to do</value></data>
+  <data name="Engine_Preview" xml:space="preserve"><value>dry-run: would {0}</value></data>
+  <data name="Engine_SetSetting" xml:space="preserve"><value>set setting '{0}' to {1}</value></data>
+  <data name="Engine_SetService" xml:space="preserve"><value>set service '{0}' to {1}</value></data>
+  <data name="Engine_SetTask" xml:space="preserve"><value>set scheduled task '{0}' to {1}</value></data>
+  <data name="Engine_SetStartup" xml:space="preserve"><value>set startup entry '{0}' to {1}</value></data>
+  <data name="Engine_RemoveApp" xml:space="preserve"><value>remove app package '{0}' (the engine cannot undo this)</value></data>
+  <data name="Engine_CleanLocation" xml:space="preserve"><value>clean regenerable location '{0}'</value></data>
+  <data name="Engine_SetPower" xml:space="preserve"><value>set power setting '{0}' to {1}</value></data>
+  <data name="Engine_SetDns" xml:space="preserve"><value>set IPv4 DNS on interface '{0}' to {1}</value></data>
+  <data name="Engine_SetFeature" xml:space="preserve"><value>set Windows optional feature '{0}' to {1}</value></data>
+  <data name="Engine_RemoveProvisioned" xml:space="preserve"><value>remove provisioned app package '{0}' for future accounts (the engine cannot undo this)</value></data>
+  <data name="Engine_UninstallMsi" xml:space="preserve"><value>uninstall MSI product '{0}' (the engine cannot undo this)</value></data>
+  <data name="Engine_SetGpu" xml:space="preserve"><value>set per-app GPU preference for '{0}' to {1}</value></data>
+  <data name="Engine_UndoRecommended" xml:space="preserve"><value> Undo recommended: {0}.</value></data>
+  <data name="Engine_CappedToManual" xml:space="preserve"><value> It is restored to Manual rather than {0} because it is a remote-access service that Revifox never turns on automatically.</value></data>
+  <data name="RecoveryCountsFormat" xml:space="preserve"><value>Completed: {0} · Need your decision: {1} · Interrupted: {2} · Not applied: {3} · Could not be checked: {4}</value></data>
+  <data name="QuarantinePortable" xml:space="preserve"><value>Quarantine is not available in the portable version. Install Revifox to quarantine, restore or delete files.</value></data>
+  <data name="ModeLiveTitle" xml:space="preserve"><value>Changes allowed</value></data>
+  <data name="ModeLiveBody" xml:space="preserve"><value>Each change needs your approval.</value></data>
+  <data name="ModeOffTitle" xml:space="preserve"><value>Preview only</value></data>
+  <data name="ModeOffBody" xml:space="preserve"><value>Changes are turned off in Settings.</value></data>
+  <data name="ModeUnknownTitle" xml:space="preserve"><value>Not connected</value></data>
+  <data name="ModeUnknownBody" xml:space="preserve"><value>Nothing changes without your approval.</value></data>
+</root>

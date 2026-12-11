@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+    <RootNamespace>Revifox.Engine.Windows</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Revifox.Core\Revifox.Core.csproj" />
+    <ProjectReference Include="..\Revifox.Catalog\Revifox.Catalog.csproj" />
+    <ProjectReference Include="..\Revifox.Engine\Revifox.Engine.csproj" />
+    <ProjectReference Include="..\Revifox.Windows\Revifox.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Revifox.Engine.Windows.Tests" />
+  </ItemGroup>
+
+</Project>

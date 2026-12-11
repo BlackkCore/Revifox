@@ -1,0 +1,77 @@
+name: catalog
+
+# Signs the fix list for the next release with the catalog root and catalog keys. Download the artifact, review it, and commit it as catalog/signed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      revoke:
+        description: 'Revocations to add, space separated: entry-id:Reason:Action'
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: signing
+  cancel-in-progress: false
+
+env:
+  SIGNER: tools/catalog-sign/bin/Release/net10.0/catalog-sign.dll
+
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main' && vars.SIGNING_ENABLED == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 20
+    environment: catalog-signing
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@3e891b0cb619bf60e2c25674b222b8940e2c1c25 # v4.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Build the signing tool
+        run: dotnet build tools/catalog-sign -c Release -warnaserror -p:RestoreLockedMode=true
+
+      - name: Sign the catalog
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CATALOG_ROOT_PRIVATE_KEY: ${{ secrets.CATALOG_ROOT_PRIVATE_KEY }}
+          CATALOG_PRIVATE_KEY: ${{ secrets.CATALOG_PRIVATE_KEY }}
+          REVOKE: ${{ inputs.revoke }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:CATALOG_ROOT_PRIVATE_KEY) { throw 'The CATALOG_ROOT_PRIVATE_KEY secret is not set in this environment.' }
+          $keys = New-Item -ItemType Directory -Force (Join-Path $env:RUNNER_TEMP 'keys')
+          [IO.File]::WriteAllText((Join-Path $keys 'catalog-root.pem'), $env:CATALOG_ROOT_PRIVATE_KEY)
+          if (-not $env:CATALOG_PRIVATE_KEY) { throw 'The CATALOG_PRIVATE_KEY secret is not set in this environment.' }
+          $keys = New-Item -ItemType Directory -Force (Join-Path $env:RUNNER_TEMP 'keys')
+          [IO.File]::WriteAllText((Join-Path $keys 'catalog.pem'), $env:CATALOG_PRIVATE_KEY)
+          $trust = Get-Content -Raw src/Revifox.Engine.Host/EngineHostTrustConfig.cs
+          $root = [regex]::Match($trust, 'ProductionRootPublicKeyHex = "([0-9a-f]+)"').Groups[1].Value
+          if (-not $root) { throw 'The catalog root public key is not pinned.' }
+          Set-Content (Join-Path $env:RUNNER_TEMP 'catalog-root.hex') $root
+          # Carry published revocations forward, so a new release never drops one.
+          $current = $null
+          $releases = @(gh release list --limit 100 --json tagName | ConvertFrom-Json)
+          if ($releases.tagName -contains 'catalog-metadata') {
+            gh release download catalog-metadata --pattern revocations.json --dir "$env:RUNNER_TEMP/current"
+            $current = "$env:RUNNER_TEMP/current/revocations.json"
+          }
+          & ./tools/signing/sign-catalog.ps1 -Signer $env:SIGNER -RootKey "$keys/catalog-root.pem" -CatalogKey "$keys/catalog.pem" -RootPublic "$env:RUNNER_TEMP/catalog-root.hex" `
+              -CurrentRevocations $current -Revoke @($env:REVOKE -split '\s+' | Where-Object { $_ }) -OutDirectory "$env:RUNNER_TEMP/signed"
+
+      - name: Delete key files
+        if: always()
+        shell: pwsh
+        run: Remove-Item -Recurse -Force (Join-Path $env:RUNNER_TEMP 'keys') -ErrorAction SilentlyContinue
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: catalog-signed
+          path: ${{ runner.temp }}/signed/
+          retention-days: 7

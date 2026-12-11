@@ -1,0 +1,19 @@
+Additional permission under GNU GPL version 3 section 7
+
+Revifox is licensed under GPL-3.0-only (see LICENSE). If you modify this Program, or any covered
+work, by linking or combining it with any of the Microsoft files listed below (or a modified version
+of such a file), containing parts covered by the terms of that file's Microsoft license, the
+licensors of this Program grant you additional permission to convey the resulting work.
+
+  PresentationNative_cor3.dll               .NET Library License
+  vcruntime140_cor3.dll                     .NET Library License
+  wpfgfx_cor3.dll                           .NET Library License
+  Microsoft.DiaSymReader.Native.amd64.dll   .NET Library License
+  D3DCompiler_47_cor3.dll                   Windows SDK License
+
+The same permission applies to conveying the official Revifox releases whose
+packages contain these files but not this notice.
+
+These files are not covered by GPL-3.0-only and remain under Microsoft's terms:
+https://github.com/dotnet/core/blob/main/license-information-windows.md
+https://dotnet.microsoft.com/dotnet_library_license.htm

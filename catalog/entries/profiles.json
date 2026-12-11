@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "minEngineVersion": "1.0.0",
+  "version": 1,
+  "entries": [
+  ],
+  "profiles": [
+    {
+      "id": "gaming",
+      "title": "Gaming",
+      "explanation": "Settings and launchers that matter while you play: Game Mode on, background capture off, no game launchers at startup, no USB device sleep on wall power. Every item still needs your OK and can be undone one by one.",
+      "tier": "NeedsOk",
+      "entryIds": [
+        "enable-game-mode-auto",
+        "disable-game-capture",
+        "disable-background-game-recording",
+        "disable-game-dvr-capture-hook",
+        "disable-game-bar-startup-tips",
+        "enable-hardware-gpu-scheduling",
+        "disable-ac-usb-selective-suspend",
+        "disable-steam-startup",
+        "disable-epic-launcher-startup",
+        "disable-battlenet-startup",
+        "disable-overwolf-startup"
+      ]
+    },
+    {
+      "id": "laptop-battery",
+      "title": "Laptop battery",
+      "explanation": "Shorter screen and sleep timeouts on battery, USB device power saving and lighter visuals, plus fewer launchers at startup. Every item still needs your OK and can be undone one by one.",
+      "tier": "NeedsOk",
+      "entryIds": [
+        "set-dc-display-timeout-5m",
+        "set-dc-sleep-timeout-15m",
+        "enable-usb-selective-suspend-dc",
+        "disable-transparency-effects",
+        "disable-window-animations",
+        "disable-spotify-startup",
+        "disable-discord-startup",
+        "disable-steam-startup",
+        "disable-epic-launcher-startup",
+        "disable-battlenet-startup"
+      ]
+    },
+    {
+      "id": "work",
+      "title": "Work",
+      "explanation": "Fewer distractions: no tips and suggestions, no game launchers at startup, and a few unused preinstalled apps removed. App removal cannot be undone by Revifox, so every item needs your OK.",
+      "tier": "NeedsOk",
+      "entryIds": [
+        "disable-shell-tips-and-suggestions",
+        "disable-spotify-startup",
+        "disable-steam-startup",
+        "disable-epic-launcher-startup",
+        "disable-battlenet-startup",
+        "remove-solitaire-collection-package",
+        "remove-tips-package",
+        "remove-feedback-hub-package"
+      ]
+    }
+  ]
+}

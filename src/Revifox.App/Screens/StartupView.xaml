@@ -1,0 +1,36 @@
+<UserControl x:Class="Revifox.App.Screens.StartupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:d="clr-namespace:Revifox.App.Design"
+             xmlns:sh="clr-namespace:Revifox.App.Shell"
+             xmlns:s="clr-namespace:Revifox.App.Screens"
+             Focusable="False">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel Margin="24" MaxWidth="1100" HorizontalAlignment="Stretch">
+            <TextBlock Text="{d:T StartupIntro}" Style="{StaticResource Ph.Text.BodySecondary}" Margin="0,0,0,4" />
+            <TextBlock Text="{d:T StartupCostNote}" Style="{StaticResource Ph.Text.Caption}" Margin="0,0,0,16" />
+            <d:StateMessage Symbol="Rocket24" Title="{d:T NoScanTitle}" Body="{d:T StartupNoScanBody}" Visibility="{Binding NoScanYet, Converter={x:Static sh:Conv.Show}}">
+                <d:StateMessage.Action><ui:Button Appearance="Primary" Content="{d:T ButtonGoHome}" Click="OnGoHome" /></d:StateMessage.Action>
+            </d:StateMessage>
+            <d:StateMessage Symbol="CheckmarkCircle24" Title="{d:T StartupEmptyTitle}" Body="{d:T StartupEmptyBody}" Visibility="{Binding Empty, Converter={x:Static sh:Conv.Show}}" />
+            <StackPanel Visibility="{Binding HasRows, Converter={x:Static sh:Conv.Show}}">
+                <TextBlock Text="{Binding Summary}" Style="{StaticResource Ph.Text.Body}" Margin="0,0,0,8" />
+                <ItemsControl ItemsSource="{Binding Rows}" Focusable="False" AutomationProperties.Name="{d:T NavStartup}" />
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0" Visibility="{Binding HasShownText, Converter={x:Static sh:Conv.Show}}">
+                    <ui:Button Content="{d:T ButtonShowMoreItems}" Command="{Binding ShowMoreCommand}" Visibility="{Binding CanShowMore, Converter={x:Static sh:Conv.Show}}" Margin="0,0,12,0" />
+                    <d:LiveText Text="{Binding ShownText}" Style="{StaticResource Ph.Text.Caption}" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+                <Border Style="{StaticResource Ph.Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{d:T StartupPreviewNote}" Style="{StaticResource Ph.Text.BodySecondary}" />
+                        <WrapPanel Margin="0,10,0,0">
+                            <ui:Button Appearance="Primary" Content="{d:T ButtonStartupPreview}" Command="{Binding PreviewCommand}" AutomationProperties.AutomationId="startup-preview" Margin="0,0,12,0" />
+                            <d:LiveText Text="{Binding SelectedText}" Style="{StaticResource Ph.Text.Caption}" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

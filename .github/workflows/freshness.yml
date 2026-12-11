@@ -1,0 +1,94 @@
+name: freshness
+
+# Signs a new 7-day catalog timestamp for the latest published release, every two days. Can also add a revocation.
+
+on:
+  schedule:
+    - cron: '23 5 */2 * *'
+  workflow_dispatch:
+    inputs:
+      revoke:
+        description: 'Revocations to add, space separated: entry-id:Reason:Action'
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: signing
+  cancel-in-progress: false
+
+env:
+  SIGNER: tools/catalog-sign/bin/Release/net10.0/catalog-sign.dll
+
+jobs:
+  renew:
+    if: github.ref == 'refs/heads/main' && vars.SIGNING_ENABLED == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 20
+    environment: catalog-freshness
+    permissions:
+      contents: write # uploads the two freshness files to the catalog-metadata release
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@3e891b0cb619bf60e2c25674b222b8940e2c1c25 # v4.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Find the latest published release
+        id: latest
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true
+          $tag = (gh release list --limit 100 --json tagName,isLatest | ConvertFrom-Json | Where-Object isLatest).tagName
+          Add-Content $env:GITHUB_OUTPUT "tag=$tag"
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        if: steps.latest.outputs.tag != ''
+        with:
+          ref: ${{ steps.latest.outputs.tag }}
+          path: published
+          sparse-checkout: catalog/signed
+          persist-credentials: false
+
+      - name: Build the signing tool
+        if: steps.latest.outputs.tag != ''
+        run: dotnet build tools/catalog-sign -c Release -warnaserror -p:RestoreLockedMode=true
+
+      - name: Sign and publish
+        if: steps.latest.outputs.tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CATALOG_PRIVATE_KEY: ${{ secrets.CATALOG_PRIVATE_KEY }}
+          REVOKE: ${{ inputs.revoke }}
+        run: |
+          $ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true
+          if (-not $env:CATALOG_PRIVATE_KEY) { throw 'The CATALOG_PRIVATE_KEY secret is not set in this environment.' }
+          $keys = New-Item -ItemType Directory -Force (Join-Path $env:RUNNER_TEMP 'keys')
+          [IO.File]::WriteAllText((Join-Path $keys 'catalog.pem'), $env:CATALOG_PRIVATE_KEY)
+          $trust = Get-Content -Raw src/Revifox.Engine.Host/EngineHostTrustConfig.cs
+          $root = [regex]::Match($trust, 'ProductionRootPublicKeyHex = "([0-9a-f]+)"').Groups[1].Value
+          if (-not $root) { throw 'The catalog root public key is not pinned.' }
+          Set-Content (Join-Path $env:RUNNER_TEMP 'catalog-root.hex') $root
+          $releases = @(gh release list --limit 100 --json tagName | ConvertFrom-Json)
+          $current = 'published/catalog/signed/revocations.json'
+          if ($releases.tagName -contains 'catalog-metadata') {
+            gh release download catalog-metadata --pattern revocations.json --dir "$env:RUNNER_TEMP/current"
+            $current = "$env:RUNNER_TEMP/current/revocations.json"
+          }
+          & ./tools/signing/sign-catalog.ps1 -Signer $env:SIGNER -CatalogKey "$keys/catalog.pem" -RootPublic "$env:RUNNER_TEMP/catalog-root.hex" -PublishedDirectory published/catalog/signed `
+              -CurrentRevocations $current -Revoke @($env:REVOKE -split '\s+' | Where-Object { $_ }) -OutDirectory "$env:RUNNER_TEMP/fresh"
+          if ($releases.tagName -notcontains 'catalog-metadata') {
+            gh release create catalog-metadata --target $env:GITHUB_SHA --latest=false --title 'Catalog metadata' --notes 'Signed freshness files read by Revifox. Not a program release.'
+          }
+          gh release upload catalog-metadata "$env:RUNNER_TEMP/fresh/timestamp.json" "$env:RUNNER_TEMP/fresh/revocations.json" --clobber
+
+      - name: Delete key files
+        if: always()
+        shell: pwsh
+        run: Remove-Item -Recurse -Force (Join-Path $env:RUNNER_TEMP 'keys') -ErrorAction SilentlyContinue

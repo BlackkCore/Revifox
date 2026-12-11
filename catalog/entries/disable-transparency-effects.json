@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "minEngineVersion": "1.0.0",
+  "version": 1,
+  "entries": [
+    {
+      "id": "disable-transparency-effects",
+      "title": "Turn off Windows transparency effects",
+      "explanation": "Turns off translucent window and taskbar surfaces in Windows personalization settings. This changes a per-user visual preference only and can be undone back to your original setting.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": {
+        "featureVersions": [
+          "11-24H2",
+          "11-25H2",
+          "11-26H2"
+        ],
+        "editions": [
+          "Home",
+          "Pro",
+          "Enterprise",
+          "Education"
+        ],
+        "architectures": [
+          "X64"
+        ]
+      },
+      "dependencyChecks": [],
+      "testedOn": [
+        {
+          "featureVersion": "11-24H2",
+          "build": 26100
+        }
+      ],
+      "validation": [
+        {
+          "featureVersion": "11-24H2",
+          "status": "DevPcValidated",
+          "editions": [
+            "Enterprise"
+          ]
+        },
+        {
+          "featureVersion": "11-25H2",
+          "status": "FakeTested"
+        },
+        {
+          "featureVersion": "11-26H2",
+          "status": "FakeTested"
+        }
+      ],
+      "operations": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.transparency",
+          "value": 0
+        },
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.transparency",
+          "value": 1
+        }
+      ],
+      "detect": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.transparency",
+          "value": 0
+        }
+      ],
+      "apply": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.transparency",
+          "value": 0
+        }
+      ],
+      "verify": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.transparency",
+          "value": 0
+        }
+      ],
+      "undo": [
+        {
+          "op": "SetRegistryValue",
+          "setting": "visual-effects.transparency",
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

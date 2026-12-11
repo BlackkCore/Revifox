@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Revifox.App\Revifox.App.csproj" />
+    <!-- The fake engine host for the dry-run tests is the REAL request handler over a fake adapter; only tests reference the engine, never the app. -->
+    <ProjectReference Include="..\..\src\Revifox.Engine\Revifox.Engine.csproj" />
+    <ProjectReference Include="..\..\src\Revifox.Catalog\Revifox.Catalog.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Verbatim shipped v1/v2 DDL: pre-v3 fixture databases are built from it, never copied from a real DB. -->
+    <Compile Include="..\Revifox.Storage.Tests\SchemaFixtures.cs" Link="SchemaFixtures.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

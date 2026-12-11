@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Revifox.CatalogSign</RootNamespace>
+    <AssemblyName>catalog-sign</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\Revifox.Updater\NativeHostImagePolicy.cs" Link="NativeHostImagePolicy.cs" />
+    <ProjectReference Include="..\..\src\Revifox.Catalog\Revifox.Catalog.csproj" />
+  </ItemGroup>
+
+</Project>

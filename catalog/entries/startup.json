@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 2,
+  "minEngineVersion": "1.0.0",
+  "version": 1,
+  "entries": [
+    {
+      "id": "disable-spotify-startup",
+      "title": "Stop Spotify from starting with Windows",
+      "explanation": "Disables Spotify automatic startup via Windows StartupApproved. Spotify remains installed and can be opened manually or re-enabled at any time.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "Spotify", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "Spotify", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "Spotify", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "Spotify", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "Spotify", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "Spotify", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-discord-startup",
+      "title": "Stop Discord from starting with Windows",
+      "explanation": "Disables Discord automatic sign-in launch via Windows StartupApproved. Discord stays installed and can be opened whenever you need it.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "Discord", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "Discord", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "Discord", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "Discord", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "Discord", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "Discord", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-steam-startup",
+      "title": "Stop Steam from starting with Windows",
+      "explanation": "Disables Steam client launch at sign-in via Windows StartupApproved. Your games stay installed and Steam opens normally when launched.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "Steam", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "Steam", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "Steam", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "Steam", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "Steam", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "Steam", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-epic-launcher-startup",
+      "title": "Stop Epic Games Launcher from starting with Windows",
+      "explanation": "Disables Epic Games Launcher at sign-in via Windows StartupApproved. Reversible at any time.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "EpicGamesLauncher", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "EpicGamesLauncher", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "EpicGamesLauncher", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "EpicGamesLauncher", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "EpicGamesLauncher", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "EpicGamesLauncher", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-adobe-arm-startup",
+      "title": "Stop Adobe Reader updater from starting with Windows",
+      "explanation": "Disables Adobe ARM startup helper via Windows StartupApproved. Warning: Adobe Reader will no longer check for security updates automatically at sign-in; check manually inside the app. Needs your OK; reversible at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "AdobeARM", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "AdobeARM", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "AdobeARM", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "AdobeARM", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "AdobeARM", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "AdobeARM", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-onedrive-startup",
+      "title": "Stop OneDrive from starting with Windows",
+      "explanation": "Disables Microsoft OneDrive at sign-in via Windows StartupApproved. Cloud sync will pause until you open OneDrive manually; reversible at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "OneDrive", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "OneDrive", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "OneDrive", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "OneDrive", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "OneDrive", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "OneDrive", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-edge-autolaunch-startup",
+      "title": "Stop Microsoft Edge auto-launch at sign-in",
+      "explanation": "Disables Microsoft Edge automatic startup via Windows StartupApproved. Edge remains installed and opens normally when clicked.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "MicrosoftEdgeAutoLaunch", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "MicrosoftEdgeAutoLaunch", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "MicrosoftEdgeAutoLaunch", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "MicrosoftEdgeAutoLaunch", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "MicrosoftEdgeAutoLaunch", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "MicrosoftEdgeAutoLaunch", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-oem-vantage-startup",
+      "title": "Stop Lenovo Vantage helper from starting with Windows",
+      "explanation": "Disables Lenovo Vantage startup entry via Windows StartupApproved. Classified as OEM hardware-function software because it may manage battery charge thresholds or thermal profiles; always requires your OK.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "HardwareFunction",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": ["BatteryPresent"],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "LenovoVantageHelper", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "LenovoVantageHelper", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "LenovoVantageHelper", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "LenovoVantageHelper", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "LenovoVantageHelper", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "LenovoVantageHelper", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-itunes-helper-startup",
+      "title": "Stop iTunes Helper from starting with Windows",
+      "explanation": "Disables the iTunes Helper startup entry via Windows StartupApproved. iTunes stays installed and works as before; it only loses the quick launch when an iPhone or iPod is connected until you open iTunes. Reversible at any time.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "iTunesHelper", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "iTunesHelper", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "iTunesHelper", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "iTunesHelper", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "iTunesHelper", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "iTunesHelper", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-battlenet-startup",
+      "title": "Stop Battle.net from starting with Windows",
+      "explanation": "Disables the Battle.net launcher at sign-in via Windows StartupApproved. Your games stay installed and the launcher opens normally when you start it. Reversible at any time.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "Battle.net", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "Battle.net", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "Battle.net", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "Battle.net", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "Battle.net", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "Battle.net", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-adobe-aam-updater-startup",
+      "title": "Stop the Adobe Application Manager updater from starting with Windows",
+      "explanation": "Disables the Adobe Application Manager update helper at sign-in via Windows StartupApproved. Adobe apps stay installed; check for updates from inside the app. Reversible at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "AdobeAAMUpdater-1.0", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "AdobeAAMUpdater-1.0", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "AdobeAAMUpdater-1.0", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "AdobeAAMUpdater-1.0", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "AdobeAAMUpdater-1.0", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "AdobeAAMUpdater-1.0", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-overwolf-startup",
+      "title": "Stop Overwolf from starting with Windows",
+      "explanation": "Disables the Overwolf in-game app platform at sign-in via Windows StartupApproved. Overwolf and its apps stay installed and start when you open them. Reversible at any time.",
+      "tier": "Safe",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "Overwolf", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "Overwolf", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "Overwolf", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "Overwolf", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "Overwolf", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "Overwolf", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-java-update-startup",
+      "title": "Stop the Java update scheduler from starting with Windows",
+      "explanation": "Disables the Java update scheduler at sign-in via Windows StartupApproved. Java stays installed, but it will no longer check for security updates by itself, so update Java manually from time to time. Needs your OK. Reversible at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "SunJavaUpdateSched", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "SunJavaUpdateSched", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "SunJavaUpdateSched", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "SunJavaUpdateSched", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "SunJavaUpdateSched", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "SunJavaUpdateSched", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-dropbox-startup",
+      "title": "Stop Dropbox from starting with Windows",
+      "explanation": "Disables Dropbox at sign-in via Windows StartupApproved. Syncing pauses until you open Dropbox yourself, so recent changes may not reach your other devices in the meantime. Needs your OK. Reversible at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "Dropbox", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "Dropbox", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "Dropbox", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "Dropbox", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "Dropbox", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "Dropbox", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-webex-startup",
+      "title": "Stop Webex from starting with Windows",
+      "explanation": "Disables the Webex meeting host at sign-in via Windows StartupApproved. Webex stays installed and starts when you open it or join a meeting, but reminders and one-click joins may be slower. Needs your OK. Reversible at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "WebexHost", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "WebexHost", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "WebexHost", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "WebexHost", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "WebexHost", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "WebexHost", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-apple-push-startup",
+      "title": "Stop the Apple push service from starting with Windows",
+      "explanation": "Disables the Apple push helper used by iCloud for Windows via Windows StartupApproved. iCloud notifications and background updates pause until you open an Apple app. Needs your OK. Reversible at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "APSDaemon", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "APSDaemon", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "APSDaemon", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "APSDaemon", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "APSDaemon", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "APSDaemon", "state": "Enabled" }]
+    },
+    {
+      "id": "disable-discovered-startup-item",
+      "title": "Turn off an unknown third-party startup item",
+      "explanation": "Turns off one startup item that Revifox found on this PC but does not recognise. It is explained first, always needs your OK, and is never part of Fix safe issues. Windows and Microsoft items are never offered. You can turn it back on at any time.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "UnknownOem",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "targetTemplate": "DiscoveredRunEntry",
+      "operations": [
+        { "op": "DisableStartupEntry", "entry": "discovered-run-entry", "state": "Disabled" },
+        { "op": "DisableStartupEntry", "entry": "discovered-run-entry", "state": "Enabled" }
+      ],
+      "detect": [{ "op": "DisableStartupEntry", "entry": "discovered-run-entry", "state": "Disabled" }],
+      "apply": [{ "op": "DisableStartupEntry", "entry": "discovered-run-entry", "state": "Disabled" }],
+      "verify": [{ "op": "DisableStartupEntry", "entry": "discovered-run-entry", "state": "Disabled" }],
+      "undo": [{ "op": "DisableStartupEntry", "entry": "discovered-run-entry", "state": "Enabled" }]
+    }
+  ]
+}

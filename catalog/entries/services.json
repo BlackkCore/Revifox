@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "minEngineVersion": "1.0.0",
+  "version": 1,
+  "entries": [
+    {
+      "id": "disable-adobe-arm-service",
+      "title": "Set Adobe Acrobat Update service to Manual",
+      "explanation": "Changes AdobeARMservice from Automatic to Manual so it does not run continuously in the background. Warning: Adobe Acrobat and Reader security updates will be delayed until you check manually inside the app. Needs your OK; reversible back to your original start type.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "ThirdParty",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": [],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetServiceStartType", "service": "AdobeARMservice", "startType": "Manual" },
+        { "op": "SetServiceStartType", "service": "AdobeARMservice", "startType": "Automatic" }
+      ],
+      "detect": [{ "op": "SetServiceStartType", "service": "AdobeARMservice", "startType": "Manual" }],
+      "apply": [{ "op": "SetServiceStartType", "service": "AdobeARMservice", "startType": "Manual" }],
+      "verify": [{ "op": "SetServiceStartType", "service": "AdobeARMservice", "startType": "Manual" }],
+      "undo": [{ "op": "SetServiceStartType", "service": "AdobeARMservice", "startType": "Automatic" }]
+    },
+    {
+      "id": "disable-print-spooler-no-printers",
+      "title": "Disable Print Spooler when no printers are installed",
+      "explanation": "Disables the Windows Print Spooler service only when dependency checks confirm no printers are installed. Automatically blocked if any printer exists; reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": ["PrintersInstalled"],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetServiceStartType", "service": "Spooler", "startType": "Disabled" },
+        { "op": "SetServiceStartType", "service": "Spooler", "startType": "Automatic" }
+      ],
+      "detect": [{ "op": "SetServiceStartType", "service": "Spooler", "startType": "Disabled" }],
+      "apply": [{ "op": "SetServiceStartType", "service": "Spooler", "startType": "Disabled" }],
+      "verify": [{ "op": "SetServiceStartType", "service": "Spooler", "startType": "Disabled" }],
+      "undo": [{ "op": "SetServiceStartType", "service": "Spooler", "startType": "Automatic" }]
+    },
+    {
+      "id": "disable-bluetooth-support-no-adapter",
+      "title": "Disable Bluetooth Support Service when no adapter exists",
+      "explanation": "Disables the Windows Bluetooth Support Service (bthserv) only when no Bluetooth adapter is detected. Blocked whenever a Bluetooth radio is present; reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": ["BluetoothAdapter"],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetServiceStartType", "service": "bthserv", "startType": "Disabled" },
+        { "op": "SetServiceStartType", "service": "bthserv", "startType": "Manual" }
+      ],
+      "detect": [{ "op": "SetServiceStartType", "service": "bthserv", "startType": "Disabled" }],
+      "apply": [{ "op": "SetServiceStartType", "service": "bthserv", "startType": "Disabled" }],
+      "verify": [{ "op": "SetServiceStartType", "service": "bthserv", "startType": "Disabled" }],
+      "undo": [{ "op": "SetServiceStartType", "service": "bthserv", "startType": "Manual" }]
+    },
+    {
+      "id": "disable-windows-search-indexing",
+      "title": "Disable Windows Search background indexing",
+      "explanation": "Disables Windows Search (WSearch) to reduce continuous disk indexing load on slow HDD systems when no dependent apps such as Outlook require it. Start menu file search will be slower; reversible.",
+      "tier": "NeedsOk",
+      "reversibility": "Reversible",
+      "targetPublisher": "Microsoft",
+      "oemRole": "None",
+      "compatibility": { "featureVersions": ["11-24H2", "11-25H2", "11-26H2"], "editions": ["Home", "Pro", "Enterprise", "Education"], "architectures": ["X64"] },
+      "dependencyChecks": ["SearchDependents"],
+      "testedOn": [],
+      "validation": [{ "featureVersion": "11-24H2", "status": "FakeTested" }, { "featureVersion": "11-25H2", "status": "FakeTested" }, { "featureVersion": "11-26H2", "status": "FakeTested" }],
+      "operations": [
+        { "op": "SetServiceStartType", "service": "WSearch", "startType": "Disabled" },
+        { "op": "SetServiceStartType", "service": "WSearch", "startType": "AutomaticDelayed" }
+      ],
+      "detect": [{ "op": "SetServiceStartType", "service": "WSearch", "startType": "Disabled" }],
+      "apply": [{ "op": "SetServiceStartType", "service": "WSearch", "startType": "Disabled" }],
+      "verify": [{ "op": "SetServiceStartType", "service": "WSearch", "startType": "Disabled" }],
+      "undo": [{ "op": "SetServiceStartType", "service": "WSearch", "startType": "AutomaticDelayed" }]
+    }
+  ]
+}

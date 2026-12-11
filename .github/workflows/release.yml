@@ -1,0 +1,159 @@
+name: release
+
+# Run by hand from main. Builds, tests, then signs in the protected release-signing environment and leaves a DRAFT release.
+# Nothing is public until the draft is published.
+
+on:
+  workflow_dispatch:
+    inputs:
+      verifier_sha256:
+        description: SHA-256 of Revifox.NativeInstall.exe rebuilt on your second machine from this commit
+        required: true
+      first_release:
+        description: No release with a checkpoint exists yet
+        type: boolean
+        default: false
+      epoch:
+        description: Raise only after a key replacement
+        default: '1'
+      previous_release_public:
+        description: Only after replacing the release key - the OLD public key (hex)
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: signing
+  cancel-in-progress: false
+
+env:
+  SIGNER: tools/catalog-sign/bin/Release/net10.0/catalog-sign.dll
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && vars.SIGNING_ENABLED == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@3e891b0cb619bf60e2c25674b222b8940e2c1c25 # v4.1.0
+        with:
+          global-json-file: global.json
+
+      - run: dotnet restore Revifox.sln --locked-mode
+      - run: dotnet build Revifox.sln -c Release --no-restore -warnaserror
+      - run: dotnet test Revifox.sln -c Release --no-build --filter "Category!=DevPc" --blame-hang --blame-hang-timeout 10m
+
+      - run: ./tools/packaging/show-toolchain.ps1
+        shell: pwsh
+
+      - name: Build the release inputs
+        shell: pwsh
+        run: |
+          git clean -xdfq
+          & ./tools/packaging/build-release.ps1 -OutRoot "$env:RUNNER_TEMP/release"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: unsigned-release
+          path: |
+            ${{ runner.temp }}/release/layout/
+            ${{ runner.temp }}/release/assets/
+          retention-days: 14
+
+  sign:
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.SIGNING_ENABLED == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    environment: release-signing
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@3e891b0cb619bf60e2c25674b222b8940e2c1c25 # v4.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Build the signing tool
+        run: dotnet build tools/catalog-sign -c Release -warnaserror -p:RestoreLockedMode=true
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: unsigned-release
+          path: ${{ runner.temp }}/release
+
+      - name: Find the last published checkpoint
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FIRST: ${{ inputs.first_release }}
+        run: |
+          $ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true
+          $best = $null; $n = 0
+          foreach ($release in (gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=100" --paginate | ConvertFrom-Json)) {
+            if (@($release.assets.name) -notcontains 'checkpoint-x64.json') { continue }
+            $file = Join-Path $env:RUNNER_TEMP "checkpoint-$((++$n)).json"
+            gh release download $release.tag_name --pattern checkpoint-x64.json --output $file
+            $sequence = [long](Get-Content -Raw $file | ConvertFrom-Json).payload.sequence
+            if (-not $best -or $sequence -gt $best.Sequence) { $best = @{ Sequence = $sequence; File = $file } }
+          }
+          if ($best -and $env:FIRST -eq 'true') { throw 'A checkpoint is already published; this is not the first release.' }
+          if (-not $best -and $env:FIRST -ne 'true') { throw 'No published checkpoint was found. Tick first_release only if none was ever published.' }
+          Add-Content $env:GITHUB_ENV "PREVIOUS=$(if ($best) { $best.File } else { 'none' })"
+
+      - name: Sign
+        shell: pwsh
+        env:
+          RELEASE_PRIVATE_KEY: ${{ secrets.RELEASE_PRIVATE_KEY }}
+          VERIFIER: ${{ inputs.verifier_sha256 }}
+          EPOCH: ${{ inputs.epoch }}
+          OLD_PUBLIC: ${{ inputs.previous_release_public }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:RELEASE_PRIVATE_KEY) { throw 'The RELEASE_PRIVATE_KEY secret is not set in this environment.' }
+          $keys = New-Item -ItemType Directory -Force (Join-Path $env:RUNNER_TEMP 'keys')
+          [IO.File]::WriteAllText((Join-Path $keys 'release.pem'), $env:RELEASE_PRIVATE_KEY)
+          $old = $null
+          if ($env:OLD_PUBLIC) { $old = Join-Path $env:RUNNER_TEMP 'old-release.hex'; Set-Content $old $env:OLD_PUBLIC }
+          & ./tools/signing/sign-release.ps1 -Signer $env:SIGNER -ReleaseKey "$keys/release.pem" -OutRoot "$env:RUNNER_TEMP/release" -KeyList catalog/signed/keylist.json `
+              -Revision $env:GITHUB_SHA -ExpectedVerifierSha256 $env:VERIFIER -PreviousCheckpoint $env:PREVIOUS -PreviousReleasePublic $old -Epoch ([long]$env:EPOCH)
+
+      - name: Delete key files
+        if: always()
+        shell: pwsh
+        run: Remove-Item -Recurse -Force (Join-Path $env:RUNNER_TEMP 'keys') -ErrorAction SilentlyContinue
+
+      - name: Verify with the shipped verifier
+        shell: pwsh
+        run: ./tools/signing/verify-release.ps1 -Assets "$env:RUNNER_TEMP/release/assets"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: signed-release
+          path: ${{ runner.temp }}/release/assets/
+          retention-days: 30
+
+  draft:
+    needs: sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: signed-release
+          path: assets
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          (cd assets && sha256sum --check <(tr -d '\r' < SHA256SUMS.txt))
+          version=$(ls assets/*-source.zip | sed -E 's/.*Revifox-(.*)-source\.zip/\1/')
+          gh release create "v$version" assets/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Revifox $version" --draft \
+            --notes "To install, download Revifox-Setup-x64.exe and double-click it. The other files are what Settings > Updates and the portable editions use. Install guide: docs/INSTALL.md."

@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.1.0</Version>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- Release publishes use -r win-x64 / win-arm64; declaring both here keeps packages.lock.json identical between plain and RID-specific restores. -->
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <!-- Released files must not carry the build machine's folder (it names the user). Tests are never released and find the repo through their real source paths. -->
+    <PathMap Condition="'$(Configuration)' == 'Release' and !$(MSBuildProjectName.EndsWith('.Tests'))">$(MSBuildThisFileDirectory)=/_/</PathMap>
+  </PropertyGroup>
+</Project>

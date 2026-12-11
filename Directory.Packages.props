@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="coverlet.collector" Version="10.1.1" />
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="System.Diagnostics.EventLog" Version="11.0.0" />
+    <PackageVersion Include="System.Management" Version="11.0.0" />
+    <PackageVersion Include="WPF-UI" Version="4.3.0" />
+    <!-- 4.x breaks VSTest (dotnet test) on SDK 10.0.404 under Microsoft.Testing.Platform; keep 3.x so test filters (dotnet test filter option) work -->
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageVersion Include="xunit.v3" Version="3.2.2" />
+  </ItemGroup>
+</Project>

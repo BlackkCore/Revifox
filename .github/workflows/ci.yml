@@ -1,0 +1,108 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    # A healthy run takes about 25 minutes on a 2-core runner; a stuck one must not burn six hours.
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@3e891b0cb619bf60e2c25674b222b8940e2c1c25 # v4.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore NuGet packages (locked mode)
+        run: dotnet restore Revifox.sln --locked-mode
+
+      - name: Check for known NuGet package vulnerabilities
+        shell: pwsh
+        run: |
+          $out = dotnet list Revifox.sln package --vulnerable --include-transitive 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($out -match '(?im)>\s+\S+\s+\S+\s+(Low|Moderate|High|Critical)\s+https?://') {
+            Write-Error "Known vulnerable NuGet package detected in dependency graph."
+            exit 1
+          }
+
+      - name: Build solution (Release)
+        run: dotnet build Revifox.sln -c Release --no-restore -warnaserror
+
+      - name: Run test suite
+        # Names a hung test in the log. The slowest real tests (crash sweeps) take under 5 minutes each on the runner.
+        run: dotnet test Revifox.sln -c Release --no-build --filter "Category!=DevPc" --blame-hang --blame-hang-timeout 10m --logger "console;verbosity=normal"
+
+      - name: Publish Native AOT watcher
+        run: dotnet publish src/Revifox.Watcher -c Release -r win-x64 -warnaserror
+
+  # Packaging and every signing script end to end, with keys made on this runner and thrown away with it. No secret is used.
+  signing-rehearsal:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@3e891b0cb619bf60e2c25674b222b8940e2c1c25 # v4.1.0
+        with:
+          global-json-file: global.json
+
+      - run: ./tools/packaging/show-toolchain.ps1
+        shell: pwsh
+
+      - name: Build a candidate with disposable keys
+        shell: pwsh
+        run: |
+          $keys = New-Item -ItemType Directory (Join-Path $env:RUNNER_TEMP 'disposable-keys')
+          & ./tools/validation/prepare-production-shaped-candidate.ps1 -OutputDirectory (Join-Path $env:RUNNER_TEMP 'candidate') -OfflineKeyDirectory $keys.FullName -Version (& ./tools/packaging/product-version.ps1)
+
+      - name: Upload the public inputs and files (disposable keys; not a release)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: disposable-trust-not-a-release
+          path: |
+            ${{ runner.temp }}/candidate/release/assets/
+            ${{ runner.temp }}/candidate/package/release.spki
+            ${{ runner.temp }}/candidate/package/catalog.spki
+          retention-days: 3
+
+      - name: Rehearse signing, renewal, revocation and key replacement
+        shell: pwsh
+        run: ./tools/signing/rehearse.ps1 -Candidate (Join-Path $env:RUNNER_TEMP 'candidate') -KeyRoot (Join-Path $env:RUNNER_TEMP 'disposable-keys')
+
+  # A second runner rebuilds the verifier from a fresh checkout and must get the same bytes.
+  reproducible-verifier:
+    needs: signing-rehearsal
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@3e891b0cb619bf60e2c25674b222b8940e2c1c25 # v4.1.0
+        with:
+          global-json-file: global.json
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: disposable-trust-not-a-release
+          path: ${{ runner.temp }}/first
+
+      - name: Rebuild and compare
+        shell: pwsh
+        run: |
+          $first = Join-Path $env:RUNNER_TEMP 'first'
+          ./tools/packaging/publish-verifier.ps1 -ReleaseRoot "$first/package/release.spki" -CatalogRoot "$first/package/catalog.spki"
+          $a = (Get-FileHash "$first/release/assets/Revifox.NativeInstall.exe").Hash
+          $b = (Get-FileHash tools/native-install/bin/Release/net10.0-windows/win-x64/publish/Revifox.NativeInstall.exe).Hash
+          if ($a -ne $b) { throw "The verifier did not reproduce: $a and $b" }
+          "Reproduced $a"

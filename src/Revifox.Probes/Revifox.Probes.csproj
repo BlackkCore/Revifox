@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- unsafe is strictly needed for the Win32 window procedure ([UnmanagedCallersOnly] function pointer) and sector-aligned buffers -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <AssemblyTitle>Revifox responsiveness probe</AssemblyTitle>
+    <Product>Revifox</Product>
+    <Company>Revifox</Company>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Revifox.Probes.Tests" />
+  </ItemGroup>
+</Project>

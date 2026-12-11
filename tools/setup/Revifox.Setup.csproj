@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Revifox-Setup-x64.exe: this program with the signed release appended (tools\packaging\pack-setup.ps1). It stages those files and runs the
+       approved verifier; it decides nothing about authenticity itself. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PublishAot>true</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>Revifox.Setup</AssemblyName>
+    <AssemblyTitle>Revifox Setup</AssemblyTitle>
+    <Product>Revifox</Product>
+    <Company>BlackCore</Company>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\branding\revifox.ico</ApplicationIcon>
+  </PropertyGroup>
+  <!-- Public builds fetch the newest signed checkpoint; rehearsal builds, with throwaway roots, never contact GitHub. -->
+  <PropertyGroup Condition="'$(SetupFetchesCheckpoint)' == 'true'">
+    <DefineConstants>$(DefineConstants);REVIFOX_SETUP_ONLINE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Revifox.Updater\Revifox.Updater.csproj" />
+    <!-- It runs elevated from the Downloads folder, so nothing may load from beside it. -->
+    <LinkerArg Include="/DEPENDENTLOADFLAG:0x800" />
+    <LinkerArg Include="/Brepro" />
+    <LinkerArg Include="/PDBALTPATH:%25_PDB%25" />
+  </ItemGroup>
+</Project>

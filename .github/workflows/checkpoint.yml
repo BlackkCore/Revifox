@@ -1,0 +1,113 @@
+name: checkpoint
+
+# Renews the 30-day trust checkpoint when fewer than ten days remain, or now when something is revoked.
+
+on:
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+    inputs:
+      revoke_release:
+        description: Release version to revoke
+        required: false
+      revoke_verifier:
+        description: Verifier SHA-256 to revoke
+        required: false
+      min_version:
+        description: New minimum release version
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: signing
+  cancel-in-progress: false
+
+env:
+  SIGNER: tools/catalog-sign/bin/Release/net10.0/catalog-sign.dll
+
+jobs:
+  renew:
+    if: github.ref == 'refs/heads/main' && vars.SIGNING_ENABLED == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    environment: checkpoint-renewal
+    permissions:
+      contents: write # replaces checkpoint-x64.json and SHA256SUMS.txt on the latest release
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@3e891b0cb619bf60e2c25674b222b8940e2c1c25 # v4.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Is a renewal due?
+        id: due
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASKED: ${{ inputs.revoke_release }}${{ inputs.revoke_verifier }}${{ inputs.min_version }}
+        run: |
+          $ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true
+          $tag = (gh release list --limit 100 --json tagName,isLatest | ConvertFrom-Json | Where-Object isLatest).tagName
+          if (-not $tag) { 'No published release yet.'; exit 0 }
+          $assets = Join-Path $env:RUNNER_TEMP 'assets'
+          gh release download $tag --dir $assets
+          $left = ([long](Get-Content -Raw "$assets/checkpoint-x64.json" | ConvertFrom-Json).payload.expiresAtUnix - [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()) / 86400
+          "$([Math]::Floor($left)) days left on $tag"
+          if ($left -lt 10 -or $env:ASKED) { Add-Content $env:GITHUB_OUTPUT "tag=$tag" }
+
+      - name: Build the signing tool
+        if: steps.due.outputs.tag != ''
+        run: dotnet build tools/catalog-sign -c Release -warnaserror -p:RestoreLockedMode=true
+
+      - name: Sign
+        if: steps.due.outputs.tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_PRIVATE_KEY: ${{ secrets.RELEASE_PRIVATE_KEY }}
+          REVOKE_RELEASE: ${{ inputs.revoke_release }}
+          REVOKE_VERIFIER: ${{ inputs.revoke_verifier }}
+          MIN_VERSION: ${{ inputs.min_version }}
+        run: |
+          $ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true
+          $best = $null; $n = 0
+          foreach ($release in (gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=100" --paginate | ConvertFrom-Json)) {
+            if (@($release.assets.name) -notcontains 'checkpoint-x64.json') { continue }
+            $file = Join-Path $env:RUNNER_TEMP "checkpoint-$((++$n)).json"
+            gh release download $release.tag_name --pattern checkpoint-x64.json --output $file
+            $sequence = [long](Get-Content -Raw $file | ConvertFrom-Json).payload.sequence
+            if (-not $best -or $sequence -gt $best.Sequence) { $best = @{ Sequence = $sequence; File = $file } }
+          }
+          if (-not $env:RELEASE_PRIVATE_KEY) { throw 'The RELEASE_PRIVATE_KEY secret is not set in this environment.' }
+          $keys = New-Item -ItemType Directory -Force (Join-Path $env:RUNNER_TEMP 'keys')
+          [IO.File]::WriteAllText((Join-Path $keys 'release.pem'), $env:RELEASE_PRIVATE_KEY)
+          & ./tools/signing/renew-checkpoint.ps1 -Signer $env:SIGNER -ReleaseKey "$keys/release.pem" -Previous $best.File -Output "$env:RUNNER_TEMP/checkpoint.json" `
+              -RevokeRelease $env:REVOKE_RELEASE -RevokeVerifier $env:REVOKE_VERIFIER -MinVersion $env:MIN_VERSION
+
+      - name: Delete key files
+        if: always()
+        shell: pwsh
+        run: Remove-Item -Recurse -Force (Join-Path $env:RUNNER_TEMP 'keys') -ErrorAction SilentlyContinue
+
+      - name: Verify with the shipped verifier, then publish
+        if: steps.due.outputs.tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.due.outputs.tag }}
+          REVOKE_RELEASE: ${{ inputs.revoke_release }}
+          REVOKE_VERIFIER: ${{ inputs.revoke_verifier }}
+        run: |
+          $ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true
+          $assets = Join-Path $env:RUNNER_TEMP 'assets'
+          Copy-Item "$env:RUNNER_TEMP/checkpoint.json" "$assets/checkpoint-x64.json" -Force
+          # A checkpoint that revokes the latest release or its verifier is meant to be refused by it.
+          if ("v$env:REVOKE_RELEASE" -ne $env:TAG -and (Get-FileHash "$assets/Revifox.NativeInstall.exe").Hash -ne $env:REVOKE_VERIFIER) { & ./tools/signing/verify-release.ps1 -Assets $assets }
+          $hash = (Get-FileHash "$assets/checkpoint-x64.json").Hash.ToLowerInvariant()
+          $sums = @(Get-Content "$assets/SHA256SUMS.txt") -replace '^[0-9a-f]{64}  checkpoint-x64\.json$', "$hash  checkpoint-x64.json"
+          Set-Content "$assets/SHA256SUMS.txt" $sums
+          gh release upload $env:TAG "$assets/checkpoint-x64.json" "$assets/SHA256SUMS.txt" --clobber

@@ -1,0 +1,293 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                    xmlns:d="clr-namespace:Revifox.App.Design"
+                    xmlns:sh="clr-namespace:Revifox.App.Shell"
+                    xmlns:s="clr-namespace:Revifox.App.Screens"
+                    xmlns:p="clr-namespace:Revifox.App.Presenters">
+
+    <!-- Row and card templates the screens share. All text is already localised in the models. -->
+    <!-- Home: the word for each checked area, a key measurement card, and a count row. -->
+    <DataTemplate DataType="{x:Type d:PartStatusRow}">
+        <Grid Height="27" AutomationProperties.Name="{Binding AutomationName}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ui:SymbolIcon x:Name="Glyph" Symbol="Info24" FontSize="18" Foreground="{DynamicResource Ph.Text.Secondary}" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="{Binding Name}" Style="{StaticResource Ph.Text.Body}" Margin="9,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            <TextBlock x:Name="Word" Grid.Column="2" Text="{Binding Status}" Style="{StaticResource Ph.Text.Caption}" VerticalAlignment="Center" />
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Kind}" Value="NeedsLook">
+                <Setter TargetName="Glyph" Property="Symbol" Value="ErrorCircle24" />
+                <Setter TargetName="Glyph" Property="Foreground" Value="{DynamicResource Ph.Caution}" />
+                <Setter TargetName="Word" Property="Foreground" Value="{DynamicResource Ph.Caution}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Kind}" Value="NotMeasured">
+                <Setter TargetName="Glyph" Property="Symbol" Value="SubtractCircle24" />
+                <Setter TargetName="Glyph" Property="Foreground" Value="{DynamicResource Ph.Text.Tertiary}" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type d:MetricCardModel}">
+        <Border Style="{StaticResource Ph.Card}" MinHeight="196" Padding="16,14">
+            <Grid>
+                <Grid x:Name="Measured">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="{Binding Symbol}" FontSize="18" Foreground="{DynamicResource Ph.Text.Tertiary}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Title}" Style="{StaticResource Ph.Text.BodySecondary}" Margin="10,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,12,0,0">
+                        <TextBlock Text="{Binding Value}" Style="{StaticResource Ph.Text.Display}" FontSize="44" FontWeight="Light" NumberSubstitution.Substitution="Context" />
+                        <TextBlock Text="{Binding Unit}" Style="{StaticResource Ph.Text.BodySecondary}" Margin="6,0,0,7" VerticalAlignment="Bottom" TextWrapping="NoWrap" />
+                        <TextBlock Text="{Binding Spread}" Style="{StaticResource Ph.Text.Caption}" Margin="8,0,0,8" VerticalAlignment="Bottom" TextWrapping="NoWrap"
+                                   Visibility="{Binding Spread, Converter={x:Static d:HasTextConverter.Instance}}" />
+                    </StackPanel>
+                    <ProgressBar Grid.Row="2" Maximum="100" Value="{Binding Percent, Mode=OneWay}" Margin="0,12,0,0" Visibility="{Binding HasBar, Converter={x:Static sh:Conv.Show}}">
+                        <ProgressBar.Style>
+                            <Style TargetType="ProgressBar" BasedOn="{StaticResource Ph.Bar}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Caution}" Value="True"><Setter Property="Foreground" Value="{DynamicResource Ph.Caution}" /></DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ProgressBar.Style>
+                    </ProgressBar>
+                    <TextBlock Grid.Row="3" Text="{Binding Caption}" Style="{StaticResource Ph.Text.Caption}" Margin="0,7,0,0" Visibility="{Binding HasCaption, Converter={x:Static sh:Conv.Show}}" />
+                    <d:Chip Grid.Row="5" Spec="{Binding Evidence}" HorizontalAlignment="Left" Margin="0,10,0,0" />
+                </Grid>
+                <!-- A measurement that does not exist: its name, the plain "Not measured" chip and the reason, stacked so it stays readable in a narrow card. -->
+                <StackPanel x:Name="Gap" Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="{Binding Symbol}" FontSize="18" Foreground="{DynamicResource Ph.Text.Tertiary}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Title}" Style="{StaticResource Ph.Text.BodySecondary}" Margin="10,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <d:Chip Spec="{x:Static d:Specs.NotMeasured}" HorizontalAlignment="Left" Margin="0,14,0,0" />
+                    <TextBlock Text="{Binding GapReason}" Style="{StaticResource Ph.Text.Caption}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsMeasured}" Value="False">
+                <Setter TargetName="Measured" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="Gap" Property="Visibility" Value="Visible" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type d:CountRowModel}">
+        <Grid Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ui:SymbolIcon Symbol="{Binding Symbol}" FontSize="18" Foreground="{DynamicResource Ph.Text.Tertiary}" VerticalAlignment="Top" Margin="0,3,12,0" />
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="{Binding Label}" Style="{StaticResource Ph.Text.Caption}" />
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding Value}" Style="{StaticResource Ph.Text.Display}" FontSize="26" FontWeight="Light" />
+                    <TextBlock Text="{Binding Unit}" Style="{StaticResource Ph.Text.Caption}" Margin="5,0,0,4" VerticalAlignment="Bottom" />
+                </StackPanel>
+            </StackPanel>
+            <d:Chip Grid.Column="2" Spec="{Binding Evidence}" VerticalAlignment="Center" Margin="8,0,0,0" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type d:TileView}">
+        <d:MetricTile Label="{Binding Label}" Value="{Binding Value}" Unit="{Binding Unit}" Spread="{Binding Spread}" Evidence="{Binding Evidence}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type d:GapView}">
+        <d:DataGapRow Label="{Binding Label}" Reason="{Binding Reason}" Chip="{x:Static d:Specs.NotMeasured}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type d:ComparisonView}">
+        <d:ComparisonCard Metric="{Binding Metric}" BeforeLabel="{Binding BeforeLabel}" BeforeValue="{Binding BeforeValue}"
+                          AfterLabel="{Binding AfterLabel}" AfterValue="{Binding AfterValue}" DeltaText="{Binding Delta}"
+                          Outcome="{Binding Outcome}" Confidence="{Binding Confidence}" Evidence="{Binding Evidence}" Note="{Binding Note}" Margin="0,0,0,12" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type s:FindingCardModel}">
+        <d:FindingCard Severity="{Binding View.Severity}" Title="{Binding View.Title}" Explanation="{Binding View.Explanation}" Evidence="{Binding View.Evidence}"
+                       Actionability="{Binding View.Actionability}" Cause="{Binding View.Cause}" CauseText="{Binding View.CauseText}"
+                       Facts="{Binding View.Facts}" Margin="0,0,0,12">
+            <d:FindingCard.Content>
+                <WrapPanel>
+                    <ui:Button Appearance="Primary" Content="{d:T ButtonReview}" AutomationProperties.Name="{Binding ReviewName}" Command="{Binding ReviewCommand}"
+                               Visibility="{Binding CanReview, Converter={x:Static sh:Conv.Show}}" Margin="0,0,8,0" />
+                    <ui:Button Content="{Binding KeepLabel}" AutomationProperties.Name="{Binding KeepName}" AutomationProperties.AutomationId="{Binding Id}" Command="{Binding KeepCommand}" />
+                </WrapPanel>
+            </d:FindingCard.Content>
+        </d:FindingCard>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type s:LiveStatementModel}">
+        <Border Style="{StaticResource Ph.Row}">
+            <StackPanel>
+                <WrapPanel>
+                    <d:Chip Spec="{Binding Severity}" Margin="0,0,8,4" />
+                    <d:Chip Spec="{Binding Evidence}" Margin="0,0,8,4" />
+                    <d:Chip Spec="{Binding Label}" Margin="0,0,8,4" />
+                </WrapPanel>
+                <TextBlock Text="{Binding Text}" Style="{StaticResource Ph.Text.Body}" />
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type s:PlanLine}">
+        <Border Style="{StaticResource Ph.Row}">
+            <StackPanel>
+                <TextBlock Text="{Binding Title}" Style="{StaticResource Ph.Text.Subtitle}" NumberSubstitution.Substitution="European" />
+                <TextBlock Style="{StaticResource Ph.Text.BodySecondary}" Margin="0,4,0,0">
+                    <Run Text="{Binding Disposition, Mode=OneWay}" FontWeight="SemiBold" /> <Run Text="{Binding Reason, Mode=OneWay}" />
+                </TextBlock>
+                <ItemsControl ItemsSource="{Binding Changes}" Focusable="False" Margin="0,6,0,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" Style="{StaticResource Ph.Text.Caption}" Margin="0,2" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type s:ChangeRowModel}">
+        <Border Style="{StaticResource Ph.Row}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="{Binding Entry}" Style="{StaticResource Ph.Text.Subtitle}" NumberSubstitution.Substitution="European" />
+                    <TextBlock Style="{StaticResource Ph.Text.BodySecondary}">
+                        <Run Text="{Binding State, Mode=OneWay}" FontWeight="SemiBold" /> <Run Text="{Binding Note, Mode=OneWay}" />
+                    </TextBlock>
+                    <TextBlock Text="{d:T KeepForfeitsUndo}" Style="{StaticResource Ph.Text.BodySecondary}" TextWrapping="Wrap"
+                               Visibility="{Binding CanKeep, Converter={x:Static sh:Conv.Show}}" />
+                </StackPanel>
+                <WrapPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0,0,0">
+                    <ui:Button Content="{d:T ButtonRetry}" AutomationProperties.Name="{Binding RetryName}" Command="{Binding RetryCommand}"
+                               Visibility="{Binding CanRetry, Converter={x:Static sh:Conv.Show}}" Margin="0,0,8,0" />
+                    <ui:Button Content="{d:T ConflictKeep}" AutomationProperties.Name="{Binding KeepName}" Command="{Binding KeepCommand}"
+                               Visibility="{Binding CanKeep, Converter={x:Static sh:Conv.Show}}" Margin="0,0,8,0" />
+                    <ui:Button Content="{d:T ButtonUndoRun}" AutomationProperties.Name="{Binding UndoRunName}" Command="{Binding UndoRunCommand}"
+                               Visibility="{Binding CanUndoRun, Converter={x:Static sh:Conv.Show}}" Margin="0,0,8,0" />
+                    <ui:Button Content="{d:T ButtonUndo}" AutomationProperties.Name="{Binding UndoName}" AutomationProperties.AutomationId="{Binding ChangeId}" Command="{Binding UndoCommand}"
+                               IsEnabled="{Binding CanUndo}" Visibility="{Binding ShowUndo, Converter={x:Static sh:Conv.Show}}" />
+                </WrapPanel>
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type s:QuarantineRowModel}">
+        <Border Style="{StaticResource Ph.Row}">
+            <StackPanel>
+                <TextBlock Text="{Binding FileName}" Style="{StaticResource Ph.Text.Body}" FontWeight="SemiBold" FlowDirection="LeftToRight" HorizontalAlignment="Left" NumberSubstitution.Substitution="European" />
+                <TextBlock Text="{Binding Detail}" Style="{StaticResource Ph.Text.Caption}" Margin="0,2,0,8" />
+                <CheckBox IsChecked="{Binding ConfirmPermanentDelete}" Content="{d:T QuarantineConfirmIrreversible}" AutomationProperties.Name="{Binding ConfirmDeleteName}" Margin="0,0,0,8" />
+                <WrapPanel>
+                    <ui:Button Content="{d:T ButtonQuarantineRestore}" AutomationProperties.Name="{Binding RestoreName}" Command="{Binding RestoreCommand}" IsEnabled="{Binding CanAct}" Margin="0,0,8,0" />
+                    <ui:Button Content="{d:T ButtonQuarantineDeleteNow}" AutomationProperties.Name="{Binding DeleteName}" Command="{Binding DeletePermanentlyCommand}" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+
+    <!-- Startup: one row per item. Only a changeable item has a check box; the others say in words why not. -->
+    <DataTemplate DataType="{x:Type s:StartupRowModel}">
+        <Border Style="{StaticResource Ph.Row}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="32" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" AutomationProperties.Name="{Binding CheckName}" VerticalAlignment="Top" Visibility="{Binding CanPick, Converter={x:Static sh:Conv.Show}}" />
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="{Binding Name}" Style="{StaticResource Ph.Text.Body}" FontWeight="SemiBold" NumberSubstitution.Substitution="European" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Meta}" Style="{StaticResource Ph.Text.Caption}" NumberSubstitution.Substitution="European" TextWrapping="Wrap" />
+                    <WrapPanel Margin="0,6,0,0">
+                        <d:Chip Spec="{Binding Eligibility}" Margin="0,0,8,4" />
+                        <d:Chip Spec="{Binding Cost}" Margin="0,0,8,4" />
+                        <TextBlock Text="{Binding CostText}" Style="{StaticResource Ph.Text.Caption}" VerticalAlignment="Center" Margin="0,0,0,4" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding Reason}" Style="{StaticResource Ph.Text.Caption}" TextWrapping="Wrap" Visibility="{Binding HasReason, Converter={x:Static sh:Conv.Show}}" />
+                    <TextBlock Text="{Binding Detail}" Style="{StaticResource Ph.Text.Caption}" FlowDirection="LeftToRight" HorizontalAlignment="Left" TextWrapping="Wrap" Visibility="{Binding HasDetail, Converter={x:Static sh:Conv.Show}}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+    <!-- Home: a profile is only a shortcut into Review with its fixes ticked. -->
+    <DataTemplate DataType="{x:Type s:ProfileCardModel}">
+        <Border Style="{StaticResource Ph.Card}">
+            <StackPanel>
+                <TextBlock Text="{Binding Title}" Style="{StaticResource Ph.Text.Subtitle}" FontSize="15" />
+                <TextBlock Text="{Binding Body}" Style="{StaticResource Ph.Text.BodySecondary}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding CountText}" Style="{StaticResource Ph.Text.Caption}" Margin="0,6,0,10" />
+                <ui:Button Content="{d:T ButtonProfileReview}" AutomationProperties.Name="{Binding ButtonName}" Command="{Binding ReviewCommand}" HorizontalAlignment="Left" />
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+
+    <!-- Results: a real change still collecting restarts. -->
+    <DataTemplate DataType="{x:Type s:PendingResultModel}">
+        <Border Style="{StaticResource Ph.Row}">
+            <StackPanel>
+                <TextBlock Text="{Binding Title}" Style="{StaticResource Ph.Text.Subtitle}" NumberSubstitution.Substitution="European" />
+                <TextBlock Text="{Binding Progress}" Style="{StaticResource Ph.Text.Body}" Margin="0,4,0,6" />
+                <ProgressBar Maximum="100" Value="{Binding Percent, Mode=OneWay}" Style="{StaticResource Ph.Bar}" AutomationProperties.Name="{Binding Progress}" Focusable="False" />
+                <TextBlock Text="{Binding Since}" Style="{StaticResource Ph.Text.Caption}" Margin="0,6,0,0" />
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+
+    <!-- Findings and Results: "slower since update or driver X" with the Confirmed / Suspected word. -->
+    <DataTemplate DataType="{x:Type p:AttributionRowModel}">
+        <Border Style="{StaticResource Ph.Row}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="{Binding Sentence}" Style="{StaticResource Ph.Text.Body}" NumberSubstitution.Substitution="European" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding When}" Style="{StaticResource Ph.Text.Caption}" Margin="0,2,0,0" />
+                </StackPanel>
+                <d:Chip Grid.Column="1" Spec="{Binding Cause}" VerticalAlignment="Top" Margin="12,0,0,0" />
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+    <!-- Settings: one app from the WinGet list. Read-only: no install or update button exists. -->
+    <DataTemplate DataType="{x:Type s:WinGetRowModel}">
+        <Grid Margin="0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{Binding Name}" Style="{StaticResource Ph.Text.Body}" NumberSubstitution.Substitution="European" TextTrimming="CharacterEllipsis" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,0,0">
+                <TextBlock Text="{Binding Version}" Style="{StaticResource Ph.Text.Caption}" FlowDirection="LeftToRight" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Update}" Style="{StaticResource Ph.Text.Caption}" FlowDirection="LeftToRight" Foreground="{DynamicResource Ph.Accent}" Margin="10,0,0,0" VerticalAlignment="Center"
+                           Visibility="{Binding HasUpdate, Converter={x:Static sh:Conv.Show}}" />
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+
+    <Style x:Key="Screen.Banner" TargetType="d:StatusBanner" BasedOn="{StaticResource {x:Type d:StatusBanner}}">
+        <Setter Property="Margin" Value="0,0,0,16" />
+    </Style>
+</ResourceDictionary>

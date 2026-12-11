@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Visible product identity (Task Manager, file properties, taskbar). Assembly and file names stay Revifox.* on purpose. -->
+    <ApplicationIcon>..\..\assets\branding\revifox.ico</ApplicationIcon>
+    <AssemblyTitle>Revifox</AssemblyTitle>
+    <Product>Revifox</Product>
+    <Company>Revifox</Company>
+    <!-- Per-monitor DPI (v2) and the explicit unelevated execution level. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Persian text for shipped catalog ids; the catalog itself is never edited for translation. -->
+    <EmbeddedResource Include="Resources\CatalogText.fa.json" LogicalName="CatalogText.fa.json" WithCulture="false" />
+    <Resource Include="..\..\assets\branding\revifox-mark.png" Link="Assets\revifox-mark.png" />
+    <InternalsVisibleTo Include="Revifox.App.Tests" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(PrivateDiagnosisOnly)' == 'true'">
+    <DefineConstants>$(DefineConstants);PRIVATE_DIAGNOSIS_ONLY</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(ProductionRelease)' == 'true'">
+    <DefineConstants>$(DefineConstants);REVIFOX_PRODUCTION_RELEASE</DefineConstants>
+  </PropertyGroup>
+
+  <!-- Lab diagnostics only: engine-client failure trace. Never in a production release. -->
+  <PropertyGroup Condition="'$(DevTrace)' == 'true' and '$(ProductionRelease)' != 'true'">
+    <DefineConstants>$(DefineConstants);REVIFOX_DEV_TRACE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Revifox.Core\Revifox.Core.csproj" />
+    <ProjectReference Include="..\Revifox.Diagnostics\Revifox.Diagnostics.csproj" />
+    <ProjectReference Include="..\Revifox.Ipc\Revifox.Ipc.csproj" />
+    <ProjectReference Include="..\Revifox.Storage\Revifox.Storage.csproj" />
+    <!-- Read-only WMI SELECTs for drive type/bus/size (the scan's storage class). -->
+    <ProjectReference Include="..\Revifox.Windows.Wmi\Revifox.Windows.Wmi.csproj" />
+    <!-- read-only, non-elevated views. CatalogView lints and displays the shipped catalog entries (never applies); WinGet lists installed apps and updates (never installs). -->
+    <ProjectReference Include="..\Revifox.CatalogView\Revifox.CatalogView.csproj" />
+    <ProjectReference Include="..\Revifox.WinGet\Revifox.WinGet.csproj" />
+    <!-- Non-elevated user-file quarantine: handled strictly by the non-elevated App side; never the engine or catalog. -->
+    <ProjectReference Include="..\Revifox.Quarantine\Revifox.Quarantine.csproj" />
+    <ProjectReference Include="..\Revifox.Quarantine.Windows\Revifox.Quarantine.Windows.csproj" />
+    <!-- GitHub Releases update verification: references only Core/Catalog/Ipc/Windows, never the elevated engine. -->
+    <ProjectReference Include="..\Revifox.Updater\Revifox.Updater.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WPF-UI" />
+  </ItemGroup>
+
+  <!--
+    The scan's responsiveness probes run Revifox.Probes.exe from the app's own folder (ProbeRunner never searches elsewhere). Publishing the app therefore also
+    publishes that Native AOT helper into the same folder, so the documented publish command is complete. If the helper cannot be built the publish FAILS:
+    a missing helper must never go unnoticed (the scan would silently lose its responsiveness input). Needs the Visual Studio C++ build tools, as the watcher's publish does.
+  -->
+  <Target Name="PublishProbeHelper" AfterTargets="Publish" Condition="'$(RuntimeIdentifier)' != ''">
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)"
+          Command="set &quot;PATH=$(MSBuildProgramFiles32)\Microsoft Visual Studio\Installer;%PATH%&quot; &amp;&amp; dotnet publish &quot;..\Revifox.Probes\Revifox.Probes.csproj&quot; -c $(Configuration) -r $(RuntimeIdentifier) -p:DebugType=$(DebugType) -p:DebugSymbols=$(DebugSymbols) -o &quot;$(PublishDir.TrimEnd('\'))&quot; --nologo -v:q" />
+    <Error Condition="!Exists('$(PublishDir)Revifox.Probes.exe')" Text="Revifox.Probes.exe was not published next to the app." />
+  </Target>
+</Project>

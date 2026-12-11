@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>Revifox.Engine.Host</AssemblyName>
+    <RootNamespace>Revifox.Engine.Host</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Company>Revifox</Company>
+    <Product>Revifox</Product>
+    <FileDescription>Revifox Elevated Engine &amp; Maintenance Host</FileDescription>
+  </PropertyGroup>
+  <!-- One native (Native AOT) host, two channels. Development: -p:NativeDevelopmentHost=true -p:DevelopmentTrustLab=true (lab hooks, dev trust).
+       Production-shaped: -p:NativeHost=true -p:ProductionRelease=true, no lab hooks; the candidate's pins are supplied below, the real production pins stay empty and fail closed. -->
+  <PropertyGroup Condition="'$(NativeDevelopmentHost)' == 'true' or '$(NativeHost)' == 'true'">
+    <PublishAot>true</PublishAot>
+    <NuGetLockFilePath>$(MSBuildProjectDirectory)/packages.native-development.lock.json</NuGetLockFilePath>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <DefineConstants>$(DefineConstants);REVIFOX_NATIVE_HOST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(NativeDevelopmentHost)' == 'true' or '$(NativeHost)' == 'true'">
+    <LinkerArg Include="/DEPENDENTLOADFLAG:0x800" />
+  </ItemGroup>
+  <Target Name="RequireIsolatedNativeHost" BeforeTargets="PrepareForBuild"
+          Condition="('$(NativeDevelopmentHost)' == 'true' and ('$(DevelopmentTrustLab)' != 'true' or '$(ProductionRelease)' == 'true' or '$(PublishAot)' != 'true' or '$(NativeHost)' == 'true'))
+                     or ('$(NativeHost)' == 'true' and ('$(ProductionRelease)' != 'true' or '$(DevelopmentTrustLab)' == 'true' or '$(PublishAot)' != 'true'))">
+    <Error Text="The native host is either the isolated development Native AOT build (lab hooks) or the production-shaped Native AOT build (no lab hooks); never both, never a mix." />
+  </Target>
+  <!-- A production-shaped CANDIDATE pins its own disposable public roots (build input, never committed). Without them the production pins are the compiled, empty ones and nothing is admitted. -->
+  <PropertyGroup Condition="'$(CandidateReleaseRoot)' != '' or '$(CandidateCatalogRoot)' != ''">
+    <DefineConstants>$(DefineConstants);REVIFOX_CANDIDATE_PINS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(CandidateReleaseRoot)' != '' and '$(CandidateCatalogRoot)' != ''">
+    <EmbeddedResource Include="$(CandidateReleaseRoot)" LogicalName="Revifox.Candidate.Release.spki" />
+    <EmbeddedResource Include="$(CandidateCatalogRoot)" LogicalName="Revifox.Candidate.Catalog.spki" />
+  </ItemGroup>
+  <Target Name="RequireWholeCandidate" BeforeTargets="PrepareForBuild"
+          Condition="('$(CandidateReleaseRoot)' != '' or '$(CandidateCatalogRoot)' != '') and ('$(CandidateReleaseRoot)' == '' or '$(CandidateCatalogRoot)' == '' or '$(ProductionRelease)' != 'true' or '$(NativeHost)' != 'true')">
+    <Error Text="A candidate needs both disposable public roots and the production-shaped native host build." />
+  </Target>
+  <!-- The public release (build-release.ps1 without disposable roots): compiles only with production trust open, and never with candidate pins. -->
+  <PropertyGroup Condition="'$(RevifoxPublicRelease)' == 'true'">
+    <DefineConstants>$(DefineConstants);REVIFOX_PUBLIC_RELEASE</DefineConstants>
+  </PropertyGroup>
+  <Target Name="RejectCandidatePinsInPublicRelease" BeforeTargets="PrepareForBuild"
+          Condition="'$(RevifoxPublicRelease)' == 'true' and $(DefineConstants.Contains('REVIFOX_CANDIDATE_PINS'))">
+    <Error Text="A candidate with disposable pins can never be built as a public release." />
+  </Target>
+  <PropertyGroup Condition="'$(DevelopmentTrustLab)' == 'true' and '$(ProductionRelease)' != 'true'">
+    <DefineConstants>$(DefineConstants);REVIFOX_DEVELOPMENT_TRUST_LAB</DefineConstants>
+  </PropertyGroup>
+  <Target Name="RejectDevelopmentTrustInProduction" BeforeTargets="PrepareForBuild"
+          Condition="'$(ProductionRelease)' == 'true' and ('$(DevelopmentTrustLab)' == 'true' or '$(NativeDevelopmentHost)' == 'true' or $(DefineConstants.Contains('REVIFOX_DEVELOPMENT_TRUST_LAB')))">
+    <Error Text="A development-trust host cannot be included in a production build." />
+  </Target>
+  <!-- Security boundary: NEVER reference Revifox.Quarantine or Revifox.Quarantine.Windows. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Revifox.Security.Tests" />
+    <ProjectReference Include="..\Revifox.Core\Revifox.Core.csproj" />
+    <ProjectReference Include="..\Revifox.Catalog\Revifox.Catalog.csproj" />
+    <ProjectReference Include="..\Revifox.Engine\Revifox.Engine.csproj" />
+    <ProjectReference Include="..\Revifox.Engine.Windows\Revifox.Engine.Windows.csproj" />
+    <ProjectReference Include="..\Revifox.Ipc\Revifox.Ipc.csproj" />
+    <ProjectReference Include="..\Revifox.Updater\Revifox.Updater.csproj" />
+    <ProjectReference Include="..\Revifox.Storage\Revifox.Storage.csproj" />
+    <ProjectReference Include="..\Revifox.Windows\Revifox.Windows.csproj" />
+    <ProjectReference Include="..\Revifox.Windows.Wmi\Revifox.Windows.Wmi.csproj" Condition="'$(NativeDevelopmentHost)' != 'true' and '$(NativeHost)' != 'true'" />
+  </ItemGroup>
+</Project>

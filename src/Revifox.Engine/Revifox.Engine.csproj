@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+    <RootNamespace>Revifox.Engine</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(RevifoxSandboxValidation)' == 'true'">
+    <DefineConstants>$(DefineConstants);REVIFOX_SANDBOX_VALIDATION</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Revifox.Core\Revifox.Core.csproj" />
+    <ProjectReference Include="..\Revifox.Catalog\Revifox.Catalog.csproj" />
+    <ProjectReference Include="..\Revifox.Ipc\Revifox.Ipc.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Revifox.Engine.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+  </ItemGroup>
+</Project>

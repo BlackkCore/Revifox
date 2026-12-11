@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PublishAot>true</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>Revifox.NativeInstall</AssemblyName>
+    <AssemblyTitle>Revifox development installation verifier</AssemblyTitle>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Revifox.Updater\Revifox.Updater.csproj" />
+    <LinkerArg Include="/DEPENDENTLOADFLAG:0x800" />
+    <EmbeddedResource Include="$(DevelopmentReleaseRoot)" LogicalName="Revifox.Lab.Release.spki" Condition="'$(DevelopmentReleaseRoot)' != ''" />
+    <EmbeddedResource Include="$(DevelopmentCatalogRoot)" LogicalName="Revifox.Lab.Catalog.spki" Condition="'$(DevelopmentCatalogRoot)' != ''" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(DevelopmentInstallInterruptions)' == 'true'">
+    <DefineConstants>$(DefineConstants);REVIFOX_INSTALL_INTERRUPTION_LAB</DefineConstants>
+  </PropertyGroup>
+  <!-- NativeChannel=Production builds the production-shaped verifier: Production environment, stable channel, the two public roots it is given (the real ones, or disposable ones for a candidate). -->
+  <PropertyGroup Condition="'$(NativeChannel)' == 'Production'">
+    <DefineConstants>$(DefineConstants);REVIFOX_VERIFIER_PRODUCTION</DefineConstants>
+    <AssemblyTitle>Revifox installation verifier</AssemblyTitle>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(NativeChannel)' == 'Production'">
+    <EmbeddedResource Include="$(ProductionReleaseRoot)" LogicalName="Revifox.Release.spki" Condition="'$(ProductionReleaseRoot)' != ''" />
+    <EmbeddedResource Include="$(ProductionCatalogRoot)" LogicalName="Revifox.Catalog.spki" Condition="'$(ProductionCatalogRoot)' != ''" />
+  </ItemGroup>
+  <Target Name="RejectMixedNativeVerifier" BeforeTargets="PrepareForBuild"
+          Condition="('$(ProductionRelease)' == 'true' and '$(NativeChannel)' != 'Production') or ('$(NativeChannel)' == 'Production' and ('$(DevelopmentInstallInterruptions)' == 'true' or '$(DevelopmentReleaseRoot)' != '' or '$(DevelopmentCatalogRoot)' != ''))">
+    <Error Text="A production verifier takes only the production pins, never development roots or interruption hooks; the development verifier takes only the development pins." />
+  </Target>
+  <Target Name="RequireDevelopmentPinsForPublish" BeforeTargets="PrepareForPublish" Condition="'$(NativeChannel)' != 'Production' and ('$(DevelopmentReleaseRoot)' == '' or '$(DevelopmentCatalogRoot)' == '')">
+    <Error Text="Provide the two independently reviewed development public roots for native publishing." />
+  </Target>
+  <Target Name="RequireProductionPinsForPublish" BeforeTargets="PrepareForPublish" Condition="'$(NativeChannel)' == 'Production' and ('$(ProductionReleaseRoot)' == '' or '$(ProductionCatalogRoot)' == '')">
+    <Error Text="Provide the two production public roots for a production verifier." />
+  </Target>
+  <!-- A second person rebuilds this binary and compares hashes, so the linker must add no random identifier or build path. -->
+  <ItemGroup>
+    <LinkerArg Include="/Brepro" />
+    <LinkerArg Include="/PDBALTPATH:%25_PDB%25" />
+  </ItemGroup>
+</Project>

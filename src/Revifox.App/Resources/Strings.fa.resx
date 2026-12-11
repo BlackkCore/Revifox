@@ -1,0 +1,1413 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+    <data name="GalleryTitle" xml:space="preserve"><value>گالری طراحی Revifox</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>صفحهٔ گالری</value></data>
+  <data name="PagePreview" xml:space="preserve"><value>پیش‌نمایش ترکیبی</value></data>
+  <data name="PageCatalogue" xml:space="preserve"><value>فهرست مؤلفه‌ها</value></data>
+  <data name="StateGroup" xml:space="preserve"><value>حالت دادهٔ نمونه</value></data>
+  <data name="FixtureHealthy" xml:space="preserve"><value>سیستم سالم (نمونه)</value></data>
+  <data name="FixtureFinding" xml:space="preserve"><value>سیستم با یک یافته (نمونه)</value></data>
+  <data name="ThemeToggle" xml:space="preserve"><value>تغییر روشن / تیره</value></data>
+  <data name="BannerPrefixFixture" xml:space="preserve"><value>دادهٔ نمونه:</value></data>
+  <data name="BannerFixture" xml:space="preserve"><value>این عددها و نام‌ها فقط برای نمایش طراحی ساخته شده‌اند و اندازه‌گیری‌های این سیستم نیستند.</value></data>
+  <data name="BannerPrefixNote" xml:space="preserve"><value>توجه:</value></data>
+  <data name="BannerPrefixAllGood" xml:space="preserve"><value>همه‌چیز خوب است:</value></data>
+  <data name="BannerPrefixHeadsUp" xml:space="preserve"><value>دقت کنید:</value></data>
+  <data name="BannerPrefixProblem" xml:space="preserve"><value>مشکل:</value></data>
+  <data name="BannerPrefixPreview" xml:space="preserve"><value>فقط پیش‌نمایش:</value></data>
+  <data name="BannerHealthy" xml:space="preserve"><value>روی این سیستم چیزی نیاز به اصلاح ندارد. فقط وقتی تغییری پیشنهاد می‌کنیم که بتواند یکی از عددهای اندازه‌گیری‌شده را بهتر کند.</value></data>
+  <data name="BannerBootLogOld" xml:space="preserve"><value>گزارش راه‌اندازی ویندوز آخرین بار ۳ روز پیش خوانده شد. برای به‌روزرسانی، ناظر را یک بار با دسترسی مدیر اجرا کنید.</value></data>
+  <data name="CatalogueBannerInfo" xml:space="preserve"><value>یادداشتی خنثی دربارهٔ این سیستم یا آخرین بررسی.</value></data>
+  <data name="CatalogueBannerPositive" xml:space="preserve"><value>سالم بودن چیزی تأیید شده است.</value></data>
+  <data name="CatalogueBannerCaution" xml:space="preserve"><value>چیزی ممکن است ناقص یا قدیمی باشد.</value></data>
+  <data name="CatalogueBannerCritical" xml:space="preserve"><value>چیزی ناموفق بود و نیاز به توجه دارد.</value></data>
+  <data name="ButtonReview" xml:space="preserve"><value>دیدن پیشنهادها</value></data>
+  <data name="ButtonKeep" xml:space="preserve"><value>همین‌طور بماند</value></data>
+  <data name="ButtonSeePlan" xml:space="preserve"><value>دیدن طرح تغییرات (فقط پیش‌نمایش)</value></data>
+  <data name="ButtonRetry" xml:space="preserve"><value>تلاش دوباره</value></data>
+  <data name="ButtonCancel" xml:space="preserve"><value>انصراف</value></data>
+  <data name="SectionScore" xml:space="preserve"><value>امتیاز سلامت</value></data>
+  <data name="SectionContributions" xml:space="preserve"><value>امتیاز از چه تشکیل شده است</value></data>
+  <data name="SectionMetrics" xml:space="preserve"><value>اندازه‌گیری‌های اصلی</value></data>
+  <data name="SectionFindings" xml:space="preserve"><value>یافته‌ها</value></data>
+  <data name="SectionCompare" xml:space="preserve"><value>تغییر در گذر زمان</value></data>
+  <data name="SectionApproval" xml:space="preserve"><value>نیازمند تأیید شما</value></data>
+  <data name="SectionParts" xml:space="preserve"><value>بخش‌های بررسی‌شده</value></data>
+  <data name="SectionGaps" xml:space="preserve"><value>هنوز اندازه‌گیری نشده</value></data>
+  <data name="SectionChips" xml:space="preserve"><value>چیپ‌ها: کلمه، نماد و سبک پرکردن</value></data>
+  <data name="SectionBanners" xml:space="preserve"><value>بنرها</value></data>
+  <data name="SectionStates" xml:space="preserve"><value>حالت‌های خالی، خطا و کمبود داده</value></data>
+  <data name="SectionFindingVariants" xml:space="preserve"><value>کارت‌های یافته</value></data>
+  <data name="SectionComparisonVariants" xml:space="preserve"><value>کارت‌های مقایسه</value></data>
+  <data name="SectionConflict" xml:space="preserve"><value>گفت‌وگوی تعارض در بازگردانی</value></data>
+  <data name="ScoreResponsiveness" xml:space="preserve"><value>پاسخ‌گویی</value></data>
+  <data name="ScoreBoot" xml:space="preserve"><value>راه‌اندازی</value></data>
+  <data name="ScoreMemoryPressure" xml:space="preserve"><value>فشار حافظه</value></data>
+  <data name="ScoreStorage" xml:space="preserve"><value>ذخیره‌سازی</value></data>
+  <data name="ScoreStability" xml:space="preserve"><value>پایداری</value></data>
+  <data name="ScoreBackgroundLoad" xml:space="preserve"><value>بار پس‌زمینه</value></data>
+  <data name="ScoreOutOf" xml:space="preserve"><value>از ۱۰۰</value></data>
+  <data name="ScoreLegend" xml:space="preserve"><value>حلقه: امتیاز. کمان باریک کنار انتهای آن: خطای احتمالی.</value></data>
+  <data name="ScoreSummaryFormat" xml:space="preserve"><value>امتیاز سلامت {0} از ۱۰۰، با خطای احتمالی {1}، بر پایهٔ {2} از {3} اندازه‌گیری.</value></data>
+  <data name="BasisFormat" xml:space="preserve"><value>بر پایهٔ {0} از {1} اندازه‌گیری</value></data>
+  <data name="WeightFormat" xml:space="preserve"><value>وزن {0}٪</value></data>
+  <data name="ValueNotMeasured" xml:space="preserve"><value>اندازه‌گیری نشده</value></data>
+  <data name="GapStability" xml:space="preserve"><value>گزارش‌های رویداد خوانده نشدند یا روزهای کمی را پوشش می‌دهند.</value></data>
+  <data name="CatalogueGapReason" xml:space="preserve"><value>دلیل نبودن یک مقدار همیشه با کلمه نوشته می‌شود.</value></data>
+  <data name="TileBoot" xml:space="preserve"><value>زمان راه‌اندازی ویندوز</value></data>
+  <data name="TileFreeSpace" xml:space="preserve"><value>فضای خالی (درایو سیستم)</value></data>
+  <data name="TileLatency" xml:space="preserve"><value>تأخیر خواندن دیسک (صدک ۹۵)</value></data>
+  <data name="TileStartup" xml:space="preserve"><value>برنامه‌های استارتاپ</value></data>
+  <data name="UnitSeconds" xml:space="preserve"><value>ثانیه</value></data>
+  <data name="UnitGb" xml:space="preserve"><value>گیگابایت</value></data>
+  <data name="UnitMs" xml:space="preserve"><value>میلی‌ثانیه</value></data>
+  <data name="UnitItems" xml:space="preserve"><value>مورد</value></data>
+  <data name="SpreadFormat" xml:space="preserve"><value>نوسان {0} {1}</value></data>
+  <data name="PercentFormat" xml:space="preserve"><value>{0}٪ از درایو</value></data>
+  <data name="SecondsFormat2" xml:space="preserve"><value>{0} ثانیه</value></data>
+  <data name="MsFormat" xml:space="preserve"><value>{0} میلی‌ثانیه</value></data>
+  <data name="ItemsFormat" xml:space="preserve"><value>{0} مورد</value></data>
+  <data name="EmptyFindingsTitle" xml:space="preserve"><value>یافته‌ای نیست</value></data>
+  <data name="EmptyFindingsBody" xml:space="preserve"><value>هر مقدار اندازه‌گیری‌شده در محدودهٔ عادی این سیستم است، پس چیزی پیشنهاد نمی‌شود.</value></data>
+  <data name="EmptyChecklistTitle" xml:space="preserve"><value>چیزی نیاز به تأیید شما ندارد</value></data>
+  <data name="EmptyChecklistBody" xml:space="preserve"><value>وقتی تغییری مفید باشد، برای تأیید شما اینجا فهرست می‌شود.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>خواندن اندازه‌گیری‌ها ممکن نشد</value></data>
+  <data name="ErrorBody" xml:space="preserve"><value>پایگاه‌دادهٔ اندازه‌گیری باز نشد. چیزی تغییر نکرد. می‌توانید دوباره تلاش کنید.</value></data>
+  <data name="FindingDetails" xml:space="preserve"><value>آنچه اندازه گرفتیم</value></data>
+  <data name="FindingBootTitle" xml:space="preserve"><value>راه‌اندازی ویندوز {0} ثانیه بیشتر از حالت عادی طول می‌کشد</value></data>
+  <data name="FindingBootBody" xml:space="preserve"><value>راه‌اندازی‌های کامل اخیر حدود {0} ثانیه طول کشید. پیش از تغییر حدود {1} ثانیه بود و این تفاوت از پراکندگی عادی میان دفعه‌ها بزرگ‌تر است.</value></data>
+  <data name="CauseDetailFormat" xml:space="preserve"><value>{0} درست پیش از تغییر نصب شد.</value></data>
+  <data name="CauseUnknownText" xml:space="preserve"><value>هیچ رویداد ثبت‌شده‌ای تغییر را توضیح نمی‌دهد.</value></data>
+  <data name="FactRecent" xml:space="preserve"><value>میانهٔ اخیر {0} ثانیه ({1} راه‌اندازی، نوسان {2} ثانیه)</value></data>
+  <data name="FactEarlier" xml:space="preserve"><value>میانهٔ قبلی {0} ثانیه ({1} راه‌اندازی، نوسان {2} ثانیه)</value></data>
+  <data name="FactStartupItems" xml:space="preserve"><value>برنامه‌های استارتاپ: اکنون {0}، پیش از تغییر {1}</value></data>
+  <data name="FactConfidenceConfirmed" xml:space="preserve"><value>اطمینان مقایسه: تأییدشده</value></data>
+  <data name="FindingHddTitle" xml:space="preserve"><value>درایو سیستم یک هارددیسک است</value></data>
+  <data name="FindingHddBody" xml:space="preserve"><value>هارددیسک‌ها برای راه‌اندازی ویندوز و باز کردن برنامه‌ها بسیار کندتر از SSD هستند. تغییر نرم‌افزار این را حل نمی‌کند؛ SSD حل می‌کند.</value></data>
+  <data name="FindingStartupTitle" xml:space="preserve"><value>برنامه‌هایی همراه ویندوز اجرا می‌شوند</value></data>
+  <data name="FindingStartupBody" xml:space="preserve"><value>از روی فهرست برنامه‌های استارتاپ شمرده شده است. زیاد بودن تعداد به‌تنهایی ثابت نمی‌کند که این سیستم را کند می‌کنند.</value></data>
+  <data name="LabelEarlier" xml:space="preserve"><value>قبلاً</value></data>
+  <data name="LabelRecent" xml:space="preserve"><value>اخیر</value></data>
+  <data name="LabelBefore" xml:space="preserve"><value>پیش از</value></data>
+  <data name="LabelAfter" xml:space="preserve"><value>پس از</value></data>
+  <data name="DeltaNone" xml:space="preserve"><value>تغییر قابل‌اندازه‌گیری نیست</value></data>
+  <data name="DeltaSlower" xml:space="preserve"><value>{0} ثانیه کندتر</value></data>
+  <data name="DeltaFaster" xml:space="preserve"><value>{0} ثانیه سریع‌تر</value></data>
+  <data name="DeltaFewer" xml:space="preserve"><value>{0} مورد کمتر</value></data>
+  <data name="DeltaUnknown" xml:space="preserve"><value>هنوز نمی‌توان گفت</value></data>
+  <data name="NoteWithinSpread" xml:space="preserve"><value>نوسان {0} ثانیه از تفاوت {1} ثانیه بزرگ‌تر است، پس آن را تغییر حساب نمی‌کنیم.</value></data>
+  <data name="NotePreliminary" xml:space="preserve"><value>از زمان تغییر فقط چند بار راه‌اندازی شده است؛ ممکن است هنوز تغییر کند.</value></data>
+  <data name="NoteLimitedBaseline" xml:space="preserve"><value>پیش از تغییر فقط سابقهٔ کوتاهی هست، پس نقطهٔ شروع نامطمئن است.</value></data>
+  <data name="NoteNotEnoughData" xml:space="preserve"><value>هنوز بعد از تغییر راه‌اندازی کافی برای مقایسه نشده است.</value></data>
+  <data name="TimelineTitle" xml:space="preserve"><value>زمان راه‌اندازی در هر بار</value></data>
+  <data name="TimelineSummaryFormat" xml:space="preserve"><value>{0} راه‌اندازی کامل، میانه {1} ثانیه.</value></data>
+  <data name="TimelineFootnote" xml:space="preserve"><value>رویدادها از روزی ثبت می‌شوند که ناظر نصب شد؛ موارد پیش‌تر قابل نمایش نیستند.</value></data>
+  <data name="StepSlowerTitle" xml:space="preserve"><value>راه‌اندازی کندتر شد</value></data>
+  <data name="StepSlowerDetail" xml:space="preserve"><value>حدود {0} ثانیه بیش از قبل.</value></data>
+  <data name="ChecklistHeading" xml:space="preserve"><value>تغییرات نیازمند تأیید شما</value></data>
+  <data name="ChecklistIntro" xml:space="preserve"><value>اکنون فقط پیش‌نمایش است: چیزی روی این سیستم تغییر نمی‌کند. این فهرست نشان می‌دهد چه چیزی تغییر می‌کرد و آیا قابل بازگردانی است.</value></data>
+  <data name="ChecklistSummary" xml:space="preserve"><value>{0} از {1} انتخاب شده</value></data>
+  <data name="ItemStartupTitle" xml:space="preserve"><value>خاموش کردن اجرای خودکار {0}</value></data>
+  <data name="ItemStartupBody" xml:space="preserve"><value>دیگر همراه ویندوز اجرا نمی‌شود. همچنان خودتان می‌توانید بازش کنید.</value></data>
+  <data name="ItemRemoveTitle" xml:space="preserve"><value>حذف {0}</value></data>
+  <data name="ItemRemoveBody" xml:space="preserve"><value>برنامه را حذف می‌کند. اگر دوباره نصبش کنید ممکن است تنظیماتش برنگردد.</value></data>
+  <data name="ConflictTitle" xml:space="preserve"><value>این تنظیم پس از تغییر ما دوباره عوض شده است</value></data>
+  <data name="ConflictBody" xml:space="preserve"><value>بازگرداندن مقدار قبلی شما چیزی را که از آن زمان تغییر کرده بازنویسی می‌کند. تا انتخاب نکنید کاری انجام نمی‌شود.</value></data>
+  <data name="ConflictWeChanged" xml:space="preserve"><value>ما اجرای خودکار Example Sync Helper را در ۲۱ آبان خاموش کردیم.</value></data>
+  <data name="ConflictNow" xml:space="preserve"><value>اکنون چیز دیگری دوباره آن را روشن کرده است.</value></data>
+  <data name="ConflictRestore" xml:space="preserve"><value>برگرداندن تنظیم قبلی من</value></data>
+  <data name="ConflictKeep" xml:space="preserve"><value>نگه داشتن تنظیم فعلی</value></data>
+  <data name="ConflictOpenDialog" xml:space="preserve"><value>باز کردن به‌صورت پنجرهٔ گفت‌وگو</value></data>
+  <data name="GroupEvidence" xml:space="preserve"><value>کیفیت شواهد</value></data>
+  <data name="GroupSeverity" xml:space="preserve"><value>شدت</value></data>
+  <data name="GroupActionability" xml:space="preserve"><value>چه کاری ممکن است</value></data>
+  <data name="GroupConfidence" xml:space="preserve"><value>اطمینان مقایسه</value></data>
+  <data name="GroupCause" xml:space="preserve"><value>برچسب علت</value></data>
+  <data name="GroupReversibility" xml:space="preserve"><value>قابلیت بازگردانی</value></data>
+  <data name="GroupOutcome" xml:space="preserve"><value>نتیجهٔ مقایسه</value></data>
+  <data name="ChipMeasured" xml:space="preserve"><value>اندازه‌گیری‌شده</value></data>
+  <data name="ChipMeasuredHint" xml:space="preserve"><value>مستقیماً روی همین سیستم خوانده شده است.</value></data>
+  <data name="ChipEstimated" xml:space="preserve"><value>تخمینی</value></data>
+  <data name="ChipEstimatedHint" xml:space="preserve"><value>از اندازه‌گیری‌های دیگر محاسبه شده و مستقیم خوانده نشده است.</value></data>
+  <data name="ChipCounted" xml:space="preserve"><value>شمارش‌شده</value></data>
+  <data name="ChipCountedHint" xml:space="preserve"><value>تعداد موارد پیداشده است، نه اندازه‌گیری سرعت.</value></data>
+  <data name="ChipNotMeasured" xml:space="preserve"><value>اندازه‌گیری نشده</value></data>
+  <data name="ChipNotMeasuredHint" xml:space="preserve"><value>هنوز داده‌ای برای این مورد نیست.</value></data>
+  <data name="ChipInfo" xml:space="preserve"><value>اطلاع</value></data>
+  <data name="ChipInfoHint" xml:space="preserve"><value>فقط برای اطلاع.</value></data>
+  <data name="ChipNotice" xml:space="preserve"><value>توجه</value></data>
+  <data name="ChipNoticeHint" xml:space="preserve"><value>ارزش بررسی دارد.</value></data>
+  <data name="ChipWarning" xml:space="preserve"><value>هشدار</value></data>
+  <data name="ChipWarningHint" xml:space="preserve"><value>روی عملکرد این سیستم اثر می‌گذارد.</value></data>
+  <data name="ChipInfoOnly" xml:space="preserve"><value>فقط اطلاع</value></data>
+  <data name="ChipInfoOnlyHint" xml:space="preserve"><value>چیزی برای تغییر دادن نیست.</value></data>
+  <data name="ChipHardwareAdvice" xml:space="preserve"><value>توصیهٔ سخت‌افزاری</value></data>
+  <data name="ChipHardwareAdviceHint" xml:space="preserve"><value>با تغییر نرم‌افزار حل نمی‌شود.</value></data>
+  <data name="ChipSafe" xml:space="preserve"><value>ایمن</value></data>
+  <data name="ChipSafeHint" xml:space="preserve"><value>تغییری کم‌خطر که می‌توانید برگردانید.</value></data>
+  <data name="ChipNeedsOk" xml:space="preserve"><value>نیازمند تأیید شما</value></data>
+  <data name="ChipNeedsOkHint" xml:space="preserve"><value>تا تأیید نکنید چیزی تغییر نمی‌کند.</value></data>
+  <data name="ChipPreliminary" xml:space="preserve"><value>اولیه</value></data>
+  <data name="ChipPreliminaryHint" xml:space="preserve"><value>تا اینجا فقط بر چند اندازه‌گیری استوار است.</value></data>
+  <data name="ChipConfirmed" xml:space="preserve"><value>تأییدشده</value></data>
+  <data name="ChipConfirmedHint" xml:space="preserve"><value>اندازه‌گیری کافی است و تغییر از پراکندگی عادی بزرگ‌تر است.</value></data>
+  <data name="ChipLimitedBaseline" xml:space="preserve"><value>مبنای محدود</value></data>
+  <data name="ChipLimitedBaselineHint" xml:space="preserve"><value>پیش از تغییر سابقهٔ کمی هست؛ با احتیاط به آن نگاه کنید.</value></data>
+  <data name="ChipCauseConfirmed" xml:space="preserve"><value>تأیید ویندوز</value></data>
+  <data name="ChipCauseConfirmedHint" xml:space="preserve"><value>خود ویندوز علت را نام برده است.</value></data>
+  <data name="ChipCauseSuspected" xml:space="preserve"><value>احتمالی، اثبات‌نشده</value></data>
+  <data name="ChipCauseSuspectedHint" xml:space="preserve"><value>چیزی درست پیش از آن تغییر کرد، که ثابت نمی‌کند علت همین بوده است.</value></data>
+  <data name="ChipCauseUnknown" xml:space="preserve"><value>علت نامشخص</value></data>
+  <data name="ChipCauseUnknownHint" xml:space="preserve"><value>چیزی ثبت نشده که این را توضیح دهد.</value></data>
+  <data name="ChipReversible" xml:space="preserve"><value>قابل بازگردانی</value></data>
+  <data name="ChipReversibleHint" xml:space="preserve"><value>می‌توانید دقیقاً به حالت قبل برگردانید.</value></data>
+  <data name="ChipPartlyReversible" xml:space="preserve"><value>تا حدی قابل بازگردانی</value></data>
+  <data name="ChipPartlyReversibleHint" xml:space="preserve"><value>ممکن است بخشی از آن برنگردد.</value></data>
+  <data name="ChipNotReversible" xml:space="preserve"><value>قابل بازگردانی نیست</value></data>
+  <data name="ChipNotReversibleHint" xml:space="preserve"><value>پس از انجام، قابل بازگشت نیست.</value></data>
+  <data name="ChipImproved" xml:space="preserve"><value>بهبود یافته</value></data>
+  <data name="ChipImprovedHint" xml:space="preserve"><value>به‌طور قابل‌اندازه‌گیری بهتر از قبل است.</value></data>
+  <data name="ChipRegressed" xml:space="preserve"><value>بدتر شده</value></data>
+  <data name="ChipRegressedHint" xml:space="preserve"><value>به‌طور قابل‌اندازه‌گیری بدتر از قبل است.</value></data>
+  <data name="ChipNoChange" xml:space="preserve"><value>تغییر قابل‌اندازه‌گیری نیست</value></data>
+  <data name="ChipNoChangeHint" xml:space="preserve"><value>تفاوت در محدودهٔ پراکندگی عادی است.</value></data>
+  <data name="ChipNotEnoughData" xml:space="preserve"><value>دادهٔ کافی نیست</value></data>
+  <data name="ChipNotEnoughDataHint" xml:space="preserve"><value>اندازه‌گیری برای مقایسه کم است.</value></data>
+  <data name="ChartName" xml:space="preserve"><value>زمان راه‌اندازی در هر بار راه‌اندازی کامل، به ثانیه</value></data>
+  <data name="MedianLabel" xml:space="preserve"><value>میانه</value></data>
+  <data name="MedianPreliminaryLabel" xml:space="preserve"><value>میانه (اولیه)</value></data>
+  <data name="KindWindowsUpdateInstalled" xml:space="preserve"><value>به‌روزرسانی نصب شد</value></data>
+  <data name="KindSoftwareInstalled" xml:space="preserve"><value>نرم‌افزار نصب شد</value></data>
+  <data name="KindDriverInstalled" xml:space="preserve"><value>درایور نصب شد</value></data>
+  <data name="ChecklistPartly" xml:space="preserve"><value> · {0} مورد فقط تا حدی قابل بازگردانی است</value></data>
+  <data name="ChecklistNever" xml:space="preserve"><value> · {0} مورد قابل بازگردانی نیست</value></data>
+  <data name="BannerPrefixFixtureOnly" xml:space="preserve"><value>فقط نمونه:</value></data>
+  <data name="FixtureResponseFormat" xml:space="preserve"><value>«{0}» یک دکمهٔ نمایشی است. چیزی روی این سیستم تغییر نکرد؛ در برنامهٔ واقعی صفحه یا مرحلهٔ مربوط را باز می‌کند.</value></data>
+  <data name="AppTitle" xml:space="preserve"><value>Revifox</value></data>
+  <data name="NavigationName" xml:space="preserve"><value>پیمایش اصلی</value></data>
+  <data name="NavHome" xml:space="preserve"><value>خانه</value></data>
+  <data name="NavFindings" xml:space="preserve"><value>یافته‌ها</value></data>
+  <data name="NavReview" xml:space="preserve"><value>مرور و اعمال</value></data>
+  <data name="NavResults" xml:space="preserve"><value>نتایج و گزارش</value></data>
+  <data name="NavTimeline" xml:space="preserve"><value>خط زمان</value></data>
+  <data name="NavLive" xml:space="preserve"><value>بررسی زنده</value></data>
+  <data name="NavChanges" xml:space="preserve"><value>تغییرات و بازگردانی</value></data>
+  <data name="NavSettings" xml:space="preserve"><value>تنظیمات</value></data>
+  <data name="ModeSimple" xml:space="preserve"><value>ساده</value></data>
+  <data name="ModeAdvanced" xml:space="preserve"><value>پیشرفته</value></data>
+  <data name="BannerFixtureApp" xml:space="preserve"><value>همهٔ عددها و نام‌های این صفحه‌ها برای نمایش برنامه ساخته شده‌اند. چیزی از این سیستم اندازه‌گیری نشده و بررسی سیستم، بررسی زنده و موتور همه شبیه‌سازی شده‌اند.</value></data>
+  <data name="ButtonScan" xml:space="preserve"><value>بررسی سریع</value></data>
+  <data name="ButtonGoHome" xml:space="preserve"><value>رفتن به خانه</value></data>
+  <data name="ButtonShowAgain" xml:space="preserve"><value>نمایش دوباره</value></data>
+  <data name="ButtonPlan" xml:space="preserve"><value>پیش‌نمایش طرح (چیزی تغییر نمی‌کند)</value></data>
+  <data name="ButtonPlanSafe" xml:space="preserve"><value>پیش‌نمایش اصلاح‌های امن (چیزی تغییر نمی‌کند)</value></data>
+  <data name="ButtonApplyUnavailable" xml:space="preserve"><value>اعمال (اکنون فقط پیش‌نمایش)</value></data>
+  <data name="ApplyUnavailableHelp" xml:space="preserve"><value>برای اعمال باید در تنظیمات اجازه دهید، فهرست اصلاح‌ها تأییدشده باشد و دست‌کم یک اصلاح روی این سیستم قابل اعمال باشد. تا آن زمان این صفحه فقط پیش‌نمایش می‌دهد.</value></data>
+  <data name="ButtonUndo" xml:space="preserve"><value>بازگردانی</value></data>
+  <data name="ButtonOpenChangeHistory" xml:space="preserve"><value>باز کردن تاریخچهٔ تغییرات</value></data>
+  <data name="ButtonCopyReport" xml:space="preserve"><value>کپی گزارش</value></data>
+  <data name="ButtonSaveReport" xml:space="preserve"><value>ذخیره به‌صورت فایل…</value></data>
+  <data name="ButtonLiveStart" xml:space="preserve"><value>بررسی همین حالا (حدود ۱۰ ثانیه)</value></data>
+  <data name="ButtonRevertAll" xml:space="preserve"><value>بازگردانی همهٔ تغییرات</value></data>
+  <data name="ConfidenceLow" xml:space="preserve"><value>کم</value></data>
+  <data name="ConfidenceMedium" xml:space="preserve"><value>متوسط</value></data>
+  <data name="ConfidenceHigh" xml:space="preserve"><value>زیاد</value></data>
+  <data name="ValueUnitFormat" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="TileApps" xml:space="preserve"><value>برنامه‌های نصب‌شده</value></data>
+  <data name="TileFreeSpacePercent" xml:space="preserve"><value>فضای خالی درایو سیستم</value></data>
+  <data name="SamplesFormat" xml:space="preserve"><value>بر پایهٔ {0} اندازه‌گیری قبلی و {1} اندازه‌گیری بعدی ({2} مورد به‌دلیل به‌روزرسانی ویندوز کنار گذاشته شد).</value></data>
+  <data name="DeltaLowerFormat" xml:space="preserve"><value>{0} کمتر</value></data>
+  <data name="DeltaHigherFormat" xml:space="preserve"><value>{0} بیشتر</value></data>
+  <data name="FindingIdFormat" xml:space="preserve"><value>شناسهٔ یافته: {0}</value></data>
+  <data name="HardwareLabelFormat" xml:space="preserve"><value>قوت شواهد: {0}</value></data>
+  <data name="MetricItCanMoveFormat" xml:space="preserve"><value>اصلاح آن می‌تواند این مقدار را بهتر کند: {0}</value></data>
+  <data name="SourceFixture" xml:space="preserve"><value>دادهٔ نمونه (ساختگی)</value></data>
+  <data name="SourceLive" xml:space="preserve"><value>همین سیستم (فقط خواندنی)</value></data>
+  <data name="Engine_Unavailable" xml:space="preserve"><value>موتور: در حال اجرا نیست</value></data>
+  <data name="Engine_Connected" xml:space="preserve"><value>موتور: متصل، حالت پیش‌نمایش</value></data>
+  <data name="Engine_Simulated" xml:space="preserve"><value>موتور: جایگزین شبیه‌سازی‌شده (نمونه)</value></data>
+  <data name="EngineLabelPrefix" xml:space="preserve"><value>وضعیت:</value></data>
+  <data name="FactSourceFormat" xml:space="preserve"><value>منبع داده: {0}</value></data>
+  <data name="FactEngineFormat" xml:space="preserve"><value>{0}</value></data>
+  <data name="FactProtocolFormat" xml:space="preserve"><value>نسخهٔ پروتکل موتور: {0}</value></data>
+  <data name="RunHealth_NoRun" xml:space="preserve"><value>هنوز اجرایی نبوده</value></data>
+  <data name="RunHealth_Ok" xml:space="preserve"><value>به‌طور عادی تمام شد</value></data>
+  <data name="RunHealth_BootLogDenied" xml:space="preserve"><value>گزارش راه‌اندازی را نتوانست بخواند (یک بار نیاز به مدیر دارد)</value></data>
+  <data name="RunHealth_BootLogUnavailable" xml:space="preserve"><value>گزارش راه‌اندازی ویندوز در دسترس نیست</value></data>
+  <data name="RunHealth_Interrupted" xml:space="preserve"><value>کامل نشد</value></data>
+  <data name="WatcherLastRunFormat" xml:space="preserve"><value>ناظر پس‌زمینه: آخرین اجرا {0} ({1}).</value></data>
+  <data name="WatcherNoRun" xml:space="preserve"><value>ناظر پس‌زمینه: هنوز اجرا نشده است.</value></data>
+  <data name="WatcherNoDatabase" xml:space="preserve"><value>ناظر پس‌زمینه: هنوز هیچ اندازه‌گیری روی این سیستم ذخیره نشده است.</value></data>
+  <data name="CatalogNone" xml:space="preserve"><value>فهرست اصلاح‌ها خوانده نشد، پس اصلاحی نشان داده نمی‌شود.</value></data>
+  <data name="CatalogIncluded" xml:space="preserve"><value>فهرست اصلاح‌ها: همراه این نسخه آمده است.</value></data>
+  <data name="TelemetryOff" xml:space="preserve"><value>تله‌متری: خاموش. این برنامه هیچ دادهٔ استفاده‌ای جمع یا ارسال نمی‌کند. بررسی به‌روزرسانی و بررسی‌های WinGet در بخش «برنامه‌ها» ممکن است به اینترنت وصل شوند.</value></data>
+  <data name="SettingsMode" xml:space="preserve"><value>سطح جزئیات</value></data>
+  <data name="SettingsModeHelp" xml:space="preserve"><value>حالت ساده توضیح‌های روشن می‌دهد. حالت پیشرفته عددها، اطمینان، تعداد نمونه‌ها و شناسه‌های پشت آن‌ها را هم نشان می‌دهد.</value></data>
+  <data name="SettingsTheme" xml:space="preserve"><value>پوسته</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>پیروی از ویندوز</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>روشن</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>تیره</value></data>
+  <data name="SettingsLanguage" xml:space="preserve"><value>زبان</value></data>
+  <data name="SettingsLanguageHelp" xml:space="preserve"><value>تغییر زبان پنجره را با زبان و جهت جدید دوباره بارگذاری می‌کند.</value></data>
+  <data name="SettingsStatus" xml:space="preserve"><value>وضعیت</value></data>
+  <data name="SettingsRevert" xml:space="preserve"><value>بازگردانی همهٔ تغییرات</value></data>
+  <data name="SettingsRevertHelp" xml:space="preserve"><value>همهٔ تغییرات ثبت‌شده را به ترتیب معکوس پیش‌نمایش می‌دهد و پس از تأیید شما، مقدارهای اصلیِ قابل بازگردانی را برمی‌گرداند. تعارض‌ها، موارد تحت سیاست سازمان و کارهای برگشت‌ناپذیر صادقانه گزارش می‌شوند و هرگز بی‌خبر بازنویسی نمی‌شوند.</value></data>
+  <data name="NoScanTitle" xml:space="preserve"><value>هنوز چیزی اندازه‌گیری نشده است</value></data>
+  <data name="NoScanBody" xml:space="preserve"><value>«بررسی سریع» را بزنید. بررسی فقط می‌خواند و چیزی را روی این سیستم تغییر نمی‌دهد. اندازه‌گیری‌ها در پایگاه‌دادهٔ خود برنامه ذخیره می‌شوند.</value></data>
+  <data name="LastScanFormat" xml:space="preserve"><value>آخرین بررسی: {0}</value></data>
+  <data name="LastScanNever" xml:space="preserve"><value>هنوز بررسی‌ای نشده است.</value></data>
+  <data name="ScanRunning" xml:space="preserve"><value>در حال بررسی سیستم… تا یک دقیقه طول می‌کشد و چیزی را تغییر نمی‌دهد.</value></data>
+  <data name="ScanRunningSimulated" xml:space="preserve"><value>بررسی شبیه‌سازی‌شده (دادهٔ نمونه)…</value></data>
+  <data name="ScanFailed" xml:space="preserve"><value>بررسی نتوانست نتیجه‌ها را ذخیره کند. چیزی روی این سیستم تغییر نکرد.</value></data>
+  <data name="GapResponsiveness" xml:space="preserve"><value>بررسی پاسخ‌گویی اجرا نشده یا نتوانسته اجرا شود، یا نوع درایو این سیستم شناسایی نشده است (نوع درایو تعیین می‌کند چه چیزی سریع حساب می‌شود).</value></data>
+  <data name="GapBoot" xml:space="preserve"><value>هنوز راه‌اندازی کامل قابل‌مقایسه‌ای ذخیره نشده است.</value></data>
+  <data name="GapMemoryPressure" xml:space="preserve"><value>فشار حافظه خوانده نشد.</value></data>
+  <data name="GapStorage" xml:space="preserve"><value>فضای خالی یا سرعت درایو خوانده نشد.</value></data>
+  <data name="GapBackgroundLoad" xml:space="preserve"><value>بار پس‌زمینه اندازه‌گیری نشد: سیستم آن‌قدر بیکار نبود، یا بار پردازنده خوانده نشد.</value></data>
+  <data name="FindingsIntro" xml:space="preserve"><value>آنچه اندازه‌گیری‌ها نشان می‌دهند. فقط وقتی تغییری پیشنهاد می‌کنیم که بتواند یکی از عددهای اندازه‌گیری‌شده را بهتر کند؛ سیستمی که چیزی برای اصلاح ندارد پیشنهادی نمی‌گیرد.</value></data>
+  <data name="FindingsNoScanBody" xml:space="preserve"><value>یافته‌ها از یک بررسی می‌آیند. ابتدا در صفحهٔ خانه این سیستم را بررسی کنید.</value></data>
+  <data name="GroupFixable" xml:space="preserve"><value>قابل بهبود (نیازمند تأیید شما)</value></data>
+  <data name="GroupAdvice" xml:space="preserve"><value>توصیهٔ سخت‌افزاری</value></data>
+  <data name="GroupInfo" xml:space="preserve"><value>برای اطلاع شما</value></data>
+  <data name="SectionKept" xml:space="preserve"><value>همین‌طور نگه داشته‌شده</value></data>
+  <data name="KeptAsIsDone" xml:space="preserve"><value>همین‌طور نگه داشته شد. دیگر هشدار نمی‌دهیم؛ می‌توانید پایین دوباره نشانش دهید.</value></data>
+  <data name="ShownAgainDone" xml:space="preserve"><value>اگر هنوز برقرار باشد دوباره هشدار داده می‌شود.</value></data>
+  <data name="KeptAsIsFailed" xml:space="preserve"><value>ذخیرهٔ این انتخاب ممکن نشد (پایگاه‌داده اینجا فقط خواندنی است). چیزی تغییر نکرد.</value></data>
+  <data name="CauseText_Unknown" xml:space="preserve"><value>هیچ رویداد ثبت‌شده‌ای این تغییر را توضیح نمی‌دهد.</value></data>
+  <data name="CauseText_Suspected" xml:space="preserve"><value>چیزی کمی پیش از آن تغییر کرده است. این ثابت نمی‌کند علت همان است؛ خط زمان را ببینید.</value></data>
+  <data name="CauseText_Confirmed" xml:space="preserve"><value>خود ویندوز علت را نام برده است؛ خط زمان را ببینید.</value></data>
+  <data name="ChipPolicyControlled" xml:space="preserve"><value>تحت مدیریت سازمان شما</value></data>
+  <data name="ChipPolicyControlledHint" xml:space="preserve"><value>ممکن است سازمان شما این تنظیم را کنترل کند، پس تغییر آن پیشنهاد نمی‌شود.</value></data>
+  <data name="FT_startup_count_high_T" xml:space="preserve"><value>برنامه‌های زیادی همراه ویندوز اجرا می‌شوند</value></data>
+  <data name="FT_startup_count_high_B" xml:space="preserve"><value>{0} مورد استارتاپ شمرده شد؛ سیستمی مثل این معمولاً حدود {1} مورد دارد. فقط تعداد آن‌ها ثابت نمی‌کند راه‌اندازی را کند می‌کنند.</value></data>
+  <data name="FT_apps_count_high_T" xml:space="preserve"><value>برنامه‌های زیادی نصب شده است</value></data>
+  <data name="FT_apps_count_high_B" xml:space="preserve"><value>{0} برنامه نصب است (بیش از حدود {1}). این فقط اطلاع است؛ به‌خودی‌خود مشکلی نیست.</value></data>
+  <data name="FT_storage_freespace_low_T" xml:space="preserve"><value>درایو سیستم دارد پر می‌شود</value></data>
+  <data name="FT_storage_freespace_low_B" xml:space="preserve"><value>{0}٪ از درایو سیستم خالی است. با کمتر از حدود {1}٪، ویندوز کندتر می‌شود و ممکن است به‌روزرسانی‌ها ناموفق باشند.</value></data>
+  <data name="FT_storage_latency_high_T" xml:space="preserve"><value>درایو سیستم دیر پاسخ می‌دهد</value></data>
+  <data name="FT_storage_latency_high_B" xml:space="preserve"><value>خواندن از درایو سیستم حدود {0} میلی‌ثانیه طول می‌کشد (صدک ۹۵)؛ درایو سالمی از این نوع زیر {1} میلی‌ثانیه می‌ماند.</value></data>
+  <data name="FT_memory_pressure_elevated_T" xml:space="preserve"><value>حافظه کمی زیر فشار است</value></data>
+  <data name="FT_memory_pressure_elevated_B" xml:space="preserve"><value>{0}٪ از حافظهٔ قابل تخصیص ویندوز قبلاً تخصیص داده شده است.</value></data>
+  <data name="FT_memory_pressure_high_T" xml:space="preserve"><value>حافظه زیر فشار زیاد است</value></data>
+  <data name="FT_memory_pressure_high_B" xml:space="preserve"><value>{0}٪ از حافظهٔ قابل تخصیص ویندوز قبلاً تخصیص داده شده است؛ ممکن است برنامه‌ها کند یا بسته شوند.</value></data>
+  <data name="FT_boot_slow_T" xml:space="preserve"><value>مدت راه‌اندازی ویندوز</value></data>
+  <data name="FT_boot_slow_B" xml:space="preserve"><value>راه‌اندازی ویندوز حدود {0} ثانیه طول می‌کشد. Revifox حد آزموده‌ای برای این کامپیوتر ندارد. اگر کند به نظر می‌رسد، اول برنامه‌هایی را که همراه ویندوز اجرا می‌شوند بررسی کنید.</value></data>
+  <data name="FT_hardware_hdd_system_drive_T" xml:space="preserve"><value>درایو سیستم یک هارددیسک است</value></data>
+  <data name="FT_hardware_hdd_system_drive_B" xml:space="preserve"><value>هارددیسک‌ها برای راه‌اندازی ویندوز و باز کردن برنامه‌ها بسیار کندتر از SSD هستند. تغییر نرم‌افزار این را حل نمی‌کند؛ SSD حل می‌کند.</value></data>
+  <data name="FT_hardware_ram_low_T" xml:space="preserve"><value>این سیستم حافظهٔ کمی دارد</value></data>
+  <data name="FT_hardware_ram_low_B" xml:space="preserve"><value>حافظهٔ این سیستم در پایین‌ترین رده است و {0}٪ از حافظهٔ قابل تخصیص ویندوز قبلاً تخصیص داده شده است. حافظهٔ بیشتر کمک می‌کند؛ نرم‌افزار نمی‌تواند حافظه اضافه کند.</value></data>
+  <data name="FT_hardware_thermal_T" xml:space="preserve"><value>پردازنده به‌دلیل گرما کند می‌شود</value></data>
+  <data name="FT_hardware_thermal_B" xml:space="preserve"><value>ویندوز هنگام پرکاری پردازنده محدودیت گرما گزارش کرد. خنک‌کاری بهتر یا تمیز کردن دریچه‌ها می‌تواند کمک کند؛ نرم‌افزار نمی‌تواند.</value></data>
+  <data name="FT_hardware_gpu_vram_T" xml:space="preserve"><value>حافظهٔ خود کارت گرافیک تقریباً پر است</value></data>
+  <data name="FT_hardware_gpu_vram_B" xml:space="preserve"><value>کیفیت گرافیک را پایین بیاورید یا از کارتی با حافظهٔ بیشتر استفاده کنید. پاکسازی نرم‌افزاری نمی‌تواند حافظهٔ گرافیک اضافه کند.</value></data>
+  <data name="FT_hardware_gpu_engine_T" xml:space="preserve"><value>کارت گرافیک در حد توان خود کار می‌کند</value></data>
+  <data name="FT_hardware_gpu_engine_B" xml:space="preserve"><value>پایین آوردن کیفیت گرافیک یا کارتی سریع‌تر کمک می‌کند؛ پاکسازی نرم‌افزاری نمی‌تواند.</value></data>
+  <data name="FT_hardware_battery_wear_T" xml:space="preserve"><value>باتری بخشی از ظرفیتش را از دست داده است</value></data>
+  <data name="FT_hardware_battery_wear_B" xml:space="preserve"><value>باتری حدود {0}٪ کمتر از زمان نو بودن شارژ نگه می‌دارد. باتری نو زمان کارکرد را برمی‌گرداند.</value></data>
+  <data name="FT_hardware_drive_wear_T" xml:space="preserve"><value>یک درایو به حد فرسایش نامی‌اش نزدیک است</value></data>
+  <data name="FT_hardware_drive_wear_B" xml:space="preserve"><value>یک درایو حدود {0}٪ از دوام نامی‌اش را مصرف کرده است. نسخهٔ پشتیبان نگه دارید؛ ممکن است نیاز به تعویض داشته باشد.</value></data>
+  <data name="FT_timeline_step_change_T" xml:space="preserve"><value>زمان راه‌اندازی تغییر کرد</value></data>
+  <data name="FT_timeline_step_change_B" xml:space="preserve"><value>راه‌اندازی از حدود {0} ثانیه به حدود {1} ثانیه رسید (تغییر {2} ثانیه). خط زمان نشان می‌دهد آن اطراف چه رخ داد.</value></data>
+  <data name="FT_managed_pc_T" xml:space="preserve"><value>ممکن است این سیستم توسط یک سازمان مدیریت شود</value></data>
+  <data name="FT_managed_pc_B" xml:space="preserve"><value>برخی تنظیم‌ها ممکن است متعلق به سازمان باشند، پس تغییر آن‌ها پیشنهاد نمی‌شود. فقط اطلاع.</value></data>
+  <data name="FT_datagap_startup_count_T" xml:space="preserve"><value>موارد استارتاپ شمرده نشدند</value></data>
+  <data name="FT_datagap_startup_count_B" xml:space="preserve"><value>بدون این شمارش نمی‌توان دربارهٔ بار راه‌اندازی چیزی گفت.</value></data>
+  <data name="FT_datagap_storage_space_T" xml:space="preserve"><value>فضای خالی اندازه‌گیری نشد</value></data>
+  <data name="FT_datagap_storage_space_B" xml:space="preserve"><value>بدون آن نمی‌توان دربارهٔ میزان پُری درایو سیستم چیزی گفت.</value></data>
+  <data name="FT_datagap_memory_pressure_T" xml:space="preserve"><value>فشار حافظه اندازه‌گیری نشد</value></data>
+  <data name="FT_datagap_memory_pressure_B" xml:space="preserve"><value>بدون آن نمی‌توان دربارهٔ حافظه چیزی گفت.</value></data>
+  <data name="FT_datagap_boot_T" xml:space="preserve"><value>زمان راه‌اندازی اندازه‌گیری نشد</value></data>
+  <data name="FT_datagap_boot_B" xml:space="preserve"><value>راه‌اندازی کامل قابل‌مقایسه‌ای ذخیره نشده، پس راه‌اندازی قابل ارزیابی نیست.</value></data>
+  <data name="FK_StartupLoad_T" xml:space="preserve"><value>بار راه‌اندازی</value></data>
+  <data name="FK_StartupLoad_B" xml:space="preserve"><value>نکته‌ای دربارهٔ برنامه‌های استارتاپ.</value></data>
+  <data name="FK_InstalledApps_T" xml:space="preserve"><value>برنامه‌های نصب‌شده</value></data>
+  <data name="FK_InstalledApps_B" xml:space="preserve"><value>نکته‌ای دربارهٔ برنامه‌های نصب‌شده.</value></data>
+  <data name="FK_FreeSpace_T" xml:space="preserve"><value>فضای خالی</value></data>
+  <data name="FK_FreeSpace_B" xml:space="preserve"><value>نکته‌ای دربارهٔ فضای خالی.</value></data>
+  <data name="FK_DiskLatency_T" xml:space="preserve"><value>سرعت درایو</value></data>
+  <data name="FK_DiskLatency_B" xml:space="preserve"><value>نکته‌ای دربارهٔ سرعت درایو.</value></data>
+  <data name="FK_MemoryPressure_T" xml:space="preserve"><value>حافظه</value></data>
+  <data name="FK_MemoryPressure_B" xml:space="preserve"><value>نکته‌ای دربارهٔ حافظه.</value></data>
+  <data name="FK_BootTime_T" xml:space="preserve"><value>زمان راه‌اندازی</value></data>
+  <data name="FK_BootTime_B" xml:space="preserve"><value>نکته‌ای دربارهٔ زمان راه‌اندازی.</value></data>
+  <data name="FK_HardwareLimit_T" xml:space="preserve"><value>محدودیت سخت‌افزاری</value></data>
+  <data name="FK_HardwareLimit_B" xml:space="preserve"><value>محدودیتی سخت‌افزاری که نرم‌افزار نمی‌تواند رفع کند.</value></data>
+  <data name="FK_StepChange_T" xml:space="preserve"><value>زمان راه‌اندازی تغییر کرد</value></data>
+  <data name="FK_StepChange_B" xml:space="preserve"><value>زمان راه‌اندازی تغییر کرد.</value></data>
+  <data name="FK_ManagedPc_T" xml:space="preserve"><value>سیستم مدیریت‌شده</value></data>
+  <data name="FK_ManagedPc_B" xml:space="preserve"><value>این سیستم ممکن است مدیریت شود.</value></data>
+  <data name="FK_DataGap_T" xml:space="preserve"><value>اندازه‌گیری نشده</value></data>
+  <data name="FK_DataGap_B" xml:space="preserve"><value>این اندازه‌گیری نشد.</value></data>
+  <data name="Fact_startup_count" xml:space="preserve"><value>موارد استارتاپ شمرده‌شده</value></data>
+  <data name="Fact_startup_baseline" xml:space="preserve"><value>معمول برای این نوع سیستم</value></data>
+  <data name="Fact_apps_count" xml:space="preserve"><value>برنامه‌های نصب‌شدهٔ شمرده‌شده</value></data>
+  <data name="Fact_apps_notable" xml:space="preserve"><value>آستانهٔ یادآوری</value></data>
+  <data name="Fact_storage_freePercent" xml:space="preserve"><value>فضای خالی</value></data>
+  <data name="Fact_storage_freeHealthyPercent" xml:space="preserve"><value>سالم از این مقدار به بالا</value></data>
+  <data name="Fact_storage_latencyMs" xml:space="preserve"><value>زمان خواندن (صدک ۹۵)</value></data>
+  <data name="Fact_storage_latencyHealthyMs" xml:space="preserve"><value>سالم تا این مقدار</value></data>
+  <data name="Fact_memory_commitRatio" xml:space="preserve"><value>حافظهٔ تخصیص‌یافته</value></data>
+  <data name="Fact_boot_seconds" xml:space="preserve"><value>زمان راه‌اندازی</value></data>
+  <data name="Fact_boot_score" xml:space="preserve"><value>امتیاز راه‌اندازی</value></data>
+  <data name="Fact_battery_wearPercent" xml:space="preserve"><value>ظرفیت از دست رفتهٔ باتری</value></data>
+  <data name="Fact_drive_wearPercentUsed" xml:space="preserve"><value>دوام مصرف‌شدهٔ درایو</value></data>
+  <data name="Fact_step_direction" xml:space="preserve"><value>جهت</value></data>
+  <data name="Fact_step_beforeMedian" xml:space="preserve"><value>میانهٔ پیش از آن</value></data>
+  <data name="Fact_step_afterMedian" xml:space="preserve"><value>میانهٔ پس از آن</value></data>
+  <data name="Fact_step_delta" xml:space="preserve"><value>تغییر</value></data>
+  <data name="Fact_cause_label" xml:space="preserve"><value>برچسب علت</value></data>
+  <data name="Fact_cause_timeCostMs" xml:space="preserve"><value>هزینهٔ زمانی که ویندوز گفته</value></data>
+  <data name="Fact_cause_candidateCount" xml:space="preserve"><value>مواردی که درست پیش از آن تغییر کردند</value></data>
+  <data name="Fact_managed_state" xml:space="preserve"><value>مدیریت</value></data>
+  <data name="Fact_gap_source" xml:space="preserve"><value>اندازه‌گیری نشده</value></data>
+  <data name="Fact_hardware_latency" xml:space="preserve"><value>زمان خواندن</value></data>
+  <data name="FactTag_managed" xml:space="preserve"><value>مدیریت‌شده</value></data>
+  <data name="FactTag_possiblyManaged" xml:space="preserve"><value>احتمالاً مدیریت‌شده</value></data>
+  <data name="FactTag_degradation" xml:space="preserve"><value>کندتر</value></data>
+  <data name="FactTag_improvement" xml:space="preserve"><value>سریع‌تر</value></data>
+  <data name="FactTag_confirmed" xml:space="preserve"><value>تأیید ویندوز</value></data>
+  <data name="FactTag_suspected" xml:space="preserve"><value>احتمالی، اثبات‌نشده</value></data>
+  <data name="FactTag_unknown" xml:space="preserve"><value>نامشخص</value></data>
+  <data name="FactTag_startup_count" xml:space="preserve"><value>موارد استارتاپ</value></data>
+  <data name="FactTag_storage_freePercent" xml:space="preserve"><value>فضای خالی</value></data>
+  <data name="FactTag_memory_commitRatio" xml:space="preserve"><value>فشار حافظه</value></data>
+  <data name="FactTag_boot_seconds" xml:space="preserve"><value>زمان راه‌اندازی</value></data>
+  <data name="Availability_Available" xml:space="preserve"><value>روی این سیستم در دسترس است.</value></data>
+  <data name="Availability_NotTestedHere" xml:space="preserve"><value>فقط پیش‌نمایش روی این سیستم: هنوز روی این نسخه و ویرایش ویندوز آزمایش نشده است.</value></data>
+  <data name="Availability_OutsideTestedRange" xml:space="preserve"><value>فقط پیش‌نمایش روی این سیستم: خارج از نسخه‌ها، ویرایش‌ها و سخت‌افزاری است که این اصلاح روی آن‌ها آزمایش شده است.</value></data>
+  <data name="Availability_VersionNotServiced" xml:space="preserve"><value>فقط پیش‌نمایش روی این سیستم: مایکروسافت دیگر برای این نسخهٔ ویندوز به‌روزرسانی نمی‌دهد.</value></data>
+  <data name="Availability_ManagedPc" xml:space="preserve"><value>فقط پیش‌نمایش روی این سیستم: توسط یک سازمان مدیریت می‌شود (یا نمی‌توان این را رد کرد).</value></data>
+  <data name="Availability_Unknown" xml:space="preserve"><value>فقط پیش‌نمایش روی این سیستم.</value></data>
+  <data name="Availability_AvailableUntested" xml:space="preserve"><value>روی نسخه یا ویرایش ویندوز شما آزمایش نشده است. پس از پذیرفتن هشدار می‌توانید آن را اعمال کنید.</value></data>
+  <data name="Availability_AvailableOutOfSupport" xml:space="preserve"><value>مایکروسافت دیگر از این نسخهٔ ویندوز پشتیبانی نمی‌کند. پس از پذیرفتن هشدار می‌توانید آن را اعمال کنید.</value></data>
+  <data name="Availability_AvailableUntestedOutOfSupport" xml:space="preserve"><value>روی نسخه یا ویرایش ویندوز شما آزمایش نشده است و مایکروسافت دیگر از این نسخهٔ ویندوز پشتیبانی نمی‌کند. پس از پذیرفتن هشدار می‌توانید آن را اعمال کنید.</value></data>
+  <data name="Availability_HardwareNotVerified" xml:space="preserve"><value>فقط پیش‌نمایش: Revifox هنوز نمی‌تواند بررسی کند که کارت گرافیک و درایور شما از این قابلیت پشتیبانی می‌کنند.</value></data>
+  <data name="WarningPrefix" xml:space="preserve"><value>هشدار</value></data>
+  <data name="WarningUntested" xml:space="preserve"><value>روی نسخه یا ویرایش ویندوز شما آزمایش نشده است.</value></data>
+  <data name="WarningOutOfSupport" xml:space="preserve"><value>مایکروسافت دیگر از این نسخهٔ ویندوز پشتیبانی نمی‌کند.</value></data>
+  <data name="WarningAcceptLabel" xml:space="preserve"><value>هشدار را فهمیدم و می‌خواهم این تغییرات انجام شوند.</value></data>
+  <data name="AvailabilitySummary" xml:space="preserve"><value>{0} مورد از {1} اصلاح روی این سیستم قابل اعمال است؛ بقیه اینجا فقط پیش‌نمایش هستند.</value></data>
+  <data name="ReviewDryRunNote" xml:space="preserve"><value>اکنون فقط پیش‌نمایش است: چیزی روی این سیستم تغییر نمی‌کند. این صفحه از موتور یک طرح تغییرات می‌گیرد و نشان می‌دهد چه چیزی تغییر می‌کرد و آیا قابل بازگردانی است.</value></data>
+  <data name="ReviewEmptyTitle" xml:space="preserve"><value>اصلاحی برای مرور نیست</value></data>
+  <data name="ReviewEmptyBody" xml:space="preserve"><value>چیزی برای تأیید نیست: یا چیزی نیاز به اصلاح ندارد، یا در این نسخه فهرست اصلاح‌ها نصب نیست.</value></data>
+  <data name="ItemLeftoversTitle" xml:space="preserve"><value>حذف فایل‌های باقی‌ماندهٔ {0}</value></data>
+  <data name="ItemLeftoversBody" xml:space="preserve"><value>آنچه حذف‌کننده باقی گذاشته برای همیشه حذف می‌شود. فایل‌های شما ابتدا ۷ روز به قرنطینه می‌روند.</value></data>
+  <data name="SectionPlan" xml:space="preserve"><value>طرح تغییرات (پیش‌نمایش)</value></data>
+  <data name="SectionBeforeYouApply" xml:space="preserve"><value>پیش از اعمال هر چیز</value></data>
+  <data name="PlanModeDryRun" xml:space="preserve"><value>موتور حالت پیش‌نمایش را تأیید کرد: چیزی تغییر نکرد.</value></data>
+  <data name="PlanSimulated" xml:space="preserve"><value>موتور شبیه‌سازی‌شده: این طرح از دادهٔ نمونه ساخته شده و چیزی به موتور واقعی فرستاده نشد.</value></data>
+  <data name="PlanReal" xml:space="preserve"><value>موتور در حالت پیش‌نمایش پاسخ داد. چیزی روی این سیستم تغییر نکرد.</value></data>
+  <data name="PlanHalted" xml:space="preserve"><value>موتور اجرای طرح را زودتر متوقف کرد؛ موارد زیر را ببینید.</value></data>
+  <data name="PlanNotDryRun" xml:space="preserve"><value>موتور به یک پیش‌نمایش طوری پاسخ داد که انگار پیش‌نمایش نبود، پس پاسخ نشان داده نشد. چیزی تغییر نکرد.</value></data>
+  <data name="SafePlanHealthy" xml:space="preserve"><value>تغییر امنی پیشنهاد نشد: معیارهای اندازه‌گیری‌شده سالم‌اند. چیزی تغییر نکرد.</value></data>
+  <data name="SafePlanManaged" xml:space="preserve"><value>این سیستم توسط سازمان مدیریت می‌شود: اصلاح‌های امن متوقف شدند (فقط تشخیص). چیزی تغییر نکرد.</value></data>
+  <data name="SafePlanNoneEligible" xml:space="preserve"><value>در حال حاضر هیچ اصلاح امنی برای این سیستم مناسب نیست. چیزی تغییر نکرد.</value></data>
+  <data name="EngineUnavailable" xml:space="preserve"><value>موتور در حال اجرا نیست، پس طرحی ساخته نشد. چیزی تغییر نکرد.</value></data>
+  <data name="Disposition_Planned" xml:space="preserve"><value>برنامه‌ریزی‌شده (پیش‌نمایش):</value></data>
+  <data name="Disposition_Executed" xml:space="preserve"><value>انجام شد:</value></data>
+  <data name="Disposition_Refused" xml:space="preserve"><value>رد شد:</value></data>
+  <data name="Disposition_Skipped" xml:space="preserve"><value>کنار گذاشته شد (انجام نشد):</value></data>
+  <data name="ChangeFromToFormat" xml:space="preserve"><value>{0}: {1} ← {2}</value></data>
+  <data name="ChangeToFormat" xml:space="preserve"><value>{0}: ← {1}</value></data>
+  <data name="DisclosureRestorePoint" xml:space="preserve"><value>پیش از اعمال هر دسته از تغییرات، برنامه از ویندوز می‌خواهد یک نقطهٔ بازیابی بسازد (اگر System Protection روشن باشد). نقطهٔ بازیابی کمک می‌کند اما بازیابی کامل را تضمین نمی‌کند؛ بازگرداندن هر تغییر با دفتر تغییرات انجام می‌شود.</value></data>
+  <data name="DisclosureQuarantine" xml:space="preserve"><value>فایل‌های متعلق به شما پیش از حذف ۷ روز در قرنطینه می‌مانند. فضا فقط وقتی «آزاد شده» حساب می‌شود که واقعاً آزاد شده باشد.</value></data>
+  <data name="DisclosureUndo" xml:space="preserve"><value>کنار هر تغییر نوشته می‌شود که آیا قابل بازگردانی است. بیشتر تغییرات قابل بازگردانی‌اند؛ بعضی فقط تا حدی و بعضی اصلاً قابل بازگردانی نیستند.</value></data>
+  <data name="ResultsEmptyTitle" xml:space="preserve"><value>هنوز تغییری برای مقایسه نیست</value></data>
+  <data name="ResultsEmptyBody" xml:space="preserve"><value>نتیجهٔ پیش و پس از تغییر، بعد از اعمال یک اصلاح اینجا نمایش داده می‌شود. هنوز چیزی اعمال نشده، پس چیزی برای مقایسه نیست. گزارش زیر وضعیت فعلی این سیستم را نشان می‌دهد.</value></data>
+  <data name="RegressionBanner" xml:space="preserve"><value>پس از تغییر چیزی بدتر شد. اول نشان داده شده تا بتوانید کل دستهٔ تغییرات را بازگردانید.</value></data>
+  <data name="SectionShare" xml:space="preserve"><value>اشتراک‌گذاری گزارش</value></data>
+  <data name="ReportExplain" xml:space="preserve"><value>گزارش فقط از موردهای تیک‌خوردهٔ اینجا ساخته می‌شود: عددهای اندازه‌گیری‌شده و تعدادها. نام سیستم، نام کاربری، شماره‌های سریال یا نام هیچ برنامه‌ای در آن نیست مگر همان نام را تیک بزنید. پیش از کپی یا ذخیره، پیش‌نمایش را ببینید.</value></data>
+  <data name="ReportIncludeMetrics" xml:space="preserve"><value>اندازه‌گیری‌های اصلی</value></data>
+  <data name="ReportIncludeComparisons" xml:space="preserve"><value>نتیجه‌های پیش و پس از تغییر</value></data>
+  <data name="ReportIncludeNames" xml:space="preserve"><value>نام برنامه‌ها (به‌طور پیش‌فرض خاموش؛ هر نامی را که می‌خواهید در گزارش باشد جداگانه علامت بزنید)</value></data>
+  <data name="ReportNamesHelp" xml:space="preserve"><value>نام‌ها فقط وقتی اینجا دیده می‌شوند که خط زمان یک علت احتمالی با نام برنامه داشته باشد. تا علامت نزنید هیچ نامی در گزارش نمی‌آید.</value></data>
+  <data name="ReportPreview" xml:space="preserve"><value>پیش‌نمایش گزارش</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>گزارش Revifox</value></data>
+  <data name="ReportDateFormat" xml:space="preserve"><value>تاریخ بررسی: {0}</value></data>
+  <data name="ReportSuspectsHeading" xml:space="preserve"><value>برنامه‌هایی که احتمالاً راه‌اندازی را کند می‌کنند (اثبات‌نشده):</value></data>
+  <data name="ReportFooterNoNames" xml:space="preserve"><value>این گزارش نام سیستم، نام کاربری، شمارهٔ سریال یا نام برنامه ندارد.</value></data>
+  <data name="ReportFooterWithNames" xml:space="preserve"><value>این گزارش نام برنامه‌هایی را که خودتان انتخاب کرده‌اید دارد. نام سیستم، نام کاربری یا شمارهٔ سریال ندارد.</value></data>
+  <data name="ReportCopied" xml:space="preserve"><value>در کلیپ‌بورد کپی شد.</value></data>
+  <data name="ReportCopyFailed" xml:space="preserve"><value>کپی در کلیپ‌بورد ممکن نشد.</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>ذخیره شد.</value></data>
+  <data name="ReportNotSaved" xml:space="preserve"><value>ذخیره نشد.</value></data>
+  <data name="TimelineNoChartTitle" xml:space="preserve"><value>هنوز نمودار راه‌اندازی نیست</value></data>
+  <data name="LiveIntro" xml:space="preserve"><value>نگاهی ۱۰ ثانیه‌ای به کاری که سیستم همین حالا می‌کند. فقط شمارنده‌ها را می‌خواند و چیزی را تغییر نمی‌دهد. نام برنامه‌ها اینجا نشان داده می‌شود و هرگز ذخیره نمی‌شود.</value></data>
+  <data name="LiveRunning" xml:space="preserve"><value>در حال بررسی، حدود ۱۰ ثانیه…</value></data>
+  <data name="LiveRunningSimulated" xml:space="preserve"><value>بررسی شبیه‌سازی‌شده (دادهٔ نمونه)…</value></data>
+  <data name="LiveCancelled" xml:space="preserve"><value>بررسی لغو شد.</value></data>
+  <data name="LiveFailed" xml:space="preserve"><value>بررسی اجرا نشد. چیزی تغییر نکرد.</value></data>
+  <data name="LiveFooter" xml:space="preserve"><value>در {0} ثانیه اندازه‌گیری شد، پایان در {1}.</value></data>
+  <data name="LiveFooterSimulated" xml:space="preserve"><value>شبیه‌سازی: عددهای ساختگی برای بررسی {0} ثانیه‌ای، پایان در {1}.</value></data>
+  <data name="LD_live_healthy" xml:space="preserve"><value>مشکلی پیدا نشد: پردازنده، حافظه و دیسک در این بررسی کوتاه مشکلی نشان نمی‌دهند.</value></data>
+  <data name="LD_live_healthy_partial" xml:space="preserve"><value>در بخش‌هایی که اندازه‌گیری شد مشکلی پیدا نشد؛ برخی بخش‌ها اندازه‌گیری نشدند.</value></data>
+  <data name="LD_live_nodata" xml:space="preserve"><value>برای گفتن اینکه مشکلی هست یا نه، به‌اندازهٔ کافی اندازه‌گیری نشد.</value></data>
+  <data name="LD_cpu_busy_1" xml:space="preserve"><value>پردازنده مشغول است ({0})، اما هیچ برنامه‌ای به‌تنهایی سهم بزرگی از آن را مصرف نمی‌کرد.</value></data>
+  <data name="LD_cpu_busy_3" xml:space="preserve"><value>پردازنده مشغول است ({0}). پرمصرف‌ترین برنامه {1} است که حدود {2} از آن را مصرف می‌کند.</value></data>
+  <data name="LD_disk_slow_1" xml:space="preserve"><value>دیسک دیر پاسخ می‌دهد: حدود {0} میلی‌ثانیه برای هر درخواست.</value></data>
+  <data name="LD_disk_busy_1" xml:space="preserve"><value>دیسک در {0} است، اما اینکه کدام برنامه از آن استفاده می‌کند اندازه‌گیری نشد.</value></data>
+  <data name="LD_disk_busy_indexing_1" xml:space="preserve"><value>دیسک در {0} است: احتمالاً جست‌وجوی ویندوز در حال نمایه‌سازی فایل‌ها روی یک هارددیسک است که در این کار کند است.</value></data>
+  <data name="LD_disk_busy_program_3" xml:space="preserve"><value>دیسک در {0} است. برنامه‌ای که بیشترین ورودی و خروجی (دیسک و شبکه با هم) را دارد {1} است، حدود {2} مگابایت بر ثانیه.</value></data>
+  <data name="LD_memory_pressure_high_1" xml:space="preserve"><value>حافظه زیر فشار زیاد است: {0} از حافظهٔ قابل تخصیص ویندوز قبلاً تخصیص داده شده است.</value></data>
+  <data name="LD_memory_pressure_elevated_1" xml:space="preserve"><value>حافظه کمی زیر فشار است: {0} از حافظهٔ قابل تخصیص ویندوز قبلاً تخصیص داده شده است.</value></data>
+  <data name="LD_gpu_vram" xml:space="preserve"><value>حافظهٔ خود کارت گرافیک تقریباً پر است.</value></data>
+  <data name="LD_gpu_busy_1" xml:space="preserve"><value>کارت گرافیک در حد توان خود کار می‌کند ({0} روی پرکارترین بخش).</value></data>
+  <data name="LD_cpu_slow_thermal_1" xml:space="preserve"><value>پردازنده هنگام پرکاری با {0} سرعت نامی کار می‌کند و ویندوز محدودیت گرما گزارش می‌کند.</value></data>
+  <data name="LD_cpu_slow_powersaving_1" xml:space="preserve"><value>پردازنده هنگام پرکاری با {0} سرعت نامی کار می‌کند، چون صرفه‌جویی انرژی روشن است (باتری، حالت صرفه‌جویی باتری یا حالت صرفه‌جویی انرژی).</value></data>
+  <data name="LD_cpu_slow_powerlimit_1" xml:space="preserve"><value>پردازنده هنگام پرکاری با {0} سرعت نامی کار می‌کند و ویندوز محدودیت عملکرد گزارش می‌کند؛ علت آن تأیید نشد.</value></data>
+  <data name="LD_cpu_slow_unknown_1" xml:space="preserve"><value>پردازنده هنگام پرکاری با {0} سرعت نامی کار می‌کند؛ علت آن مشخص نشد.</value></data>
+  <data name="LiveGapName_cpu" xml:space="preserve"><value>پردازنده</value></data>
+  <data name="LiveGap_cpu" xml:space="preserve"><value>بار پردازنده خوانده نشد.</value></data>
+  <data name="LiveGapName_cpu_clock" xml:space="preserve"><value>سرعت پردازنده</value></data>
+  <data name="LiveGap_cpu_clock" xml:space="preserve"><value>سرعت فعلی پردازنده خوانده نشد.</value></data>
+  <data name="LiveGapName_memory" xml:space="preserve"><value>حافظه</value></data>
+  <data name="LiveGap_memory" xml:space="preserve"><value>مصرف حافظه خوانده نشد.</value></data>
+  <data name="LiveGapName_memory_paging" xml:space="preserve"><value>صفحه‌بندی حافظه</value></data>
+  <data name="LiveGap_memory_paging" xml:space="preserve"><value>اینکه ویندوز چقدر حافظه را به دیسک منتقل می‌کند خوانده نشد.</value></data>
+  <data name="LiveGapName_disk" xml:space="preserve"><value>دیسک</value></data>
+  <data name="LiveGap_disk" xml:space="preserve"><value>دیسک اندازه‌گیری نشد.</value></data>
+  <data name="LiveGapName_disk_activity" xml:space="preserve"><value>فعالیت دیسک</value></data>
+  <data name="LiveGap_disk_activity" xml:space="preserve"><value>میزان مشغولی دیسک خوانده نشد.</value></data>
+  <data name="LiveGapName_disk_latency" xml:space="preserve"><value>زمان پاسخ دیسک</value></data>
+  <data name="LiveGap_disk_latency" xml:space="preserve"><value>سرعت پاسخ دیسک خوانده نشد.</value></data>
+  <data name="LiveGapName_gpu" xml:space="preserve"><value>کارت گرافیک</value></data>
+  <data name="LiveGap_gpu" xml:space="preserve"><value>کارت گرافیک اندازه‌گیری نشد.</value></data>
+  <data name="LiveGapName_processes" xml:space="preserve"><value>برنامه‌ها</value></data>
+  <data name="LiveGap_processes" xml:space="preserve"><value>اینکه کدام برنامه‌ها بیشترین مصرف را دارند اندازه‌گیری نشد.</value></data>
+  <data name="ChangesEmptyTitle" xml:space="preserve"><value>تغییری ثبت نشده است</value></data>
+  <data name="ChangesEmptyBody" xml:space="preserve"><value>دفتر تغییرات موتور خالی است: این برنامه چیزی را در این سیستم تغییر نداده است.</value></data>
+  <data name="EngineUnavailableTitle" xml:space="preserve"><value>موتور در حال اجرا نیست</value></data>
+  <data name="EngineUnavailableBody" xml:space="preserve"><value>فهرست تغییرات از موتور خوانده می‌شود که اکنون اجرا نیست، برای همین تغییرات قبلی دیده نمی‌شوند. «تلاش دوباره» موتور را اجرا می‌کند؛ ممکن است ویندوز اجازه بخواهد.</value></data>
+  <data name="InterruptedBatch" xml:space="preserve"><value>یک دسته از تغییرات پیش از پایان قطع شد. هنگام شروع موتور، بازیابی پس از خطا وضعیت واقعی سیستم را بررسی می‌کند و هر تغییری را که به تصمیم شما نیاز دارد نشان می‌دهد.</value></data>
+  <data name="ChangeState_Planned" xml:space="preserve"><value>برنامه‌ریزی شد.</value></data>
+  <data name="ChangeState_OriginalRecorded" xml:space="preserve"><value>مقدار اصلی ذخیره شد.</value></data>
+  <data name="ChangeState_Applying" xml:space="preserve"><value>در حال اعمال.</value></data>
+  <data name="ChangeState_Undoing" xml:space="preserve"><value>در حال بازگردانی.</value></data>
+  <data name="ChangeState_Applied" xml:space="preserve"><value>اعمال شد.</value></data>
+  <data name="ChangeState_Verified" xml:space="preserve"><value>اعمال و بررسی شد.</value></data>
+  <data name="ChangeState_VerifyFailed" xml:space="preserve"><value>بررسی ناموفق بود.</value></data>
+  <data name="ChangeState_RolledBack" xml:space="preserve"><value>برگردانده شد.</value></data>
+  <data name="ChangeState_Conflict" xml:space="preserve"><value>تعارض.</value></data>
+  <data name="ChangeState_NotApplied" xml:space="preserve"><value>اعمال نشد (پیش‌نمایش).</value></data>
+  <data name="ChangeState_Reverted" xml:space="preserve"><value>بازگردانده شد.</value></data>
+  <data name="ChangeState_NoLongerApplicable" xml:space="preserve"><value>دیگر کاربرد ندارد.</value></data>
+  <data name="ChangeState_Kept" xml:space="preserve"><value>همین‌طور نگه داشته شد.</value></data>
+  <data name="ConflictBodyLive" xml:space="preserve"><value>بازگرداندن مقدار قبلی چیزی را که از آن زمان تغییر کرده بازنویسی می‌کند. مقدار فعلی می‌ماند مگر خودتان چیز دیگری انتخاب کنید.</value></data>
+  <data name="ConflictKept" xml:space="preserve"><value>تنظیم فعلی نگه داشته شد. چیزی تغییر نکرد.</value></data>
+  <data name="Verdict_Restore" xml:space="preserve"><value>بازگردانده شد</value></data>
+  <data name="Verdict_AlreadyReverted" xml:space="preserve"><value>از قبل به حالت اصلی برگشته</value></data>
+  <data name="Verdict_Conflict" xml:space="preserve"><value>پس از تغییر ما عوض شده است؛ مقدار فعلی نگه داشته شد.</value></data>
+  <data name="Verdict_NoLongerApplicable" xml:space="preserve"><value>دیگر کاربرد ندارد</value></data>
+  <data name="Verdict_PolicyControlled" xml:space="preserve"><value>تحت کنترل سازمان شما</value></data>
+  <data name="Verdict_Withheld" xml:space="preserve"><value>پیشنهاد نمی‌شود</value></data>
+  <data name="Verdict_NotReversible" xml:space="preserve"><value>قابل بازگردانی نیست</value></data>
+  <data name="Verdict_NotUndoable" xml:space="preserve"><value>از اینجا قابل بازگردانی نیست</value></data>
+  <data name="Verdict_Failed" xml:space="preserve"><value>بازگردانی نشد</value></data>
+  <data name="UndoResultFormat" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="SimChangeStartup" xml:space="preserve"><value>اجرای خودکار Example Sync Helper</value></data>
+  <data name="SimChangeRemove" xml:space="preserve"><value>Example Old Tool 2.0</value></data>
+  <data name="SimChangeDelete" xml:space="preserve"><value>فایل‌های باقی‌ماندهٔ Example Old Tool 2.0</value></data>
+  <data name="SimStateOn" xml:space="preserve"><value>روشن</value></data>
+  <data name="SimStateOff" xml:space="preserve"><value>خاموش</value></data>
+  <data name="SimStateInstalled" xml:space="preserve"><value>نصب‌شده</value></data>
+  <data name="SimStateRemoved" xml:space="preserve"><value>حذف‌شده</value></data>
+  <data name="SimStateDeleted" xml:space="preserve"><value>حذف‌شده</value></data>
+  <data name="SimNoteVerified" xml:space="preserve"><value>مورد شبیه‌سازی‌شده: اعمال و بررسی شد.</value></data>
+  <data name="SimNoteChanged" xml:space="preserve"><value>مورد شبیه‌سازی‌شده: مقدار بعداً تغییر کرد.</value></data>
+  <data name="SimUndoRestored" xml:space="preserve"><value>دقیقاً مثل قبل برگردانده شد (شبیه‌سازی).</value></data>
+  <data name="SimUndoConflict" xml:space="preserve"><value>ما این را در ۲۶ آبان خاموش کردیم؛ از آن زمان چیز دیگری دوباره آن را روشن کرده است.</value></data>
+  <data name="GapStabilityDays" xml:space="preserve"><value>گزارش رویدادها فقط {0} روز از {1} روز اخیر را پوشش می‌دهد، پس هنوز نمی‌توان دربارهٔ پایداری نظر داد.</value></data>
+  <data name="WindowTitle" xml:space="preserve"><value>Revifox</value></data>
+  <data name="Heading" xml:space="preserve"><value>زمان راه‌اندازی</value></data>
+  <data name="NoWatcherRunYet" xml:space="preserve"><value>هنوز اندازه‌گیری‌ای نیست. ناظر را یک بار اجرا کنید.</value></data>
+  <data name="NeedsAdminRun" xml:space="preserve"><value>سابقهٔ راه‌اندازی به یک بار اجرای ناظر با دسترسی مدیر نیاز دارد؛ ویندوز فقط به مدیران اجازهٔ خواندن این گزارش را می‌دهد. روش آن در راهنمای نصب آمده است.</value></data>
+  <data name="NotEnoughData" xml:space="preserve"><value>هنوز راه‌اندازی کامل کافی ثبت نشده است.</value></data>
+  <data name="DatabaseError" xml:space="preserve"><value>پایگاه‌دادهٔ اندازه‌گیری خوانده نشد.</value></data>
+  <data name="SecondsFormat" xml:space="preserve"><value>{0} ثانیه</value></data>
+  <data name="ChartSummaryOne" xml:space="preserve"><value>۱ راه‌اندازی، {0}. {1}: {2}.</value></data>
+  <data name="ChartSummaryMany" xml:space="preserve"><value>{0} راه‌اندازی، کوتاه‌ترین {1}، بلندترین {2}. {3}: {4}.</value></data>
+  <data name="LogUnavailable" xml:space="preserve"><value>گزارش عملکرد راه‌اندازی ویندوز روی این سیستم در دسترس نیست (ممکن است غیرفعال باشد).</value></data>
+  <data name="BannerPrefix" xml:space="preserve"><value>توجه:</value></data>
+  <data name="BannerBootLogDenied" xml:space="preserve"><value>آخرین اجرای ناظر نتوانست گزارش راه‌اندازی را بخواند؛ برای به‌روزرسانی، ناظر را یک بار با دسترسی مدیر اجرا کنید. روش آن در راهنمای نصب آمده است.</value></data>
+  <data name="BannerBootLogUnavailable" xml:space="preserve"><value>گزارش عملکرد راه‌اندازی ویندوز در آخرین اجرای ناظر در دسترس نبود.</value></data>
+  <data name="BannerInterrupted" xml:space="preserve"><value>آخرین اجرای ناظر کامل نشد، پس ممکن است برخی اندازه‌گیری‌ها نباشند. در اجرای بعدی کامل می‌شود.</value></data>
+  <data name="EventsHeading" xml:space="preserve"><value>خط زمان</value></data>
+  <data name="EventsListName" xml:space="preserve"><value>رویدادهای خط زمان، تازه‌ترین اول</value></data>
+  <data name="EventsFootnote" xml:space="preserve"><value>موارد جدید اجرای خودکار و تغییرات پیکربندی فقط از روزی ثبت می‌شوند که ناظر نصب شد؛ موارد پیش‌تر قابل نمایش نیستند. نصب‌های نرم‌افزاری پیش از آن روز فقط وقتی دیده می‌شوند که ویندوز ثبتشان کرده باشد.</value></data>
+  <data name="KindWindowsUpdateFailed" xml:space="preserve"><value>به‌روزرسانی ناموفق بود</value></data>
+  <data name="KindSoftwareRemoved" xml:space="preserve"><value>نرم‌افزار حذف شد</value></data>
+  <data name="KindAppCrash" xml:space="preserve"><value>از کار افتادن برنامه</value></data>
+  <data name="KindBlueScreen" xml:space="preserve"><value>صفحهٔ آبی</value></data>
+  <data name="KindUnexpectedShutdown" xml:space="preserve"><value>خاموشی غیرمنتظره</value></data>
+  <data name="KindStartupItemAdded" xml:space="preserve"><value>مورد استارتاپ اضافه شد</value></data>
+  <data name="KindStartupItemRemoved" xml:space="preserve"><value>مورد استارتاپ حذف شد</value></data>
+  <data name="KindOsBuildChanged" xml:space="preserve"><value>نسخهٔ ویندوز تغییر کرد</value></data>
+  <data name="KindBoot" xml:space="preserve"><value>راه‌اندازی</value></data>
+  <data name="BootDurationUnknown" xml:space="preserve"><value>مدت ثبت نشده</value></data>
+  <data name="BootNotComparable" xml:space="preserve"><value>{0} (در میانه حساب نمی‌شود: راه‌اندازی کامل نبوده یا درست پس از به‌روزرسانی بوده)</value></data>
+  <data name="StepSlower" xml:space="preserve"><value>راه‌اندازی کندتر شد</value></data>
+  <data name="StepFaster" xml:space="preserve"><value>راه‌اندازی سریع‌تر شد</value></data>
+  <data name="StepTitle" xml:space="preserve"><value>میانه از {0} به {1}</value></data>
+  <data name="CauseConfirmed" xml:space="preserve"><value>تأیید ویندوز: {0} (ویندوز تأخیری حدود {1} اندازه گرفت)</value></data>
+  <data name="CauseSuspected" xml:space="preserve"><value>احتمالی، اثبات‌نشده: {0}</value></data>
+  <data name="CauseSuspectedMore" xml:space="preserve"><value>احتمالی، اثبات‌نشده: {0} و {1} رویداد ثبت‌شدهٔ دیگر درست پیش از آن</value></data>
+  <data name="CauseUnknown" xml:space="preserve"><value>علت نامشخص: هیچ رویداد ثبت‌شده‌ای آن را توضیح نمی‌دهد</value></data>
+  <data name="CauseRelated" xml:space="preserve"><value>مرتبط: ویندوز گزارش کرد {0} پس از تغییر حدود {1} دیرتر شروع می‌شود که کل کندی را توضیح نمی‌دهد.</value></data>
+  <data name="CauseFootnote" xml:space="preserve"><value>علت‌های «احتمالی» حدس‌هایی از رویدادهای ثبت‌شدهٔ درست پیش از تغییرند. فقط گزارش افت عملکرد ویندوز می‌تواند یکی را تأیید کند.</value></data>
+  <data name="FindingTitle" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="FindingStartupLoad" xml:space="preserve"><value>یافته: بار راه‌اندازی</value></data>
+  <data name="FindingInstalledApps" xml:space="preserve"><value>یافته: برنامه‌های نصب‌شده</value></data>
+  <data name="FindingFreeSpace" xml:space="preserve"><value>یافته: فضای خالی</value></data>
+  <data name="FindingDiskLatency" xml:space="preserve"><value>یافته: سرعت دیسک</value></data>
+  <data name="FindingMemoryPressure" xml:space="preserve"><value>یافته: فشار حافظه</value></data>
+  <data name="FindingBootTime" xml:space="preserve"><value>یافته: زمان راه‌اندازی</value></data>
+  <data name="FindingHardwareLimit" xml:space="preserve"><value>یافته: محدودیت سخت‌افزاری</value></data>
+  <data name="FindingStepChange" xml:space="preserve"><value>یافته: تغییر زمان راه‌اندازی</value></data>
+  <data name="FindingManagedPc" xml:space="preserve"><value>یافته: سیستم مدیریت‌شده</value></data>
+  <data name="FindingDataGap" xml:space="preserve"><value>یافته: دادهٔ ناموجود</value></data>
+  <data name="SeverityInfo" xml:space="preserve"><value>اطلاع</value></data>
+  <data name="SeverityNotice" xml:space="preserve"><value>توجه</value></data>
+  <data name="SeverityWarning" xml:space="preserve"><value>هشدار</value></data>
+  <data name="BasisMeasured" xml:space="preserve"><value>اندازه‌گیری‌شده</value></data>
+  <data name="BasisEstimated" xml:space="preserve"><value>تخمینی</value></data>
+  <data name="BasisObservedCount" xml:space="preserve"><value>مشاهده‌شده</value></data>
+  <data name="KindOptimizationChange" xml:space="preserve"><value>تغییر بهینه‌سازی</value></data>
+  <data name="CaptionMinimize" xml:space="preserve"><value>کوچک کردن</value></data>
+  <data name="CaptionMaximize" xml:space="preserve"><value>بزرگ کردن</value></data>
+  <data name="CaptionRestore" xml:space="preserve"><value>بازگرداندن اندازه</value></data>
+  <data name="CaptionClose" xml:space="preserve"><value>بستن</value></data>
+  <data name="ReportIllustrative" xml:space="preserve"><value>عددهای نمونه - نتیجهٔ اندازه‌گیری نیست. این گزارش از دادهٔ ساختگی نمونه ساخته شده، نه از یک سیستم واقعی.</value></data>
+  <data name="ChangesReadOnly" xml:space="preserve"><value>تاریخچهٔ تغییرات سیستم فقط‌خواندنی است.</value></data>
+  <data name="ChooseQuarantineFile" xml:space="preserve"><value>انتخاب فایل برای قرنطینه…</value></data>
+  <data name="QuarantineSampleFile" xml:space="preserve"><value>قرنطینه کردن یک فایل نمونه…</value></data>
+  <data name="ConfirmQuarantineFile" xml:space="preserve"><value>این فایل به قرنطینه منتقل شود؟ تا ۷ روز فرصت دارید آن را برگردانید. پس از آن می‌توان فایل را برای همیشه حذف کرد.
+
+{0}</value></data>
+  <data name="QuarantineRequiresStandardUser" xml:space="preserve"><value>برای قرنطینه کردن فایل، برنامه را بدون دسترسی مدیر باز کنید.</value></data>
+  <data name="ButtonShowMoreEvents" xml:space="preserve"><value>نمایش رویدادهای بیشتر</value></data>
+  <data name="TimelineShownFormat" xml:space="preserve"><value>{0} رویداد از {1} رویداد نمایش داده شده است.</value></data>
+  <data name="SectionQuarantine" xml:space="preserve"><value>فایل‌های کاربری در قرنطینه (نگهداری ۷ روزه)</value></data>
+  <data name="QuarantineIntro" xml:space="preserve"><value>بدون دسترسی مدیر در پروفایل خود شما مدیریت می‌شود. فایل‌های قرنطینه‌شده ۷ روز قابل بازگردانی‌اند و فقط پس از حذف دائمی جزو فضای آزادشده حساب می‌شوند.</value></data>
+  <data name="QuarantineEmpty" xml:space="preserve"><value>در حال حاضر هیچ فایل کاربری در قرنطینه نیست.</value></data>
+  <data name="QuarantineAccountingFormat" xml:space="preserve"><value>اکنون آزاد شده: {0} · پس از پاک‌سازی قرنطینه {1} دیگر ({2} مورد)</value></data>
+  <data name="QuarantineExpiryFormat" xml:space="preserve"><value>{0} · نگهداری تا {1}</value></data>
+  <data name="QuarantineConfirmIrreversible" xml:space="preserve"><value>می‌دانم این کار قابل بازگشت نیست؛ اجازهٔ حذف دائمی</value></data>
+  <data name="ButtonQuarantineRestore" xml:space="preserve"><value>بازگردانی فایل</value></data>
+  <data name="ButtonQuarantineDeleteNow" xml:space="preserve"><value>حذف دائمی همین حالا</value></data>
+  <data name="ButtonQuarantinePurgeExpired" xml:space="preserve"><value>پاک‌سازی موارد منقضی‌شده</value></data>
+  <data name="QuarantineTamperedBanner" xml:space="preserve"><value>فهرست قرنطینه در بررسی اعتبار رد شد و به‌طور ایمن متوقف شد. فایل‌های موجود دست‌نخورده باقی ماندند.</value></data>
+  <data name="QuarantineRestoredBanner" xml:space="preserve"><value>فایل {0} به پوشهٔ اصلی خود بازگردانده شد.</value></data>
+  <data name="QuarantineDeletedBanner" xml:space="preserve"><value>مورد به‌طور دائمی حذف شد ({0} اکنون آزاد شد).</value></data>
+  <data name="QuarantinePurgedBanner" xml:space="preserve"><value>{0} مورد منقضی‌شده از قرنطینه پاک شد ({1} اکنون آزاد شد).</value></data>
+  <data name="QuarantineMovedBanner" xml:space="preserve"><value>فایل {0} به قرنطینهٔ ۷ روزه منتقل شد (اکنون آزادشده حساب نمی‌شود).</value></data>
+  <data name="QuarantineActionRefusedFormat" xml:space="preserve"><value>عملیات قرنطینه رد شد: {0}</value></data>
+  <data name="HomeHeadlineNoScan" xml:space="preserve"><value>ببینیم وضع این سیستم چطور است</value></data>
+  <data name="HomeHeadlineClear" xml:space="preserve"><value>موردی برای بهینه‌سازی پیدا نشد</value></data>
+  <data name="HomeHeadlineOne" xml:space="preserve"><value>یک مورد ارزش بررسی دارد</value></data>
+  <data name="HomeHeadlineMany" xml:space="preserve"><value>{0} مورد ارزش بررسی دارند</value></data>
+  <data name="HomeMattersTitle" xml:space="preserve"><value>مهم‌ترین مورد</value></data>
+  <data name="HomeClearBody" xml:space="preserve"><value>در چیزهایی که این بررسی اندازه گرفت، موردی برای تغییر دیده نشد. این به معنی بی‌عیب بودن کل سیستم نیست.</value></data>
+  <data name="ButtonAllFindings" xml:space="preserve"><value>دیدن همهٔ یافته‌ها</value></data>
+  <data name="PreviewOnlyTitle" xml:space="preserve"><value>فقط پیش‌نمایش</value></data>
+  <data name="PreviewOnlyBody" xml:space="preserve"><value>تا وقتی تأیید نکنید چیزی تغییر نمی‌کند.</value></data>
+  <data name="PartStatus_Measured" xml:space="preserve"><value>اندازه‌گیری شد</value></data>
+  <data name="TileMemoryCommit" xml:space="preserve"><value>حافظهٔ تخصیص‌یافته</value></data>
+  <data name="PartStatus_NeedsLook" xml:space="preserve"><value>نیاز به بررسی</value></data>
+  <data name="PartStatus_NotMeasured" xml:space="preserve"><value>اندازه‌گیری نشده</value></data>
+  <data name="ButtonReviewFixes" xml:space="preserve"><value>مرور اصلاح‌ها</value></data>
+  <data name="LatencyCaptionFormat" xml:space="preserve"><value>تأخیر خواندن دیسک {0} {1}</value></data>
+  <data name="StorageFreeUnit" xml:space="preserve"><value>٪ آزاد</value></data>
+  <data name="HistoryTitle" xml:space="preserve"><value>زمان راه‌اندازی، راه‌اندازی‌های اخیر</value></data>
+  <data name="FixturePill" xml:space="preserve"><value>دادهٔ نمونه: عددهای ساختگی، بررسی شبیه‌سازی‌شده</value></data>
+  <data name="FixturePillShort" xml:space="preserve"><value>دادهٔ نمونه</value></data>
+  <data name="CardStartup" xml:space="preserve"><value>زمان راه‌اندازی</value></data>
+  <data name="HomeNoFixNote" xml:space="preserve"><value>برای این مورد اصلاحی پیشنهاد نمی‌شود.</value></data>
+  <data name="BasisShortFormat" xml:space="preserve"><value>{0} از {1} اندازه‌گیری شده</value></data>
+  <data name="HistoryStepSlower" xml:space="preserve"><value>از اینجا کندتر</value></data>
+  <data name="HistoryStepFaster" xml:space="preserve"><value>از اینجا سریع‌تر</value></data>
+  <data name="HistoryOlder" xml:space="preserve"><value>راه‌اندازی‌های قدیمی‌تر</value></data>
+  <data name="HistoryLatest" xml:space="preserve"><value>آخرین</value></data>
+  <data name="HistoryEarlierFormat" xml:space="preserve"><value>پیش‌تر حدود {0} ثانیه</value></data>
+  <data name="HistoryRecentFormat" xml:space="preserve"><value>اخیراً حدود {0} ثانیه</value></data>
+  <data name="NavigationApp" xml:space="preserve"><value>پیمایش برنامه</value></data>
+  <data name="NavStartup" xml:space="preserve"><value>استارتاپ</value></data>
+  <data name="StartupIntro" xml:space="preserve"><value>برنامه‌هایی که همراه ویندوز شروع می‌شوند. خاموش کردن یکی فقط جلوی شروع خودکار آن را می‌گیرد؛ باز هم می‌توانید آن را باز کنید و دوباره روشنش کنید.</value></data>
+  <data name="StartupCostNote" xml:space="preserve"><value>ویندوز هزینهٔ استارتاپ را فقط برای مواردی که کند هستند و فقط در صورت داشتن اجازه ثبت می‌کند؛ برای همین بیشتر موارد «اندازه‌گیری نشده» نشان می‌دهند. نبودِ هزینه به معنی صفر نیست.</value></data>
+  <data name="StartupNoScanBody" xml:space="preserve"><value>فهرست برنامه‌های استارتاپ از یک بررسی به دست می‌آید. نخست از صفحهٔ خانه یک بررسی انجام دهید.</value></data>
+  <data name="StartupEmptyTitle" xml:space="preserve"><value>برنامهٔ استارتاپی پیدا نشد</value></data>
+  <data name="StartupEmptyBody" xml:space="preserve"><value>آخرین بررسی برنامه‌ای که همراه ویندوز شروع شود پیدا نکرد.</value></data>
+  <data name="ButtonStartupPreview" xml:space="preserve"><value>پیش‌نمایش خاموش کردن موارد علامت‌زده</value></data>
+  <data name="StartupPreviewNote" xml:space="preserve"><value>موارد علامت‌زده در «خانه» باز می‌شوند. تا تأیید شما چیزی تغییر نمی‌کند.</value></data>
+  <data name="StartupSelectedFormat" xml:space="preserve"><value>{0} مورد علامت‌زده شده.</value></data>
+  <data name="StartupSummaryFormat" xml:space="preserve"><value>{0} برنامهٔ استارتاپ. {1} مورد قابل پیش‌نمایش است. برای {2} مورد هزینه اندازه‌گیری شده است.</value></data>
+  <data name="StartupShownFormat" xml:space="preserve"><value>نمایش {0} از {1} مورد.</value></data>
+  <data name="ButtonShowMoreItems" xml:space="preserve"><value>نمایش بیشتر</value></data>
+  <data name="StartupCostNotMeasured" xml:space="preserve"><value>هزینهٔ استارتاپ: اندازه‌گیری نشده</value></data>
+  <data name="StartupCostFormat" xml:space="preserve"><value>هزینهٔ استارتاپ: {0} ثانیه</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>٪</value></data>
+  <data name="StartupStateOn" xml:space="preserve"><value>همراه ویندوز اجرا می‌شود</value></data>
+  <data name="StartupStateOff" xml:space="preserve"><value>خاموش</value></data>
+  <data name="StartupStateUnknown" xml:space="preserve"><value>وضعیت نامشخص</value></data>
+  <data name="StartupSource_RunKeyMachine" xml:space="preserve"><value>فهرست اجرا (همهٔ کاربران)</value></data>
+  <data name="StartupSource_RunKeyUser" xml:space="preserve"><value>فهرست اجرا (این کاربر)</value></data>
+  <data name="StartupSource_RunKey32" xml:space="preserve"><value>فهرست اجرا (همهٔ کاربران، ۳۲ بیتی)</value></data>
+  <data name="StartupSource_StartupFolderMachine" xml:space="preserve"><value>پوشهٔ استارتاپ (همهٔ کاربران)</value></data>
+  <data name="StartupSource_StartupFolderUser" xml:space="preserve"><value>پوشهٔ استارتاپ (این کاربر)</value></data>
+  <data name="StartupSource_ScheduledTaskLogon" xml:space="preserve"><value>وظیفهٔ زمان ورود</value></data>
+  <data name="StartupSource_ServiceAuto" xml:space="preserve"><value>سرویس خودکار</value></data>
+  <data name="StartupReason_AlreadyDisabled" xml:space="preserve"><value>پیش‌تر در ویندوز خاموش شده است.</value></data>
+  <data name="StartupReason_ExplainedOnly" xml:space="preserve"><value>این مورد از پوشهٔ استارتاپ، وظیفهٔ زمان ورود یا یک سرویس شروع می‌شود. این نسخه هنوز نمی‌تواند آن را تغییر دهد.</value></data>
+  <data name="StartupReason_MicrosoftPublisher" xml:space="preserve"><value>ناشر آن مایکروسافت است، پس به همان حال می‌ماند.</value></data>
+  <data name="StartupReason_NoTemplate" xml:space="preserve"><value>این نسخه هنوز نمی‌تواند پیش‌نمایش خاموش کردن این مورد را نشان دهد.</value></data>
+  <data name="StartupDetailFormat" xml:space="preserve"><value>شناسه: {0}. اصلاح: {1}</value></data>
+  <data name="StartupDetailDiscovered" xml:space="preserve"><value>در این سیستم پیدا شد (در فهرست اصلاح‌ها نیست)</value></data>
+  <data name="ChipStartupOff" xml:space="preserve"><value>از پیش خاموش</value></data>
+  <data name="ChipStartupOffHint" xml:space="preserve"><value>ویندوز از پیش جلوی شروع این مورد را گرفته است.</value></data>
+  <data name="ChipStartupMicrosoft" xml:space="preserve"><value>مایکروسافت</value></data>
+  <data name="ChipStartupMicrosoftHint" xml:space="preserve"><value>ناشر آن مایکروسافت است و به همان حال می‌ماند.</value></data>
+  <data name="ChipStartupExplained" xml:space="preserve"><value>فقط توضیح</value></data>
+  <data name="ChipStartupExplainedHint" xml:space="preserve"><value>همراه با دلیل نشان داده می‌شود؛ این نسخه نمی‌تواند آن را تغییر دهد.</value></data>
+  <data name="SimChangeStartupItem" xml:space="preserve"><value>برنامهٔ استارتاپ</value></data>
+  <data name="ReviewGroup_Startup" xml:space="preserve"><value>استارتاپ</value></data>
+  <data name="ReviewGroup_Debloat" xml:space="preserve"><value>حذف برنامه‌های اضافه</value></data>
+  <data name="ReviewGroup_Gaming" xml:space="preserve"><value>بازی</value></data>
+  <data name="ReviewGroup_Cleanup" xml:space="preserve"><value>پاک‌سازی</value></data>
+  <data name="ReviewGroup_Other" xml:space="preserve"><value>سایر</value></data>
+  <data name="ReviewEntryFormat" xml:space="preserve"><value>مورد: {0}.</value></data>
+  <data name="ReviewSkippedFormat" xml:space="preserve"><value>{0} مورد از اصلاح‌های انتخاب‌شده اینجا ارائه نمی‌شوند و کنار گذاشته شدند.</value></data>
+  <data name="StartupPreviewUnavailable" xml:space="preserve"><value>موتور هنوز نمی‌تواند پیش‌نمایش خاموش کردن برنامه‌های استارتاپِ پیداشده را نشان دهد. چیزی تغییر نکرد.</value></data>
+  <data name="ProfilesHeading" xml:space="preserve"><value>تنظیم‌های آماده</value></data>
+  <data name="ProfilesIntro" xml:space="preserve"><value>یکی را انتخاب کنید تا اصلاح‌های آن با علامت در «خانه» فهرست شوند. تا تأیید شما چیزی اجرا نمی‌شود.</value></data>
+  <data name="ProfileCountFormat" xml:space="preserve"><value>{0} اصلاح</value></data>
+  <data name="ButtonProfileReview" xml:space="preserve"><value>نمایش در خانه</value></data>
+  <data name="FixProfileGamingTitle" xml:space="preserve"><value>بازی</value></data>
+  <data name="FixProfileGamingBody" xml:space="preserve"><value>برنامه‌های استارتاپ و برنامه‌های پس‌زمینه که ممکن است هنگام بازی مزاحم شوند.</value></data>
+  <data name="FixProfileBatteryTitle" xml:space="preserve"><value>باتری لپ‌تاپ</value></data>
+  <data name="FixProfileBatteryBody" xml:space="preserve"><value>مواردی که هنگام استفاده از باتری در پس‌زمینه در حال اجرا می‌مانند.</value></data>
+  <data name="FixProfileWorkTitle" xml:space="preserve"><value>کار</value></data>
+  <data name="FixProfileWorkBody" xml:space="preserve"><value>برنامه‌های استارتاپِ اضافه و بقایا، با حفظ ابزارهای کاری شما.</value></data>
+  <data name="PendingHeading" xml:space="preserve"><value>در انتظار تعداد کافی ری‌استارت</value></data>
+  <data name="PendingIntro" xml:space="preserve"><value>این تغییرات واقعاً اعمال شده‌اند. نتیجه پس از اندازه‌گیری تعداد کافی ری‌استارت نشان داده می‌شود؛ پیش‌نمایش‌ها هرگز به حساب نمی‌آیند.</value></data>
+  <data name="PendingProgressFormat" xml:space="preserve"><value>جمع‌آوری ری‌استارت‌ها: {0} از {1}</value></data>
+  <data name="PendingSinceFormat" xml:space="preserve"><value>اعمال‌شده در {0}.</value></data>
+  <data name="AttrHeading" xml:space="preserve"><value>کندتر از زمان یک به‌روزرسانی یا درایور</value></data>
+  <data name="AttrIntro" xml:space="preserve"><value>به‌روزرسانی‌ها و نصب درایورهایی که با یک کندی در اندازه‌گیری‌های ذخیره‌شدهٔ شما هم‌زمان‌اند. «احتمالی» یعنی زمان‌بندی جور است ولی دلیل قطعی نیست؛ «تأییدشده» یعنی اندازه‌گیری شده است.</value></data>
+  <data name="AttrNoData" xml:space="preserve"><value>هنوز داده‌ای نیست: برای این کار به راه‌اندازی‌های ذخیره‌شده و تاریخچهٔ به‌روزرسانی از بررسی پس‌زمینه نیاز است.</value></data>
+  <data name="AttrNone" xml:space="preserve"><value>هیچ به‌روزرسانی یا درایوری به کندی ربط داده نشده است.</value></data>
+  <data name="AttrLine_WindowsUpdate" xml:space="preserve"><value>{0} از زمان به‌روزرسانی ویندوز {1} کندتر شده است.</value></data>
+  <data name="AttrLine_Driver" xml:space="preserve"><value>{0} از زمان درایور {1} کندتر شده است.</value></data>
+  <data name="AttrLine_Other" xml:space="preserve"><value>{0} از زمان {1} کندتر شده است.</value></data>
+  <data name="AttrMetricOther" xml:space="preserve"><value>عملکرد</value></data>
+  <data name="ConfigHeading" xml:space="preserve"><value>فایل پیکربندی</value></data>
+  <data name="ConfigIntro" xml:space="preserve"><value>فایل پیکربندی فقط شناسهٔ اصلاح‌ها را دارد، نه مقدار تنظیمات، مسیر یا دستور. وارد کردن آن فقط اصلاح‌ها را در «خانه» فهرست می‌کند و چیزی را تغییر نمی‌دهد.</value></data>
+  <data name="ConfigUnavailable" xml:space="preserve"><value>ذخیره و بارگذاری فایل پیکربندی هنوز در این نسخه در دسترس نیست.</value></data>
+  <data name="ButtonConfigExport" xml:space="preserve"><value>خروجی گرفتن از پیکربندی…</value></data>
+  <data name="ButtonConfigImport" xml:space="preserve"><value>وارد کردن پیکربندی…</value></data>
+  <data name="ButtonConfigReview" xml:space="preserve"><value>نمایش در خانه</value></data>
+  <data name="ConfigSavedFormat" xml:space="preserve"><value>پیکربندی با {0} اصلاحِ اعمال‌شده ذخیره شد.</value></data>
+  <data name="ConfigNotSaved" xml:space="preserve"><value>چیزی ذخیره نشد.</value></data>
+  <data name="ConfigRefused" xml:space="preserve"><value>آن فایل را نمی‌شد به‌عنوان پیکربندی خواند و نادیده گرفته شد.</value></data>
+  <data name="ConfigRead" xml:space="preserve"><value>فایل خوانده شد.</value></data>
+  <data name="ConfigSummaryFormat" xml:space="preserve"><value>{0} اصلاح را می‌توان در «خانه» نشان داد. {1} مورد کنار گذاشته شد، چون اینجا ارائه نمی‌شود.</value></data>
+  <data name="WinGetHeading" xml:space="preserve"><value>برنامه‌ها (WinGet)</value></data>
+  <data name="WinGetIntro" xml:space="preserve"><value>فهرستی فقط‌خواندنی از برنامه‌هایی که WinGet می‌شناسد و اینکه کدام به‌روزرسانی دارند. این برنامه هرگز چیزی نصب یا به‌روزرسانی نمی‌کند.</value></data>
+  <data name="ButtonWinGetCheck" xml:space="preserve"><value>بررسی همین حالا</value></data>
+  <data name="WinGetSummaryFormat" xml:space="preserve"><value>{0} برنامه پیدا شد، {1} مورد دارای به‌روزرسانی.</value></data>
+  <data name="WinGetState_OkEmpty" xml:space="preserve"><value>WinGet برنامه‌ای پیدا نکرد.</value></data>
+  <data name="WinGetState_NotInstalled" xml:space="preserve"><value>WinGet روی این سیستم نصب نیست، پس فهرستی وجود ندارد.</value></data>
+  <data name="WinGetState_Failed" xml:space="preserve"><value>این بار نشد WinGet را خواند. می‌توانید دوباره تلاش کنید.</value></data>
+  <data name="WinGetState_NotChecked" xml:space="preserve"><value>هنوز بررسی نشده است. «بررسی همین حالا» را بزنید.</value></data>
+  <data name="WinGetState_NotCheckedAfterTry" xml:space="preserve"><value>در این نسخه نمی‌شود WinGet را خواند، پس فهرستی وجود ندارد.</value></data>
+  <data name="WinGetUpdateFormat" xml:space="preserve"><value>به‌روزرسانی موجود: {0}</value></data>
+  <data name="WinGetShownFormat" xml:space="preserve"><value>نمایش {0} از {1} برنامه.</value></data>
+  <data name="ConfirmHeading" xml:space="preserve"><value>تأیید تغییرات</value></data>
+  <data name="ConfirmIntro" xml:space="preserve"><value>تغییر دادن روی این سیستم مجاز است. سطح خطر و امکان بازگشت هر تغییر همان است که موتور گزارش می‌دهد. مواردی که به تأیید شما نیاز دارند تیک نخورده‌اند: هر کدام را که می‌خواهید تیک بزنید. تا «اعمال این تغییرات» را نزنید، چیزی تغییر نمی‌کند.</value></data>
+  <data name="ButtonApplyChanges" xml:space="preserve"><value>اعمال این تغییرات</value></data>
+  <data name="PlanModeApplied" xml:space="preserve"><value>گزارش موتور از کاری که انجام داد در زیر آمده است. هر تغییری که داده ثبت شده تا در صورت امکان بازگردانده شود.</value></data>
+  <data name="ApplyPreviewChanged" xml:space="preserve"><value>پیش‌نمایش تغییر کرده است. تغییرات را دوباره پیش‌نمایش و تأیید کنید.</value></data>
+  <data name="ApplyDone" xml:space="preserve"><value>تغییرات با موفقیت اعمال شدند. هر کدام در «تاریخچه» ثبت شده و از همان‌جا می‌توانید آن را بازگردانید.</value></data>
+  <data name="ApplyPartial" xml:space="preserve"><value>همهٔ تغییرات اعمال نشدند. وضعیت هر مورد را در زیر ببینید؛ مواردی که اعمال شدند در «تاریخچه» ثبت شده‌اند.</value></data>
+  <data name="ApplyNotLive" xml:space="preserve"><value>موتور در حالت پیش‌نمایش است، پس چیزی تغییر نکرد.</value></data>
+  <data name="ChangeIdFormat" xml:space="preserve"><value>(تغییر {0})</value></data>
+  <data name="ReviewLiveNote" xml:space="preserve"><value>تغییر دادن روی این سیستم مجاز است. پیش‌نمایش همچنان چیزی را تغییر نمی‌دهد: پس از آن، هر تغییر را پیش از انجام تأیید می‌کنید.</value></data>
+  <data name="ChecklistIntroLive" xml:space="preserve"><value>تیک زدن فقط پیش‌نمایش می‌خواهد. تا پس از پیش‌نمایش تغییرات را تأیید نکنید، چیزی روی این سیستم تغییر نمی‌کند.</value></data>
+  <data name="Engine_ConnectedLive" xml:space="preserve"><value>موتور: متصل، تغییر مجاز</value></data>
+  <data name="ChangesLiveNote" xml:space="preserve"><value>تغییر دادن روی این سیستم مجاز است. بازگردانی از موتور می‌خواهد مقدار قبلی را برگرداند؛ اگر نتواند، صریح می‌گوید.</value></data>
+  <data name="UndoNotLive" xml:space="preserve"><value>موتور در حالت پیش‌نمایش است، پس چیزی بازگردانده نشد.</value></data>
+  <data name="ApplyOptInHeading" xml:space="preserve"><value>اجازهٔ ایجاد تغییر به Revifox</value></data>
+  <data name="ApplyOptInHelp" xml:space="preserve"><value>تا خودتان روشنش نکنید خاموش است. وقتی روشن است، فقط تغییراتی اجرا می‌شوند که موتور روی این سیستم اجازه می‌دهد، هر کدام فقط پس از تأیید شما، و تا جای ممکن قابل بازگردانی‌اند. برای اصلاحی که روی ویندوز شما آزمایش نشده، باید یک هشدار را هم بپذیرید. هر تغییر ثبت می‌شود و تا وقتی این گزینه روشن است می‌توانید آن را از «تاریخچه» بازگردانید. هر بار که این گزینه را عوض کنید، ویندوز اجازهٔ مدیر می‌خواهد.</value></data>
+  <data name="ApplyOptInMode_Live" xml:space="preserve"><value>گزارش موتور: تغییر مجاز است.</value></data>
+  <data name="ApplyOptInMode_DryRun" xml:space="preserve"><value>گزارش موتور: فقط پیش‌نمایش، چیزی تغییر نمی‌کند.</value></data>
+  <data name="ApplyOptInMode_Unknown" xml:space="preserve"><value>موتور الان در حال اجرا نیست، پس حالتش معلوم نیست. دفعهٔ بعد که پاسخ دهد بررسی می‌شود.</value></data>
+  <data name="ApplyOptInStillPreview" xml:space="preserve"><value>این گزینه را روشن کردید، اما موتور هنوز فقط پیش‌نمایش گزارش می‌دهد. دلیل‌های ممکن: فهرست اصلاح‌ها امضاشده و تأییدشده نیست، هیچ اصلاحی روی این سیستم قابل اعمال نیست، یا موتور از قبل در حال اجرا بوده است و تنظیم را دفعهٔ بعد که شروع شود می‌خواند.</value></data>
+  <data name="ApplyOptInStillLive" xml:space="preserve"><value>این گزینه را خاموش کردید، اما موتور از قبل در حال اجرا بوده و تا وقتی دوباره شروع نشود همچنان تغییر را مجاز گزارش می‌دهد. Revifox در این فاصله پیشنهاد تغییر نمی‌دهد.</value></data>
+  <data name="ApplyOptInResult_Succeeded" xml:space="preserve"><value>انجام شد. گزارش خود موتور در زیر آمده است.</value></data>
+  <data name="ApplyOptInResult_Cancelled" xml:space="preserve"><value>لغو شد. چیزی تغییر نکرد.</value></data>
+  <data name="ApplyOptInResult_Failed" xml:space="preserve"><value>تنظیم عوض نشد. چیزی تغییر نکرد.</value></data>
+  <data name="ApplyOptInResult_Unavailable" xml:space="preserve"><value>موتور نصب‌شده پیدا نشد، پس تنظیم عوض نشد.</value></data>
+  <data name="ApplyOptInPortable" xml:space="preserve"><value>حالت قابل‌حمل فقط تشخیص است. برای اجازهٔ تغییر، Revifox را با نصب‌کننده‌اش نصب کنید.</value></data>
+  <data name="ApplyOptInFixture" xml:space="preserve"><value>با داده‌های نمونه در دسترس نیست: چیزی روی این سیستم تغییر نمی‌کند.</value></data>
+  <data name="Engine_PortableDiagnosisOnly" xml:space="preserve"><value>در حالت قابل‌حمل غیرفعال است (فقط بررسی و تشخیص)</value></data>
+  <data name="ReviewPortableNote" xml:space="preserve"><value>حالت قابل‌حمل فقط برای بررسی و تشخیص است. پیش‌نمایش اصلاح‌ها و تغییرات سیستم در اینجا غیرفعال است؛ برای پیش‌نمایش یا اعمال اصلاح‌ها، Revifox را با نصب‌کننده‌اش نصب کنید.</value></data>
+  <data name="ReviewPortableMismatchNote" xml:space="preserve"><value>این نسخهٔ قابل‌حمل با Revifoxِ نصب‌شده روی این کامپیوتر هم‌نسخه نیست؛ برای همین فقط بررسی و تشخیص انجام می‌دهد. از نسخهٔ قابل‌حملِ هم‌نسخه استفاده کنید یا نسخهٔ نصب‌شده را به‌روز کنید.</value></data>
+  <data name="ReviewPortableHelperNote" xml:space="preserve"><value>این نسخهٔ قابل‌حمل تغییرات را از طریق Revifoxِ نصب‌شده روی همین کامپیوتر انجام می‌دهد. تغییرها و تاریخچه همان‌جا نگهداری می‌شود و ویندوز هنگام شروع از شما اجازه می‌گیرد.</value></data>
+  <data name="ChangesPortableTitle" xml:space="preserve"><value>حالت قابل‌حمل فقط برای بررسی و تشخیص است</value></data>
+  <data name="ChangesPortableBody" xml:space="preserve"><value>حالت قابل‌حمل فقط برای بررسی و تشخیص است. تاریخچهٔ تغییرات، بازگردانی و اصلاح‌های سیستم در اینجا در دسترس نیستند؛ برای ایجاد یا بازگردانی تغییرات، Revifox را با نصب‌کننده‌اش نصب کنید.</value></data>
+  <data name="ApplyOptInDiagnosisOnly" xml:space="preserve"><value>این نسخه فقط برای بررسی و تشخیص است. ایجاد تغییر در این نسخه غیرفعال است.</value></data>
+  <data name="DiagnosisOnlyTitle" xml:space="preserve"><value>فقط بررسی و تشخیص</value></data>
+  <data name="DiagnosisOnlyBody" xml:space="preserve"><value>این نسخه فقط بررسی و تشخیص انجام می‌دهد. هیچ چیزی روی این سیستم تغییر نمی‌کند.</value></data>
+  <data name="Engine_DiagnosisOnly" xml:space="preserve"><value>فقط بررسی و تشخیص (تغییر غیرفعال است)</value></data>
+  <data name="ReviewDiagnosisOnlyNote" xml:space="preserve"><value>این نسخه فقط برای بررسی و تشخیص است. پیش‌نمایش اصلاح‌ها و تغییرات سیستم در اینجا غیرفعال است.</value></data>
+  <data name="ButtonShowOlder" xml:space="preserve"><value>نمایش تغییرات قدیمی‌تر</value></data>
+  <data name="RevertAllRemainingFormat" xml:space="preserve"><value>{0} مورد برای نوبت بعد مانده است. برای ادامه، دوباره «بازگردانی همهٔ تغییرات» را بزنید.</value></data>
+  <data name="RevertAllDeclined" xml:space="preserve"><value>تأیید داده نشد. چیزی برگردانده نشد.</value></data>
+  <data name="RevertAllPlanChanged" xml:space="preserve"><value>فهرست پیش از تأیید تغییر کرد، پس چیزی برگردانده نشد. دوباره پیش‌نمایش بگیرید.</value></data>
+  <data name="RevertAllUnknown" xml:space="preserve"><value>موتور پاسخ نداد، پس ممکن است بعضی تغییرها برگشته باشند. پیش از تلاش دوباره، فهرست بالا را بررسی کنید.</value></data>
+  <data name="ChangesDiagnosisOnlyBanner" xml:space="preserve"><value>این نسخه فقط برای بررسی و تشخیص است. هیچ تغییری انجام نشده و اعمال و بازگردانی غیرفعال هستند.</value></data>
+  <data name="QuarantineDiagnosisOnly" xml:space="preserve"><value>این نسخه فقط برای بررسی و تشخیص است. قرنطینهٔ فایل غیرفعال است.</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>به Revifox خوش آمدید</value></data>
+  <data name="WelcomeMessage" xml:space="preserve"><value>Revifox رایگان و متن‌باز است. با پیوستن به جامعهٔ BlackCore از توسعهٔ ما حمایت کنید.</value></data>
+  <data name="WelcomeJoin" xml:space="preserve"><value>پیوستن به BlackCore در تلگرام</value></data>
+  <data name="WelcomeLater" xml:space="preserve"><value>شاید بعداً</value></data>
+  <data name="AboutHeading" xml:space="preserve"><value>درباره</value></data>
+  <data name="AboutLicense" xml:space="preserve"><value>نرم‌افزار آزاد با مجوز عمومی همگانی گنو، فقط نسخهٔ ۳، بدون هیچ ضمانتی. می‌توانید آن را طبق همین مجوز به اشتراک بگذارید و تغییر دهید. متن کامل در فایل LICENSE، در پوشه‌ای که برنامه در آن نصب یا از حالت فشرده خارج شده، قرار دارد.</value></data>
+  <data name="AboutCommunityWebsite" xml:space="preserve"><value>وب‌سایت BlackCore</value></data>
+  <data name="AboutProductWebsite" xml:space="preserve"><value>وب‌سایت Revifox: {0}</value></data>
+  <data name="AboutOpenProductWebsite" xml:space="preserve"><value>وب‌سایت Revifox</value></data>
+  <data name="AboutComingSoon" xml:space="preserve"><value>به‌زودی</value></data>
+  <data name="ResultPerFixHeadingFormat" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="ResultAppliedDateFormat" xml:space="preserve"><value>اعمال‌شده در {0}.</value></data>
+  <data name="ResultAppliedRevertedDateFormat" xml:space="preserve"><value>اعمال‌شده در {0} (بعداً بازگردانده شد؛ فقط راه‌اندازی‌های پیش از بازگردانی شمرده شدند).</value></data>
+  <data name="ResultSharedBatchNote" xml:space="preserve"><value>همراه با تغییرات دیگر در یک دسته اعمال شد؛ اثر هر تغییر را نمی‌توان جداگانه سنجید.</value></data>
+  <data name="ApplyBlockedUnresolvedRecovery" xml:space="preserve"><value>تا زمانی که موردهای حل‌نشدهٔ بازیابی پس از خطا یا تعارض در «تغییرات و بازگردانی» بررسی نشوند، تغییرات جدید مسدود هستند.</value></data>
+  <data name="RecoverySummaryFormat" xml:space="preserve"><value>بازیابی پس از خطا هنگام شروع موتور اجرا شد: {0}</value></data>
+  <data name="RecoveryNeedsDecisionFormat" xml:space="preserve"><value>{0} تغییر در این صفحه به تصمیم شما نیاز دارد (بازگردانی یا نگه‌داشتن مقدار فعلی).</value></data>
+  <data name="ChangeOtherAccountNote" xml:space="preserve"><value>Revifox از اینجا نمی‌تواند این مورد را تغییر دهد: این تنظیم متعلق به حساب ویندوز دیگری است، یا نسخهٔ قبلی آن را بدون ثبت حساب ذخیره کرده است.</value></data>
+  <data name="KeepForfeitsUndo" xml:space="preserve"><value>اگر تنظیم فعلی را نگه دارید، دیگر نمی‌توانید این تغییر را بازگردانی کنید.</value></data>
+  <data name="RecoveryUncheckedFormat" xml:space="preserve"><value>موتور نتوانست {0} تغییر را بررسی کند، برای همین تغییرات تازه متوقف است. دوباره تلاش کنید یا تنظیم فعلی را نگه دارید.</value></data>
+  <data name="ReviewOtherAccountReason" xml:space="preserve"><value>این مورد، تنظیمی از حساب ویندوز خود شما را تغییر می‌دهد. تأیید ویندوز با یک حساب مدیر دیگر انجام شده است، برای همین Revifox نمی‌تواند آن را تغییر دهد.</value></data>
+  <data name="RevertAllConfirmCheck" xml:space="preserve"><value>فهرست بالا را بررسی کردم و می‌خواهم همهٔ تغییرات قابل بازگردانی برگردانده شوند</value></data>
+  <data name="ButtonRevertAllConfirm" xml:space="preserve"><value>تأیید بازگردانی همه</value></data>
+  <data name="RevertAllNothingToRevert" xml:space="preserve"><value>تغییر اعمال‌شده‌ای برای بازگردانی وجود ندارد.</value></data>
+  <data name="RevertAllPreviewFormat" xml:space="preserve"><value>پیش‌نمایش: {0} مورد قابل بازگردانی، {1} مورد از قبل برگشته، {2} مورد کنار گذاشته (تعارض، سیاست سازمان یا حساب دیگر)، {3} مورد ناموفق.</value></data>
+  <data name="RevertAllResultSummaryFormat" xml:space="preserve"><value>خلاصه: {0} مورد بازگردانده شد، {1} مورد از قبل برگشته بود، {2} مورد کنار گذاشته شد یا تغییر نکرد، {3} مورد ناموفق بود.</value></data>
+  <data name="RevertAllDoneClean" xml:space="preserve"><value>همهٔ تغییرات ثبت‌شدهٔ قابل بازگردانی به‌طور کامل برگردانده شدند.</value></data>
+  <data name="RevertAllDonePartial" xml:space="preserve"><value>بازگردانی تمام شد، اما بعضی موارد کنار گذاشته شدند یا حل نشده‌اند. جزئیات بالا را ببینید؛ بازگردانی کامل نیست.</value></data>
+  <data name="RevertAllNotLive" xml:space="preserve"><value>موتور در حالت پیش‌نمایش است و چیزی بازگردانده نشد. ابتدا «اجازهٔ ایجاد تغییر به Revifox» را روشن کنید.</value></data>
+  <data name="UpdatesHeading" xml:space="preserve"><value>به‌روزرسانی‌ها</value></data>
+  <data name="UpdatesCurrentVersionFormat" xml:space="preserve"><value>نسخهٔ نصب‌شده: {0}</value></data>
+  <data name="UpdatesAutoCheck" xml:space="preserve"><value>بررسی خودکار به‌روزرسانی هنگام شروع برنامه</value></data>
+  <data name="UpdatesIncludePrereleases" xml:space="preserve"><value>شامل نسخه‌های پیش‌انتشار (Beta و RC)</value></data>
+  <data name="ButtonCheckForUpdates" xml:space="preserve"><value>بررسی به‌روزرسانی</value></data>
+  <data name="UpdatesNotConfigured" xml:space="preserve"><value>بررسی به‌روزرسانی تا زمان پیکربندی مخزن رسمی GitHub غیرفعال است.</value></data>
+  <data name="UpdatesUpToDateFormat" xml:space="preserve"><value>نسخهٔ Revifox {0} به‌روز است.</value></data>
+  <data name="UpdatesChannelStable" xml:space="preserve"><value>پایدار</value></data>
+  <data name="UpdatesChannelPrerelease" xml:space="preserve"><value>پیش‌انتشار</value></data>
+  <data name="UpdatesAvailableFormat" xml:space="preserve"><value>نسخه {0} ({1}) · {2}</value></data>
+  <data name="UpdatesFoundStatusFormat" xml:space="preserve"><value>نسخهٔ تأییدشدهٔ ({0}) در دسترس است. پیش از دریافت، یادداشت‌های انتشار را بخوانید.</value></data>
+  <data name="UpdatesReleaseNotesLabel" xml:space="preserve"><value>یادداشت‌های انتشار</value></data>
+  <data name="UpdatesConfirmInstall" xml:space="preserve"><value>می‌خواهم بسته را دریافت، امضا و چک‌سام آن را بررسی و نصب‌کننده را اجرا کنم</value></data>
+  <data name="ButtonDownloadInstallUpdate" xml:space="preserve"><value>دریافت و نصب به‌روزرسانی</value></data>
+  <data name="UpdatesDownloadingFormat" xml:space="preserve"><value>در حال دریافت و بررسی Revifox {0}…</value></data>
+  <data name="UpdatesVerifyFailedFormat" xml:space="preserve"><value>به‌روزرسانی رد شد: {0}</value></data>
+  <data name="UpdatesInstallerLaunchedFormat" xml:space="preserve"><value>به‌روزرسانی به Revifox {0} شروع شد. Revifox اکنون بسته می‌شود؛ وقتی پنجرهٔ به‌روزرسانی پایان کار را اعلام کرد، دوباره آن را باز کنید.</value></data>
+  <data name="UpdatesInstallerLaunchFailed" xml:space="preserve"><value>اجرای نصب‌کنندهٔ تأییدشده ممکن نشد.</value></data>
+  <data name="UpdatesRateLimited" xml:space="preserve"><value>محدودیت نرخ GitHub API پر شده است. بعداً دوباره تلاش کنید.</value></data>
+  <data name="UpdatesRateLimitedUntilFormat" xml:space="preserve"><value>محدودیت نرخ GitHub API پر شده است. پس از {0} دوباره تلاش کنید.</value></data>
+  <data name="UpdatesOfflineOrError" xml:space="preserve"><value>اکنون بررسی به‌روزرسانی ممکن نیست (آفلاین یا خطای شبکه).</value></data>
+  <data name="ApplyConsentDenied" xml:space="preserve"><value>تأیید محافظت‌شده رد شد. انتخاب شما حفظ شد و هیچ تغییری اعمال نشد.</value></data>
+  <data name="ApplyConsentUnavailable" xml:space="preserve"><value>صفحهٔ تأیید محافظت‌شده نمایش داده نشد، پس از شما پرسیده نشد و هیچ تغییری اعمال نشد. انتخاب شما حفظ شد. دوباره امتحان کنید؛ اگر تکرار شد، Revifox را دوباره باز کنید.</value></data>
+  <data name="ConsentUnavailable" xml:space="preserve"><value>صفحهٔ تأیید محافظت‌شده نمایش داده نشد و هیچ تغییری اعمال نشد. دوباره امتحان کنید.</value></data>
+  <data name="RevertAllConsentUnavailable" xml:space="preserve"><value>صفحهٔ تأیید محافظت‌شده نمایش داده نشد و چیزی برگردانده نشد. دوباره امتحان کنید.</value></data>
+  <data name="ApplyConsentExpired" xml:space="preserve"><value>مهلت تأیید محافظت‌شده پیش از تصمیم‌گیری تمام شد و هیچ تغییری اعمال نشد. انتخاب شما حفظ شد. دوباره امتحان کنید.</value></data>
+  <data name="ConsentExpired" xml:space="preserve"><value>مهلت تأیید محافظت‌شده پیش از تصمیم‌گیری تمام شد و هیچ تغییری اعمال نشد. دوباره امتحان کنید.</value></data>
+  <data name="RevertAllExpired" xml:space="preserve"><value>مهلت تأیید محافظت‌شده پیش از تصمیم‌گیری تمام شد و چیزی برگردانده نشد. دوباره امتحان کنید.</value></data>
+  <data name="ApplyRest_Expired" xml:space="preserve"><value>سپس مهلت تأیید محافظت‌شدهٔ بعدی تمام شد، بنابراین بقیه تغییر نکردند. این موارد هنوز انتخاب شده‌اند.</value></data>
+  <data name="ApplyRest_Unavailable" xml:space="preserve"><value>سپس صفحهٔ تأیید محافظت‌شده نمایش داده نشد، بنابراین بقیه تغییر نکردند. این موارد هنوز انتخاب شده‌اند.</value></data>
+  <data name="ButtonOptimizeSelected" xml:space="preserve"><value>بهینه‌سازی موارد انتخاب‌شده</value></data>
+  <data name="ButtonViewResults" xml:space="preserve"><value>مشاهده نتایج</value></data>
+  <data name="ButtonViewUndo" xml:space="preserve"><value>بازگردانی و تاریخچه</value></data>
+  <data name="HomeStartupHeading" xml:space="preserve"><value>بهینه‌سازی راه‌اندازی</value></data>
+  <data name="HomeStartupSelectedFormat" xml:space="preserve"><value>{0} مورد انتخاب‌شده</value></data>
+  <data name="HomeStartupRecommendedTag" xml:space="preserve"><value>پیشنهادشده</value></data>
+  <data name="HomeStartupManualTag" xml:space="preserve"><value>گزینه دستی</value></data>
+  <data name="HomeStartupTradeOff" xml:space="preserve"><value>برنامه نصب می‌ماند و هنگام نیاز عادی باز می‌شود؛ در هر زمان قابل بازگردانی است.</value></data>
+  <data name="HomePendingSummaryFormat" xml:space="preserve"><value>{0} تغییر اعمال‌شده در انتظار راه‌اندازی‌های قابل مقایسه است.</value></data>
+  <data name="HomeResultsSummaryFormat" xml:space="preserve"><value>{0} نتیجه اندازه‌گیری‌شده برای بررسی آماده است.</value></data>
+  <data name="OutcomeHeading" xml:space="preserve"><value>نتایج اندازه‌گیری‌شده بهینه‌سازی</value></data>
+  <data name="OutcomeStatePrefix" xml:space="preserve"><value>وضعیت</value></data>
+  <data name="OutcomeStabilityPrefix" xml:space="preserve"><value>پایداری</value></data>
+  <data name="OutcomePerformancePrefix" xml:space="preserve"><value>عملکرد</value></data>
+  <data name="OutcomeSamplesFormat" xml:space="preserve"><value>قبل: {0} · بعد: {1} · حذف‌شده: {2}</value></data>
+  <data name="OutcomeAttributionVerified" xml:space="preserve"><value>مشخص شد نتیجه مربوط به همین برنامه است</value></data>
+  <data name="OutcomeAttributionBatchOnly" xml:space="preserve"><value>فقط برای کل دستهٔ تغییرات (بازهٔ مشترک)</value></data>
+  <data name="OutcomeAttributionUnverified" xml:space="preserve"><value>ارتباط نتیجه با این برنامه تأیید نشده</value></data>
+  <data name="OutcomeState_Unknown" xml:space="preserve"><value>نامشخص</value></data>
+  <data name="OutcomeState_Applied" xml:space="preserve"><value>وضعیت تأیید شد</value></data>
+  <data name="OutcomeState_PendingReboot" xml:space="preserve"><value>در انتظار ری‌استارت</value></data>
+  <data name="OutcomeState_Reverted" xml:space="preserve"><value>بازگردانی‌شده</value></data>
+  <data name="OutcomeState_Conflict" xml:space="preserve"><value>تعارض</value></data>
+  <data name="OutcomeState_Failed" xml:space="preserve"><value>ناموفق</value></data>
+  <data name="OutcomeStability_Unknown" xml:space="preserve"><value>نامشخص</value></data>
+  <data name="OutcomeStability_PendingWindow" xml:space="preserve"><value>در حال پایش بازه پایداری</value></data>
+  <data name="OutcomeStability_Stable" xml:space="preserve"><value>پایدار</value></data>
+  <data name="OutcomeStability_AdverseSignal" xml:space="preserve"><value>نشانه نامطلوب</value></data>
+  <data name="OutcomePerformance_Pending" xml:space="preserve"><value>در انتظار راه‌اندازی‌های قابل مقایسه</value></data>
+  <data name="OutcomePerformance_Improved" xml:space="preserve"><value>بهبود یافته</value></data>
+  <data name="OutcomePerformance_NoMeasurableChange" xml:space="preserve"><value>تغییر قابل اندازه‌گیری ندارد</value></data>
+  <data name="OutcomePerformance_Regressed" xml:space="preserve"><value>افت عملکرد</value></data>
+  <data name="OutcomePerformance_Inconclusive" xml:space="preserve"><value>غیرقطعی</value></data>
+  <data name="ButtonDeepScan" xml:space="preserve"><value>بررسی عمیق</value></data>
+  <data name="BenchmarkRunCompute" xml:space="preserve"><value>اجرای بنچمارک پردازش</value></data>
+  <data name="BenchmarkRunMemory" xml:space="preserve"><value>اجرای بنچمارک حافظه</value></data>
+  <data name="BenchmarkRunning" xml:space="preserve"><value>بنچمارک در حال اجراست…</value></data>
+  <data name="BenchmarkCanceled" xml:space="preserve"><value>بنچمارک لغو شد.</value></data>
+  <data name="BenchmarkFailed" xml:space="preserve"><value>دریافت یا ذخیرهٔ نتیجهٔ بنچمارک ممکن نشد.</value></data>
+  <data name="BenchmarkCompleted" xml:space="preserve"><value>بنچمارک تمام شد. میانه: {0} {1}.</value></data>
+  <data name="MonitorStart" xml:space="preserve"><value>شروع پایش پردازنده</value></data>
+  <data name="MonitorStop" xml:space="preserve"><value>توقف پایش پردازنده</value></data>
+  <data name="MonitorWaiting" xml:space="preserve"><value>در انتظار نمونهٔ پردازنده…</value></data>
+  <data name="MonitorCpu" xml:space="preserve"><value>آخرین نمونهٔ مصرف پردازنده: {0}٪</value></data>
+  <data name="MonitorUnavailable" xml:space="preserve"><value>پایش پردازنده در دسترس نیست.</value></data>
+  <data name="BenchmarkRunStorage" xml:space="preserve"><value>بنچمارک خواندن از حافظهٔ نهان</value></data>
+  <data name="BenchmarkRunRender" xml:space="preserve"><value>اجرای ترسیم WPF خارج از صفحه</value></data>
+  <data name="BenchmarkHistoryTitle" xml:space="preserve"><value>بنچمارک‌های اخیر</value></data>
+  <data name="BenchmarkUndoTitle" xml:space="preserve"><value>مقایسهٔ بنچمارک‌ها پس از بازگردانی</value></data>
+  <data name="BenchmarkHistoryLine" xml:space="preserve"><value>{0} · {1} · {2}</value></data>
+  <data name="BenchmarkUndoLine" xml:space="preserve"><value>پس از بازگردانی {0} · {1} · {2} ({3} در حالت فعال، {4} پس از بازگردانی)</value></data>
+  <data name="BenchmarkDomain_Compute" xml:space="preserve"><value>پردازش</value></data>
+  <data name="BenchmarkDomain_Memory" xml:space="preserve"><value>حافظه</value></data>
+  <data name="BenchmarkDomain_Storage" xml:space="preserve"><value>خواندن ذخیره‌سازی از حافظهٔ نهان</value></data>
+  <data name="BenchmarkDomain_Responsiveness" xml:space="preserve"><value>رندر تصویر بیت‌مپ WPF (صدک ۹۵)</value></data>
+  <data name="BenchmarkStatus_HighNoiseInconclusive" xml:space="preserve"><value>نامشخص به دلیل نوسان زیاد</value></data>
+  <data name="BenchmarkStatus_AbortedPower" xml:space="preserve"><value>توقف به دلیل وضعیت برق</value></data>
+  <data name="BenchmarkStatus_AbortedLowMemory" xml:space="preserve"><value>توقف به دلیل کمبود حافظه</value></data>
+  <data name="BenchmarkStatus_SkippedUnsupportedOrDamaged" xml:space="preserve"><value>در دسترس نیست</value></data>
+  <data name="BenchmarkStatus_ChecksumMismatch" xml:space="preserve"><value>بررسی صحت داده‌ها ناموفق بود</value></data>
+  <data name="BenchmarkStatus_Canceled" xml:space="preserve"><value>لغو شد</value></data>
+  <data name="BenchmarkStatus_AbortedSafety" xml:space="preserve"><value>توقف به دلیل محدودیت ایمنی</value></data>
+  <data name="DebloatAdvisoryHeading" xml:space="preserve"><value>پیشنهادهای برنامه‌ها</value></data>
+  <data name="DebloatAdvisoryIntro" xml:space="preserve"><value>بررسی فقط‌خواندنی برنامه‌ها. هیچ موردی به‌طور پیش‌فرض برای حذف انتخاب نشده است.</value></data>
+  <data name="DriverAdvisoryHeading" xml:space="preserve"><value>هشدارهای درایور</value></data>
+  <data name="NavLibrary" xml:space="preserve"><value>بهینه‌سازی‌ها</value></data>
+  <data name="NavApps" xml:space="preserve"><value>برنامه‌ها</value></data>
+  <data name="NavGaming" xml:space="preserve"><value>بازی‌ها</value></data>
+  <data name="NavDiagnostics" xml:space="preserve"><value>عیب‌یابی</value></data>
+  <data name="NavHistory" xml:space="preserve"><value>تاریخچه</value></data>
+  <data name="NavToggle" xml:space="preserve"><value>باز یا بسته کردن نوار پیمایش</value></data>
+  <data name="NavOverview" xml:space="preserve"><value>نمای کلی</value></data>
+  <data name="HomeSystemHeading" xml:space="preserve"><value>این سیستم</value></data>
+  <data name="SystemWindows" xml:space="preserve"><value>ویندوز</value></data>
+  <data name="SystemProcessor" xml:space="preserve"><value>پردازنده</value></data>
+  <data name="SystemMemory" xml:space="preserve"><value>حافظه</value></data>
+  <data name="SystemDrive" xml:space="preserve"><value>درایو سیستم، خالی از کل</value></data>
+  <data name="JourneyName" xml:space="preserve"><value>گام‌های بهینه‌سازی</value></data>
+  <data name="JourneyScan" xml:space="preserve"><value>بررسی</value></data>
+  <data name="JourneySelect" xml:space="preserve"><value>انتخاب</value></data>
+  <data name="JourneyOptimize" xml:space="preserve"><value>بهینه‌سازی</value></data>
+  <data name="JourneyResults" xml:space="preserve"><value>نتایج</value></data>
+  <data name="JourneyUndo" xml:space="preserve"><value>بازگردانی</value></data>
+  <data name="JourneyStepFormat" xml:space="preserve"><value>گام {0}: {1}</value></data>
+  <data name="JourneyCurrentFormat" xml:space="preserve"><value>گام {0}: {1}، گام فعلی</value></data>
+  <data name="HomeLevelHeading" xml:space="preserve"><value>سطح بهینه‌سازی</value></data>
+  <data name="Level_Conservative" xml:space="preserve"><value>محتاطانه</value></data>
+  <data name="Level_Balanced" xml:space="preserve"><value>متعادل</value></data>
+  <data name="Level_Aggressive" xml:space="preserve"><value>گسترده</value></data>
+  <data name="LevelHelp_Conservative" xml:space="preserve"><value>فقط تغییرات کم‌خطر و به‌آسانی برگشت‌پذیر را پیشنهاد می‌دهد.</value></data>
+  <data name="LevelHelp_Balanced" xml:space="preserve"><value>جایی که شواهدی از سودمندی هست، تغییرات بیشتری پیشنهاد می‌دهد.</value></data>
+  <data name="LevelHelp_Aggressive" xml:space="preserve"><value>گسترده‌ترین مجموعهٔ تغییرات را پیشنهاد می‌دهد. موارد محافظت‌شده و استثناها همچنان رعایت می‌شوند.</value></data>
+  <data name="HomePrioritiesHeading" xml:space="preserve"><value>اولویت‌ها</value></data>
+  <data name="Priority_Responsiveness" xml:space="preserve"><value>پاسخ‌گویی سریع</value></data>
+  <data name="Priority_Gaming" xml:space="preserve"><value>بازی</value></data>
+  <data name="Priority_Productivity" xml:space="preserve"><value>کار</value></data>
+  <data name="Priority_Battery" xml:space="preserve"><value>عمر باتری</value></data>
+  <data name="HomeChangesHeading" xml:space="preserve"><value>تغییرات ممکن</value></data>
+  <data name="HomeAddedHeading" xml:space="preserve"><value>افزوده‌شده توسط شما</value></data>
+  <data name="HomeStartupChange" xml:space="preserve"><value>اجرا هنگام شروع ← بدون اجرا هنگام شروع</value></data>
+  <data name="HomeNothingToChange" xml:space="preserve"><value>اکنون پیشنهادی نیست. همچنان می‌توانید تغییرات را جداگانه از بخش «بهینه‌سازی‌ها» انتخاب کنید.</value></data>
+  <data name="ButtonBrowseLibrary" xml:space="preserve"><value>دیدن همهٔ تغییرات</value></data>
+  <data name="ButtonDiscardPlan" xml:space="preserve"><value>بستن این پیش‌نمایش</value></data>
+  <data name="HomeOptimizeHelp" xml:space="preserve"><value>بهینه‌سازی ابتدا انتخاب شما را بررسی می‌کند. سپس ویندوز تأیید دقیق تغییرات را از شما می‌خواهد.</value></data>
+  <data name="LibraryCategory_Performance" xml:space="preserve"><value>عملکرد</value></data>
+  <data name="LibraryCategory_Gaming" xml:space="preserve"><value>بازی</value></data>
+  <data name="LibraryCategory_Privacy" xml:space="preserve"><value>حریم خصوصی</value></data>
+  <data name="LibraryCategory_Appearance" xml:space="preserve"><value>ظاهر</value></data>
+  <data name="LibraryCategory_Apps" xml:space="preserve"><value>برنامه‌ها</value></data>
+  <data name="LibraryCategory_Repair" xml:space="preserve"><value>تعمیر و پاک‌سازی</value></data>
+  <data name="LibraryCategory_Other" xml:space="preserve"><value>سایر</value></data>
+  <data name="LibrarySub_Startup" xml:space="preserve"><value>برنامه‌های استارتاپ</value></data>
+  <data name="LibrarySub_Services" xml:space="preserve"><value>سرویس‌های پس‌زمینه</value></data>
+  <data name="LibrarySub_Power" xml:space="preserve"><value>توان و خواب</value></data>
+  <data name="LibrarySub_Network" xml:space="preserve"><value>شبکه</value></data>
+  <data name="LibrarySub_Telemetry" xml:space="preserve"><value>داده‌ها و پیشنهادها</value></data>
+  <data name="LibrarySub_Effects" xml:space="preserve"><value>جلوه‌های بصری</value></data>
+  <data name="LibrarySub_Desktop" xml:space="preserve"><value>میزکار و ورودی</value></data>
+  <data name="LibrarySub_GameFeatures" xml:space="preserve"><value>قابلیت‌های بازی</value></data>
+  <data name="LibrarySub_Graphics" xml:space="preserve"><value>گرافیک</value></data>
+  <data name="LibrarySub_Removal" xml:space="preserve"><value>حذف برنامه‌ها</value></data>
+  <data name="LibrarySub_Cleanup" xml:space="preserve"><value>پاک‌سازی دیسک</value></data>
+  <data name="LibrarySub_Features" xml:space="preserve"><value>قابلیت‌های ویندوز</value></data>
+  <data name="LibrarySub_Other" xml:space="preserve"><value>سایر</value></data>
+  <data name="Scope_User" xml:space="preserve"><value>حساب شما</value></data>
+  <data name="Scope_Machine" xml:space="preserve"><value>کل سیستم</value></data>
+  <data name="Scope_WhereFound" xml:space="preserve"><value>هر جا که ثبت شده باشد</value></data>
+  <data name="Risk_Safe" xml:space="preserve"><value>کم‌خطر</value></data>
+  <data name="Risk_NeedsOk" xml:space="preserve"><value>نیازمند تأیید شما</value></data>
+  <data name="Risk_Permanent" xml:space="preserve"><value>کاملاً برگشت‌پذیر نیست</value></data>
+  <data name="FilterAllCategories" xml:space="preserve"><value>همهٔ دسته‌ها</value></data>
+  <data name="FilterAllScopes" xml:space="preserve"><value>همهٔ محدوده‌ها</value></data>
+  <data name="FilterAllRisks" xml:space="preserve"><value>همهٔ سطوح خطر</value></data>
+  <data name="FilterAllAvailability" xml:space="preserve"><value>همهٔ وضعیت‌ها</value></data>
+  <data name="Filter_CanApply" xml:space="preserve"><value>قابل اعمال در اینجا</value></data>
+  <data name="Filter_PreviewOnly" xml:space="preserve"><value>اینجا فقط پیش‌نمایش</value></data>
+  <data name="FilterCategoryName" xml:space="preserve"><value>دسته</value></data>
+  <data name="FilterScopeName" xml:space="preserve"><value>محدوده</value></data>
+  <data name="FilterRiskName" xml:space="preserve"><value>خطر</value></data>
+  <data name="FilterAvailabilityName" xml:space="preserve"><value>دسترس‌پذیری</value></data>
+  <data name="LibrarySearch" xml:space="preserve"><value>جست‌وجوی تغییرات</value></data>
+  <data name="LibraryCurrentLabel" xml:space="preserve"><value>اکنون:</value></data>
+  <data name="LibraryProposedLabel" xml:space="preserve"><value>پس از تغییر:</value></data>
+  <data name="LibraryCurrentNotRead" xml:space="preserve"><value>هنوز خوانده نشده</value></data>
+  <data name="LibraryCurrentUnknown" xml:space="preserve"><value>نامشخص</value></data>
+  <data name="LibraryStartupNotFound" xml:space="preserve"><value>در این سیستم یافت نشد</value></data>
+  <data name="LibraryChecking" xml:space="preserve"><value>در حال بررسی…</value></data>
+  <data name="LibraryCheckFailed" xml:space="preserve"><value>بررسی انجام نشد. موتور در دسترس نیست یا تأیید داده نشد. چیزی تغییر نکرد.</value></data>
+  <data name="ButtonCheckCurrent" xml:space="preserve"><value>بررسی مقدار فعلی</value></data>
+  <data name="CheckCurrentHelp" xml:space="preserve"><value>موتور Revifox را اجرا می‌کند، بنابراین ممکن است ویندوز تأیید مدیر بخواهد. چیزی تغییر نمی‌کند.</value></data>
+  <data name="StateOn" xml:space="preserve"><value>روشن</value></data>
+  <data name="StateOff" xml:space="preserve"><value>خاموش</value></data>
+  <data name="StateRemoved" xml:space="preserve"><value>حذف‌شده از حساب شما</value></data>
+  <data name="StateDeleted" xml:space="preserve"><value>فایل‌ها پاک می‌شوند</value></data>
+  <data name="StateMillisecondsFormat" xml:space="preserve"><value>{0:0} میلی‌ثانیه</value></data>
+  <data name="StateMinutesFormat" xml:space="preserve"><value>{0:0} دقیقه</value></data>
+  <data name="StatePercentFormat" xml:space="preserve"><value>{0:0}٪</value></data>
+  <data name="StateServiceFormat" xml:space="preserve"><value>نوع شروع: {0}</value></data>
+  <data name="ServiceStart_Automatic" xml:space="preserve"><value>خودکار</value></data>
+  <data name="ServiceStart_AutomaticDelayed" xml:space="preserve"><value>خودکار (با تأخیر)</value></data>
+  <data name="ServiceStart_Manual" xml:space="preserve"><value>دستی</value></data>
+  <data name="ServiceStart_Disabled" xml:space="preserve"><value>غیرفعال</value></data>
+  <data name="RestartNeeded" xml:space="preserve"><value>برای اعمال کامل، سیستم را ری‌استارت کنید.</value></data>
+  <data name="RestartNone" xml:space="preserve"><value>برای این تغییر نیازی به ری‌استارت ثبت نشده است.</value></data>
+  <data name="LibraryNoRequirements" xml:space="preserve"><value>پیش‌نیازی ندارد.</value></data>
+  <data name="LibraryPrerequisiteFormat" xml:space="preserve"><value>لازم است {0} نیز انتخاب شود.</value></data>
+  <data name="Dependency_PrintersInstalled" xml:space="preserve"><value>فقط وقتی چاپگری نصب نیست.</value></data>
+  <data name="Dependency_BluetoothAdapter" xml:space="preserve"><value>فقط وقتی آداپتور بلوتوث وجود ندارد.</value></data>
+  <data name="Dependency_SearchDependents" xml:space="preserve"><value>فقط وقتی چیزی به جست‌وجوی ویندوز وابسته نیست.</value></data>
+  <data name="Dependency_BatteryPresent" xml:space="preserve"><value>فقط در سیستم دارای باتری.</value></data>
+  <data name="LibraryPolicyNote" xml:space="preserve"><value>سیاست سازمان و وضعیت ویندوز هنگام پیش‌نمایش و اعمال دوباره بررسی می‌شوند.</value></data>
+  <data name="LibraryVersionsFormat" xml:space="preserve"><value>نسخه‌های ویندوز: {0}</value></data>
+  <data name="LibraryDiscoveredAvailability" xml:space="preserve"><value>برای این مورد هنگام پیش‌نمایش بررسی می‌شود.</value></data>
+  <data name="LibraryAnyStartupTitle" xml:space="preserve"><value>خاموش کردن یک برنامهٔ استارتاپ دیگر</value></data>
+  <data name="LibraryAnyStartupBody" xml:space="preserve"><value>هر برنامه‌ای را که همراه ویندوز اجرا می‌شود از فهرست استارتاپ انتخاب کنید.</value></data>
+  <data name="ButtonOpenStartupList" xml:space="preserve"><value>باز کردن فهرست استارتاپ</value></data>
+  <data name="ButtonClearSelection" xml:space="preserve"><value>پاک کردن</value></data>
+  <data name="ButtonContinueOnHome" xml:space="preserve"><value>ادامه در خانه</value></data>
+  <data name="LibraryContinueHelp" xml:space="preserve"><value>اینجا چیزی تغییر نمی‌کند. گزینه‌های شما در خانه فهرست می‌شوند و همان‌جا بهینه‌سازی می‌کنید.</value></data>
+  <data name="LibraryNoMatchTitle" xml:space="preserve"><value>تغییری پیدا نشد</value></data>
+  <data name="LibraryNoMatchBody" xml:space="preserve"><value>واژهٔ دیگری را امتحان کنید یا فیلتر‌ها را به «همه» برگردانید.</value></data>
+  <data name="LibraryUnavailableTitle" xml:space="preserve"><value>فهرست تغییرات خوانده نشد</value></data>
+  <data name="LibraryUnavailableBody" xml:space="preserve"><value>کاتالوگ موجود نیست یا از بررسی‌ها نگذشت؛ بنابراین هیچ تغییری پیشنهاد نمی‌شود.</value></data>
+  <data name="ButtonDetails" xml:space="preserve"><value>جزئیات</value></data>
+  <data name="TabInstalled" xml:space="preserve"><value>نصب‌شده</value></data>
+  <data name="TabFindApps" xml:space="preserve"><value>یافتن برنامه</value></data>
+  <data name="TabUpdates" xml:space="preserve"><value>به‌روزرسانی‌ها</value></data>
+  <data name="AppsSearch" xml:space="preserve"><value>جست‌وجو در برنامه‌های نصب‌شده</value></data>
+  <data name="AppsFilterName" xml:space="preserve"><value>نمایش</value></data>
+  <data name="AppsFilterAll" xml:space="preserve"><value>همهٔ برنامه‌ها</value></data>
+  <data name="AppsFilterAdvice" xml:space="preserve"><value>دارای توصیه</value></data>
+  <data name="AppsFilterProtected" xml:space="preserve"><value>محافظت‌شده</value></data>
+  <data name="ButtonRemovableInLibrary" xml:space="preserve"><value>گزینه‌ها و پیش‌نمایش حذف</value></data>
+  <data name="AppsIntro" xml:space="preserve"><value>از فهرست برنامه‌های این سیستم و برنامه‌های Store حساب شما خوانده شده است. برنامه‌هایی که فقط برای حساب‌های دیگر نصب شده‌اند خوانده نمی‌شوند. هیچ موردی برای حذف انتخاب نشده است.</value></data>
+  <data name="AppsReadFailed" xml:space="preserve"><value>فهرست برنامه‌های نصب‌شده خوانده نشد.</value></data>
+  <data name="AppsCountFormat" xml:space="preserve"><value>{0} برنامهٔ نصب‌شده</value></data>
+  <data name="AppsUnknownPublisher" xml:space="preserve"><value>ناشر نامشخص</value></data>
+  <data name="AppsKind_Win32Arp" xml:space="preserve"><value>برنامهٔ دسکتاپ</value></data>
+  <data name="AppsKind_Win32Msi" xml:space="preserve"><value>بستهٔ Windows Installer</value></data>
+  <data name="AppsKind_AppXMsix" xml:space="preserve"><value>برنامهٔ Store</value></data>
+  <data name="AppsKind_ProvisionedAppX" xml:space="preserve"><value>برنامهٔ Store</value></data>
+  <data name="AppsKind_WinGetMapped" xml:space="preserve"><value>شناخته‌شده در WinGet</value></data>
+  <data name="AppsScopeEveryone" xml:space="preserve"><value>برای همهٔ کاربران این سیستم</value></data>
+  <data name="AppsScopeYou" xml:space="preserve"><value>برای حساب شما</value></data>
+  <data name="AppsLinkStartup" xml:space="preserve"><value>همراه ویندوز اجرا می‌شود: {0}</value></data>
+  <data name="AppsLinkService" xml:space="preserve"><value>سرویس پس‌زمینه: {0}</value></data>
+  <data name="AppsLinkTask" xml:space="preserve"><value>وظیفهٔ زمان‌بندی‌شده: {0}</value></data>
+  <data name="AppsNoLinks" xml:space="preserve"><value>هیچ مورد شروع، سرویس یا وظیفه‌ای به این برنامه پیوند داده نشد.</value></data>
+  <data name="AppsProtected_Edge" xml:space="preserve"><value>محافظت‌شده: Revifox هرگز Microsoft Edge را حذف نمی‌کند.</value></data>
+  <data name="AppsProtected_SystemComponent" xml:space="preserve"><value>محافظت‌شده: بخشی از ویندوز است.</value></data>
+  <data name="AppsProtected_WindowsUpdate" xml:space="preserve"><value>محافظت‌شده: بخشی از به‌روزرسانی ویندوز است.</value></data>
+  <data name="AppsProtected_AppFramework" xml:space="preserve"><value>محافظت‌شده: برنامه‌های دیگر برای اجرا به آن نیاز دارند.</value></data>
+  <data name="AppsProtected_StoreOrPackageManager" xml:space="preserve"><value>محافظت‌شده: ویندوز برای نصب و به‌روزرسانی برنامه‌ها از آن استفاده می‌کند.</value></data>
+  <data name="AppsProtected_DriverOrHardwareUtility" xml:space="preserve"><value>محافظت‌شده: سخت‌افزار شما را راه می‌اندازد یا کنترل می‌کند.</value></data>
+  <data name="AppsProtected_SecurityOrServicing" xml:space="preserve"><value>محافظت‌شده: امنیت یا سرویس‌دهی ویندوز.</value></data>
+  <data name="AppsProtected_AccessibilityOrInput" xml:space="preserve"><value>محافظت‌شده: دسترس‌پذیری یا ورود متن.</value></data>
+  <data name="AppsRemovalProtected" xml:space="preserve"><value>Revifox حذف آن را پیشنهاد نمی‌دهد و انجام نمی‌دهد.</value></data>
+  <data name="AppsRemovalImplications" xml:space="preserve"><value>Revifox برنامه‌های دسکتاپ را حذف نمی‌کند. آن را از تنظیمات ویندوز، بخش برنامه‌ها حذف کنید. نصب دوباره به نصب‌کنندهٔ اصلی نیاز دارد و ممکن است تنظیمات یا داده‌ها برنگردند.</value></data>
+  <data name="FindIntro" xml:space="preserve"><value>منبع رسمی WinGet را جست‌وجو می‌کند. Revifox برنامه‌ای را نصب، به‌روزرسانی یا حذف نمی‌کند.</value></data>
+  <data name="FindPlaceholder" xml:space="preserve"><value>نام برنامه</value></data>
+  <data name="ButtonSearch" xml:space="preserve"><value>جست‌وجو</value></data>
+  <data name="FindSearching" xml:space="preserve"><value>در حال پرسیدن از WinGet…</value></data>
+  <data name="FindCancelled" xml:space="preserve"><value>جست‌وجو لغو شد.</value></data>
+  <data name="FindCountFormat" xml:space="preserve"><value>{0} نتیجه</value></data>
+  <data name="FindState_Ok" xml:space="preserve"><value>انجام شد.</value></data>
+  <data name="FindState_NotInstalled" xml:space="preserve"><value>WinGet در این سیستم در دسترس نیست.</value></data>
+  <data name="FindState_Offline" xml:space="preserve"><value>دسترسی به منبع WinGet ممکن نشد. اتصال را بررسی و دوباره تلاش کنید.</value></data>
+  <data name="FindState_AgreementRequired" xml:space="preserve"><value>ابتدا باید توافق‌نامهٔ منبع WinGet را بپذیرید. یک بار «winget search» را در ترمینال اجرا کنید.</value></data>
+  <data name="FindState_SourceUnverified" xml:space="preserve"><value>منبع WinGet تأیید نشد؛ بنابراین نتیجه‌ای نشان داده نمی‌شود.</value></data>
+  <data name="FindState_Ambiguous" xml:space="preserve"><value>WinGet برای این بسته بیش از یک مورد برگرداند.</value></data>
+  <data name="FindState_Failed" xml:space="preserve"><value>WinGet پاسخی نداد.</value></data>
+  <data name="FindState_PackageNotFound" xml:space="preserve"><value>برنامه‌ای پیدا نشد.</value></data>
+  <data name="FindSummaryFormat" xml:space="preserve"><value>{0}، نسخهٔ {1}، منبع {2}</value></data>
+  <data name="FindPackage_Unknown" xml:space="preserve"><value>وضعیت نصب نامشخص</value></data>
+  <data name="FindPackage_NotInstalled" xml:space="preserve"><value>نصب نشده</value></data>
+  <data name="FindPackage_InstalledCurrent" xml:space="preserve"><value>نصب و به‌روز</value></data>
+  <data name="FindPackage_UpdateAvailable" xml:space="preserve"><value>نصب‌شده، به‌روزرسانی موجود است</value></data>
+  <data name="FindPublisherFormat" xml:space="preserve"><value>ناشر: {0}</value></data>
+  <data name="FindScope_Unknown" xml:space="preserve"><value>محدودهٔ نصب اعلام نشده</value></data>
+  <data name="FindScope_User" xml:space="preserve"><value>برای حساب شما نصب می‌شود</value></data>
+  <data name="FindScope_Machine" xml:space="preserve"><value>برای همهٔ کاربران نصب می‌شود</value></data>
+  <data name="FindSourceVerified" xml:space="preserve"><value>از منبع رسمی تأییدشده</value></data>
+  <data name="FindSourceUnverified" xml:space="preserve"><value>منبع تأیید نشده است</value></data>
+  <data name="UpdatesNoInstall" xml:space="preserve"><value>Revifox هنوز نمی‌تواند به‌روزرسانی نصب کند. از WinGet یا به‌روزرسان خود برنامه استفاده کنید.</value></data>
+  <data name="AppsAdvice_Keep" xml:space="preserve"><value>نگه دارید. هیچ اندازه‌گیری‌ای مشکلی از آن نشان نمی‌دهد.</value></data>
+  <data name="AppsAdvice_KeepStartup" xml:space="preserve"><value>نگه دارید. همراه ویندوز اجرا می‌شود؛ اگر می‌خواهید هنگام ورود برنامهٔ کمتری اجرا شود، ابتدا همین را خاموش کنید.</value></data>
+  <data name="AppsAdvice_KeepBackground" xml:space="preserve"><value>نگه دارید. در پس‌زمینه اجرا می‌شود؛ هیچ اندازه‌گیری‌ای هزینهٔ زیادی از آن نشان نمی‌دهد.</value></data>
+  <data name="AppsAdvice_DisableStartup" xml:space="preserve"><value>اجرای آن هنگام شروع در آخرین اندازه‌گیری {0:0.#} ثانیه زمان برد. پیش از فکر کردن به حذف، همین را خاموش کنید.</value></data>
+  <data name="ReadingNow" xml:space="preserve"><value>در حال خواندن…</value></data>
+  <data name="ReadFailed" xml:space="preserve"><value>خوانده نشد.</value></data>
+  <data name="ButtonReadAgain" xml:space="preserve"><value>خواندن دوباره</value></data>
+  <data name="TabGamingSession" xml:space="preserve"><value>نشست فعلی</value></data>
+  <data name="TabGamingGlobal" xml:space="preserve"><value>تنظیمات همگانی</value></data>
+  <data name="TabGamingProfiles" xml:space="preserve"><value>نمایه‌های هر بازی</value></data>
+  <data name="TabGamingBenchmarks" xml:space="preserve"><value>ثبت فریم</value></data>
+  <data name="TabHardware" xml:space="preserve"><value>سخت‌افزار</value></data>
+  <data name="TabBenchmarks" xml:space="preserve"><value>بنچمارک</value></data>
+  <data name="HardwarePc" xml:space="preserve"><value>این سیستم</value></data>
+  <data name="HardwareGraphics" xml:space="preserve"><value>گرافیک</value></data>
+  <data name="HardwareStorage" xml:space="preserve"><value>ذخیره‌سازی</value></data>
+  <data name="HardwareNetwork" xml:space="preserve"><value>شبکه</value></data>
+  <data name="HardwareFirmware" xml:space="preserve"><value>برد اصلی و میان‌افزار</value></data>
+  <data name="HardwarePower" xml:space="preserve"><value>برق</value></data>
+  <data name="HardwareNotRead" xml:space="preserve"><value>در این سیستم خوانده نشد.</value></data>
+  <data name="HardwareReadAtFormat" xml:space="preserve"><value>خوانده‌شده در {0}. فقط خواندنی؛ چیزی تغییر نمی‌کند.</value></data>
+  <data name="SourceFormat" xml:space="preserve"><value>منبع: {0}</value></data>
+  <data name="ButtonDriverAdvice" xml:space="preserve"><value>یافته‌ها و راهنمای درایور</value></data>
+  <data name="DriveHealthy" xml:space="preserve"><value>سالم گزارش می‌دهد</value></data>
+  <data name="DriveUnhealthy" xml:space="preserve"><value>مشکلی گزارش می‌دهد</value></data>
+  <data name="DriveHealthUnknown" xml:space="preserve"><value>سلامت گزارش نشده</value></data>
+  <data name="NetworkLineFormat" xml:space="preserve"><value>{0} مگابیت بر ثانیه، {1} سرور DNS</value></data>
+  <data name="GpuRole_Unknown" xml:space="preserve"><value>نوع نامشخص</value></data>
+  <data name="GpuRole_Integrated" xml:space="preserve"><value>مجتمع</value></data>
+  <data name="GpuRole_Dedicated" xml:space="preserve"><value>مجزا</value></data>
+  <data name="GpuRole_SoftwareOrRemote" xml:space="preserve"><value>نرم‌افزاری یا راه دور</value></data>
+  <data name="GpuMemoryFormat" xml:space="preserve"><value>{0} گیگابایت حافظهٔ تصویر</value></data>
+  <data name="GpuDriverFormat" xml:space="preserve"><value>درایور {0}</value></data>
+  <data name="PowerMains" xml:space="preserve"><value>به برق وصل است.</value></data>
+  <data name="PowerBattery" xml:space="preserve"><value>روی باتری کار می‌کند.</value></data>
+  <data name="PowerUnknown" xml:space="preserve"><value>منبع برق نامشخص است.</value></data>
+  <data name="GpuAdviceUnknown" xml:space="preserve"><value>سخت‌افزار گرافیک خوانده نشد؛ بنابراین توصیه‌ای وجود ندارد.</value></data>
+  <data name="GpuAdviceSingle" xml:space="preserve"><value>این سیستم میان دو تراشهٔ گرافیک جابه‌جا نمی‌شود؛ بنابراین انتخاب برای هر بازی لازم نیست.</value></data>
+  <data name="GpuAdviceBattery" xml:space="preserve"><value>دو تراشهٔ گرافیک. روی باتری، اجبار به تراشهٔ مجزا توصیه نمی‌شود.</value></data>
+  <data name="GpuAdviceHybrid" xml:space="preserve"><value>دو تراشهٔ گرافیک. می‌توان از بازی خواست تراشهٔ مجزا را به کار ببرد؛ این به‌تنهایی سریع‌تر شدن را ثابت نمی‌کند.</value></data>
+  <data name="SessionHeading" xml:space="preserve"><value>بازی در حال اجرا</value></data>
+  <data name="SessionNoDetection" xml:space="preserve"><value>Revifox هنوز بازی‌های در حال اجرا را تشخیص نمی‌دهد؛ بنابراین چیزی دربارهٔ نشست فعلی نشان داده نمی‌شود.</value></data>
+  <data name="Capture_BlockedPendingProductionGate" xml:space="preserve"><value>ثبت فریم در این نسخه خاموش است تا زمانی که روی سخت‌افزار واقعی اعتبارسنجی شود.</value></data>
+  <data name="GlobalIntro" xml:space="preserve"><value>این‌ها روی همهٔ بازی‌ها اثر دارند. آن‌ها را در بخش «بهینه‌سازی‌ها» انتخاب و از خانه با همان تأیید و بازگردانی همیشگی اعمال کنید.</value></data>
+  <data name="ButtonGamingInLibrary" xml:space="preserve"><value>انتخاب تغییرات بازی در بخش «بهینه‌سازی‌ها»</value></data>
+  <data name="GlobalRulesHeading" xml:space="preserve"><value>اگر قاعده‌ها با هم تداخل داشته باشند</value></data>
+  <data name="GlobalRules" xml:space="preserve"><value>ضبط یا پخش زنده، قابلیت ضبط را روشن نگه می‌دارد. روی باتری، عمر باتری بر تراشهٔ سریع مقدم است. کنار گذاشتن یک بازی بر هر تنظیم دیگر آن مقدم است. به تنظیمات دسترس‌پذیری هرگز دست زده نمی‌شود.</value></data>
+  <data name="NeverHeading" xml:space="preserve"><value>کارهایی که Revifox هرگز برای بازی‌ها نمی‌کند</value></data>
+  <data name="Never_force_realtime_or_high_process_priority" xml:space="preserve"><value>اولویت پردازشی بازی را به‌زور روی Realtime یا High گذاشتن</value></data>
+  <data name="Never_force_global_timer_resolution" xml:space="preserve"><value>دقت زمان‌سنج کل سیستم را به‌زور تغییر دادن</value></data>
+  <data name="Never_disable_cpu_core_parking_globally" xml:space="preserve"><value>خاموش کردن پارک هسته‌های پردازنده (core parking) برای کل سیستم</value></data>
+  <data name="Never_disable_defender_or_security_for_gaming" xml:space="preserve"><value>خاموش کردن Defender یا سایر ابزارهای امنیتی برای بازی</value></data>
+  <data name="Never_modify_game_files_or_anti_cheat" xml:space="preserve"><value>دست بردن در فایل‌های بازی یا نرم‌افزار ضدتقلب</value></data>
+  <data name="Never_undocumented_gaming_registry_hacks" xml:space="preserve"><value>اعمال ترفندهای مستندنشدهٔ رجیستری</value></data>
+  <data name="ProfilesGpuUnavailable" xml:space="preserve"><value>انتخاب تراشهٔ گرافیک برای یک بازی هنوز در Revifox در دسترس نیست. در ویندوز از تنظیمات، سیستم، نمایشگر، گرافیک استفاده کنید.</value></data>
+  <data name="NoGamesTitle" xml:space="preserve"><value>بازی‌ای فهرست نشده</value></data>
+  <data name="NoGamesBody" xml:space="preserve"><value>Revifox هنوز فهرست بازی نگه نمی‌دارد.</value></data>
+  <data name="PlanCaptureOff" xml:space="preserve"><value>ضبط پس‌زمینه: خاموش می‌شد</value></data>
+  <data name="PlanCaptureKeep" xml:space="preserve"><value>ضبط پس‌زمینه: دست‌نخورده می‌ماند</value></data>
+  <data name="PlanGpu_None" xml:space="preserve"><value>تراشهٔ گرافیک: به ویندوز واگذار می‌شود</value></data>
+  <data name="PlanGpu_SystemDefault" xml:space="preserve"><value>تراشهٔ گرافیک: پیش‌فرض ویندوز</value></data>
+  <data name="PlanGpu_PowerSaving" xml:space="preserve"><value>تراشهٔ گرافیک: حالت کم‌مصرف درخواست می‌شد</value></data>
+  <data name="PlanGpu_HighPerformance" xml:space="preserve"><value>تراشهٔ گرافیک: عملکرد بالا درخواست می‌شد</value></data>
+  <data name="Bottleneck_UnknownOrInsufficientEvidence" xml:space="preserve"><value>عامل محدودکننده: نامشخص، شواهد کافی نیست</value></data>
+  <data name="Bottleneck_CpuBound" xml:space="preserve"><value>عامل محدودکننده: پردازنده</value></data>
+  <data name="Bottleneck_GpuBound" xml:space="preserve"><value>عامل محدودکننده: گرافیک</value></data>
+  <data name="Bottleneck_Balanced" xml:space="preserve"><value>عامل محدودکننده: متوازن</value></data>
+  <data name="Bottleneck_MemoryOrThermalConstrained" xml:space="preserve"><value>عامل محدودکننده: حافظه یا گرما</value></data>
+  <data name="NoCapturesTitle" xml:space="preserve"><value>ثبت فریمی وجود ندارد</value></data>
+  <data name="NoCapturesBody" xml:space="preserve"><value>وقتی ثبت فریم در دسترس باشد، میانگین FPS، مقدار 1% low، زمان فریم‌ها و مقایسهٔ قبل و بعد اینجا نمایش داده می‌شود. چیزی تخمین زده نمی‌شود.</value></data>
+  <data name="CaptureBefore" xml:space="preserve"><value>پیش از تغییر</value></data>
+  <data name="CaptureAfter" xml:space="preserve"><value>پس از تغییر</value></data>
+  <data name="CaptureShort" xml:space="preserve"><value>اجرایی که خیلی کوتاه بود</value></data>
+  <data name="CaptureDurationFormat" xml:space="preserve"><value>{0} ثانیه ثبت شد</value></data>
+  <data name="CaptureQuality_Valid" xml:space="preserve"><value>ثبت قابل استفاده</value></data>
+  <data name="CaptureQuality_InconclusiveTraceLoss" xml:space="preserve"><value>بی‌نتیجه: رویدادهای زیادی از دست رفت</value></data>
+  <data name="CaptureQuality_InconclusiveShortCapture" xml:space="preserve"><value>بی‌نتیجه: اجرا خیلی کوتاه بود</value></data>
+  <data name="CaptureQuality_InconclusiveMixedStream" xml:space="preserve"><value>بی‌نتیجه: بیش از یک پردازش یا پنجره آمیخته شده بود</value></data>
+  <data name="CaptureQuality_InconclusiveInsufficientFrames" xml:space="preserve"><value>بی‌نتیجه: فریم کافی نبود</value></data>
+  <data name="SeriesPresented" xml:space="preserve"><value>ارائه‌شده</value></data>
+  <data name="SeriesDisplayed" xml:space="preserve"><value>نمایش‌داده‌شده</value></data>
+  <data name="SeriesFpsFormat" xml:space="preserve"><value>{0}: میانگین FPS برابر {1}، 1% low برابر {2}</value></data>
+  <data name="SeriesPercentilesFormat" xml:space="preserve"><value>زمان فریم: میانه {0}، صدک ۹۵ برابر {1}، صدک ۹۹ برابر {2} میلی‌ثانیه</value></data>
+  <data name="SeriesFramesFormat" xml:space="preserve"><value>{0} فریم، {1} از دست رفته، {2} تولیدی</value></data>
+  <data name="GraphScaleFormat" xml:space="preserve"><value>زمان فریم، ۰ تا {0} میلی‌ثانیه (پایین به بالا)؛ زمان از چپ به راست</value></data>
+  <data name="BenchmarksIntro" xml:space="preserve"><value>اندازه‌گیری‌های کوتاه محلی. هر کدام فقط با شروع شما اجرا می‌شود، قابل لغو است و در تاریخچه می‌ماند. نتیجه‌ها را فقط در همان سیستم و شرایط یکسان مقایسه کنید.</value></data>
+  <data name="BenchmarksSampleOnly" xml:space="preserve"><value>بنچمارک‌ها سیستم واقعی را اندازه می‌گیرند؛ برای همین روی دادهٔ نمونه اجرا نمی‌شوند.</value></data>
+  <data name="BenchmarkDetailFormat" xml:space="preserve"><value>{0} اجرا، صدک ۹۵ برابر {1} {2}، پراکندگی {3}٪</value></data>
+  <data name="ButtonBenchmarkHistory" xml:space="preserve"><value>تاریخچهٔ بنچمارک‌ها</value></data>
+  <data name="ButtonRunBenchmarks" xml:space="preserve"><value>اجرای بنچمارک‌ها</value></data>
+  <data name="LibraryProtect" xml:space="preserve"><value>محافظت: هرگز پیشنهاد یا تغییر داده نشود</value></data>
+  <data name="ProtectedHeading" xml:space="preserve"><value>تغییرات محافظت‌شده</value></data>
+  <data name="ProtectedHelp" xml:space="preserve"><value>Revifox این موارد را پیشنهاد نمی‌دهد و هنگام زدن «بهینه‌سازی» در نظر نمی‌گیرد. از جزئیات هر تغییر در بخش «بهینه‌سازی‌ها» آن را محافظت کنید.</value></data>
+  <data name="ProtectedNone" xml:space="preserve"><value>چیزی محافظت نشده است.</value></data>
+  <data name="ButtonUnprotect" xml:space="preserve"><value>برداشتن محافظت</value></data>
+  <data name="IntentHeading" xml:space="preserve"><value>پیشنهادها</value></data>
+  <data name="IntentSummaryFormat" xml:space="preserve"><value>سطح: {0}. اولویت‌ها: {1}.</value></data>
+  <data name="IntentNoPriorities" xml:space="preserve"><value>هیچ‌کدام</value></data>
+  <data name="ButtonChangeOnHome" xml:space="preserve"><value>تغییر در خانه</value></data>
+  <data name="MonitoringHeading" xml:space="preserve"><value>پایش</value></data>
+  <data name="MonitoringHelp" xml:space="preserve"><value>پایش زنده تا وقتی خودتان شروعش نکنید خاموش است. هنگام کوچک شدن پنجره یا اجرای بنچمارک مکث می‌کند و با بستن Revifox متوقف می‌شود.</value></data>
+  <data name="ButtonOpenLive" xml:space="preserve"><value>باز کردن بررسی زنده</value></data>
+  <data name="TrustHeading" xml:space="preserve"><value>اعتماد و راستی‌آزمایی</value></data>
+  <data name="TrustCatalog" xml:space="preserve"><value>فهرست تغییرات</value></data>
+  <data name="TrustProduction" xml:space="preserve"><value>اعتماد امضای انتشار</value></data>
+  <data name="TrustUpdates" xml:space="preserve"><value>بررسی به‌روزرسانی</value></data>
+  <data name="TrustState_NotVerifiedHere" xml:space="preserve"><value>در این پنجره راستی‌آزمایی نشده</value></data>
+  <data name="TrustState_Blocked" xml:space="preserve"><value>مسدود</value></data>
+  <data name="TrustState_Unavailable" xml:space="preserve"><value>در دسترس نیست</value></data>
+  <data name="TrustState_Configured" xml:space="preserve"><value>راه‌اندازی شده</value></data>
+  <data name="TrustCatalogIncluded" xml:space="preserve"><value>همراه برنامه است. موتور پیش از هر تغییر آن را بررسی می‌کند.</value></data>
+  <data name="TrustCatalogMissing" xml:space="preserve"><value>فهرست تغییرات کنار برنامه پیدا نشد.</value></data>
+  <data name="TrustProductionBlocked" xml:space="preserve"><value>در این نسخه فعال نشده است.</value></data>
+  <data name="TrustUpdatesConfigured" xml:space="preserve"><value>نصب‌کنندهٔ دریافت‌شده پیش از اجرا باید با چک‌سام انتشار و امضای ناشر موردانتظار بخواند.</value></data>
+  <data name="TrustUpdatesNotConfigured" xml:space="preserve"><value>در این نسخه منبع به‌روزرسانی تنظیم نشده است.</value></data>
+  <data name="LibraryProtectedTag" xml:space="preserve"><value>محافظت‌شده</value></data>
+  <data name="ListSeparator" xml:space="preserve"><value>، </value></data>
+  <data name="UpdatesDiagnosisOnly" xml:space="preserve"><value>این نسخهٔ فقط‌اسکن نمی‌تواند خودش را به‌روز کند یا نصب‌کننده اجرا کند. برای دریافت به‌روزرسانی، نسخهٔ کامل را نصب کنید.</value></data>
+  <data name="UpdatesSampleData" xml:space="preserve"><value>در حالت داده‌های نمونه، بررسی آپدیت، دانلود و نصب غیرفعال است.</value></data>
+  <data name="LinksSampleData" xml:space="preserve"><value>در حالت داده‌های نمونه، لینک‌ها باز نمی‌شوند. آدرس‌ها در پایین نوشته شده‌اند.</value></data>
+  <data name="PlanSuperseded" xml:space="preserve"><value>هنگام بررسی، انتخاب‌ها یا موارد محافظت‌شده تغییر کرد و پیش‌نمایش کنار گذاشته شد. چیزی تغییر نکرده است. دوباره «بهینه‌سازی» را بزنید.</value></data>
+  <data name="ApplySuperseded" xml:space="preserve"><value>انتخاب‌ها یا موارد محافظت‌شده تغییر کرد؛ درخواستی ارسال نشد و چیزی تغییر نکرد. دوباره «بهینه‌سازی» را بزنید.</value></data>
+  <data name="ApplyStopped" xml:space="preserve"><value>پیش از ارسال درخواست متوقف شد. چیزی تغییر نکرد.</value></data>
+  <data name="ApplyUnknown" xml:space="preserve"><value>موتور برنامه دیگر پاسخ نداد و معلوم نیست این مرحله اعمال شده یا نه. پیش از تلاش دوباره، تاریخچه را بررسی کنید.</value></data>
+  <data name="ApplySomeDoneFormat" xml:space="preserve"><value>{0} تغییر از {1} تغییر اعمال شد و در تاریخچه ثبت شده است.</value></data>
+  <data name="ApplyRest_Denied" xml:space="preserve"><value>مرحلهٔ بعد تأیید نشد، بنابراین بقیه اعمال نشدند. این موارد هنوز انتخاب شده‌اند.</value></data>
+  <data name="ApplyRest_PreviewChanged" xml:space="preserve"><value>طرح تغییر موارد باقی‌مانده عوض شده است و اعمال نشدند. پیش‌نمایش جدید را ببینید و دوباره تیک بزنید.</value></data>
+  <data name="ApplyRest_Recovery" xml:space="preserve"><value>بقیه اعمال نشدند: ابتدا باید موارد بازیابی یا تداخلِ قبلی را در تاریخچه بررسی کنید.</value></data>
+  <data name="ApplyRest_NotLive" xml:space="preserve"><value>بقیه اعمال نشدند: موتور برنامه اکنون در حالت پیش‌نمایش است.</value></data>
+  <data name="ApplyRest_Unknown" xml:space="preserve"><value>سپس موتور برنامه دیگر پاسخ نداد و نتیجهٔ مرحلهٔ بعد معلوم نیست. پیش از تلاش دوباره، تاریخچه را بررسی کنید.</value></data>
+  <data name="ApplyRest_Changed" xml:space="preserve"><value>انتخاب‌ها یا موارد محافظت‌شده تغییر کرد، بنابراین بقیه اعمال نشدند.</value></data>
+  <data name="ApplyRest_Requested" xml:space="preserve"><value>پیش از بقیه متوقف کردید. آن‌ها تغییر نکرده‌اند و هنوز انتخاب شده‌اند.</value></data>
+  <data name="ApplyRest_Partial" xml:space="preserve"><value>بعضی از موارد دیگر اعمال نشدند؛ وضعیت هر کدام در پایین آمده است.</value></data>
+  <data name="Outcome_Done" xml:space="preserve"><value>انجام شد:</value></data>
+  <data name="Outcome_Satisfied" xml:space="preserve"><value>از قبل همین‌طور بود:</value></data>
+  <data name="Outcome_NotMade" xml:space="preserve"><value>انجام نشد:</value></data>
+  <data name="Outcome_Partial" xml:space="preserve"><value>بخشی انجام شد:</value></data>
+  <data name="ApplySatisfied" xml:space="preserve"><value>نیازی به تغییر نبود: این تنظیم‌ها از قبل روی کامپیوتر شما همین‌طور بودند.</value></data>
+  <data name="Outcome_NotStarted" xml:space="preserve"><value>شروع نشد:</value></data>
+  <data name="Outcome_Declined" xml:space="preserve"><value>تأیید نشد:</value></data>
+  <data name="Outcome_Changed" xml:space="preserve"><value>طرح تغییر کرد:</value></data>
+  <data name="Outcome_Unknown" xml:space="preserve"><value>نتیجه نامعلوم:</value></data>
+  <data name="PlanWasFormat" xml:space="preserve"><value>پیش‌نمایش قبلی: {0}</value></data>
+  <data name="ButtonStopRemaining" xml:space="preserve"><value>توقف پس از این مرحله</value></data>
+  <data name="GpuPreference_SystemDefault" xml:space="preserve"><value>انتخاب خودکار ویندوز</value></data>
+  <data name="GpuPreference_PowerSaving" xml:space="preserve"><value>کارت گرافیک کم‌مصرف</value></data>
+  <data name="GpuPreference_HighPerformance" xml:space="preserve"><value>کارت گرافیک پرقدرت</value></data>
+  <data name="DnsAutomatic" xml:space="preserve"><value>خودکار (DHCP)</value></data>
+  <data name="AppsScopeYouAndNew" xml:space="preserve"><value>برای حساب شما؛ طبق سوابق ویندوز برای حساب‌های جدید هم اضافه می‌شود (تأییدنشده)</value></data>
+  <data name="AppsScopeNewAccounts" xml:space="preserve"><value>طبق سوابق ویندوز برای حساب‌های جدید اضافه می‌شود (تأییدنشده)؛ برای حساب شما نصب نیست</value></data>
+  <data name="AppsScopeUnknown" xml:space="preserve"><value>طبق سوابق ویندوز برای حساب‌های جدید اضافه می‌شود (تأییدنشده)؛ معلوم نیست برای حساب شما نصب است یا نه</value></data>
+  <data name="AppsRemovalStore" xml:space="preserve"><value>Revifox آن را از این صفحه حذف نمی‌کند. می‌توانید از تنظیمات ویندوز، بخش Apps، آن را برای حساب خودتان حذف کنید. نصب دوباره معمولاً به Microsoft Store نیاز دارد و ممکن است داده‌هایش از بین برود.</value></data>
+  <data name="AppsStoreDenied" xml:space="preserve"><value>ویندوز اجازهٔ خواندن برنامه‌های Store حساب شما را نداد؛ برای همین این‌جا دیده نمی‌شوند.</value></data>
+  <data name="AppsStoreUnknown" xml:space="preserve"><value>برنامه‌های Store حساب شما خوانده نشد؛ ممکن است این فهرست کامل نباشد.</value></data>
+  <data name="AppsProvisionedDenied" xml:space="preserve"><value>ویندوز اجازهٔ خواندن فهرست برنامه‌هایی را که به حساب‌های جدید اضافه می‌کند نداد.</value></data>
+  <data name="AppsProvisionedUnknown" xml:space="preserve"><value>معلوم نیست ویندوز کدام برنامه‌ها را به حساب‌های جدید اضافه می‌کند.</value></data>
+  <data name="ReportLabelsNote" xml:space="preserve"><value>مقدارهای اندازه‌گیری‌شده، تخمینی و شمارشی برچسب دارند.</value></data>
+  <data name="EngineDetailFormat" xml:space="preserve">
+    <value>جزئیات فنی: {0}</value>
+  </data>
+  <data name="StartupBlock_Eligible" xml:space="preserve">
+    <value>می‌توانید خودتان انتخابش کنید و بعداً دقیقاً به حالت قبل برگردانید. جزئیات فنی: {0}</value>
+  </data>
+  <data name="StartupBlock_AlreadyDesired" xml:space="preserve">
+    <value>از قبل در حالت موردنظر است. جزئیات فنی: {0}</value>
+  </data>
+  <data name="StartupBlock_BlockedByPolicy" xml:space="preserve">
+    <value>مسدود است: سیاست سازمان یا مدیریت این سیستم اجازهٔ تغییر نمی‌دهد. جزئیات فنی: {0}</value>
+  </data>
+  <data name="StartupBlock_BlockedByProtection" xml:space="preserve">
+    <value>محافظت‌شده است و تغییر داده نمی‌شود. جزئیات فنی: {0}</value>
+  </data>
+  <data name="StartupBlock_BlockedByCompatibility" xml:space="preserve">
+    <value>مسدود است: برای این نسخهٔ ویندوز یا این سیستم تأیید نشده است. جزئیات فنی: {0}</value>
+  </data>
+  <data name="StartupBlock_BlockedBySafetyUnknown" xml:space="preserve">
+    <value>مسدود است: ایمن بودن این تغییر تأیید نشد. جزئیات فنی: {0}</value>
+  </data>
+  <data name="StartupBlock_BlockedByConflict" xml:space="preserve">
+    <value>مسدود است: با یک وابستگی یا مورد دیگر تداخل دارد. جزئیات فنی: {0}</value>
+  </data>
+  <data name="StartupBlock_Unsupported" xml:space="preserve">
+    <value>برای این مورد پشتیبانی نمی‌شود. جزئیات فنی: {0}</value>
+  </data>
+  <data name="BytesFormat_B" xml:space="preserve">
+    <value>{0} بایت</value>
+  </data>
+  <data name="BytesFormat_KB" xml:space="preserve">
+    <value>{0} کیلوبایت</value>
+  </data>
+  <data name="BytesFormat_MB" xml:space="preserve">
+    <value>{0} مگابایت</value>
+  </data>
+  <data name="BytesFormat_GB" xml:space="preserve">
+    <value>{0} گیگابایت</value>
+  </data>
+  <data name="EngineOtherVersion" xml:space="preserve"><value>نسخهٔ Revifox و موتور آن یکی نیست، پس چیزی ارسال نشد. Revifox را دوباره نصب کنید تا هر دو هم‌نسخه شوند.</value></data>
+  <data name="EngineCatalogRejected" xml:space="preserve"><value>فهرست تغییرات ذخیره‌شده روی این کامپیوتر در بررسی رد شد، پس هیچ چیزی را نمی‌شود تغییر داد. معمولاً بعد از Revifox 1.0.x این‌طور می‌شود. Revifox را ببندید، پوشهٔ C:\ProgramData\Revifox\engine\catalog را با دسترسی مدیر حذف کنید و Revifox را دوباره باز کنید. فقط همین پوشه را حذف کنید: بقیهٔ داده‌های Revifox سابقه و راه بازگرداندن تغییرات را نگه می‌دارند.</value></data>
+  <data name="ButtonUndoRun" xml:space="preserve"><value>بازگردانی این نوبت</value></data>
+  <data name="UndoRunHeading" xml:space="preserve"><value>بازگردانی یک نوبت بهینه‌سازی</value></data>
+  <data name="UndoRunHelp" xml:space="preserve"><value>فقط چیزهایی را برمی‌گرداند که همان یک بار بهینه‌سازی تغییر داده است. تغییرهای بعدی، مقدارهایی که بیرون از Revifox عوض شده‌اند و حذف‌ها دست‌نخورده می‌مانند و فهرست می‌شوند.</value></data>
+  <data name="UndoRunConfirmCheck" xml:space="preserve"><value>فهرست بالا را بررسی کردم و می‌خواهم تغییرهای این نوبت را برگردانم</value></data>
+  <data name="ButtonUndoRunConfirm" xml:space="preserve"><value>تأیید بازگردانی</value></data>
+  <data name="UndoRunRemainingFormat" xml:space="preserve"><value>{0} مورد دیگر اینجا فهرست نشده است. برای ادامه، همین نوبت را دوباره پیش‌نمایش کنید.</value></data>
+  <data name="RunGroup_Restore" xml:space="preserve"><value>برگردانده می‌شود</value></data>
+  <data name="RunGroup_Partly" xml:space="preserve"><value>تا حدی برگردانده می‌شود</value></data>
+  <data name="RunGroup_Clean" xml:space="preserve"><value>همین حالا مثل قبل است</value></data>
+  <data name="RunGroup_Outside" xml:space="preserve"><value>بیرون از Revifox تغییر کرده؛ دست نمی‌خورد</value></data>
+  <data name="RunGroup_Held" xml:space="preserve"><value>نگه داشته شد؛ دست نمی‌خورد</value></data>
+  <data name="RunGroup_OtherAccount" xml:space="preserve"><value>مربوط به حساب دیگری است</value></data>
+  <data name="RunGroup_NeverMade" xml:space="preserve"><value>اصلاً تغییر نکرده بود</value></data>
+  <data name="ChangesListShortenedFormat" xml:space="preserve"><value>{0} مورد از {1} مورد نمایش داده شده است. تغییرهایی که تصمیم می‌خواهند یا هنوز قابل بازگردانی هستند بر موارد دیگر اولویت دارند و «بازگردانی همهٔ تغییرات» تغییرهای قابل بازگردانیِ نمایش‌داده‌نشده را هم در بر می‌گیرد.</value></data>
+  <data name="ScanEyebrow" xml:space="preserve"><value>هوش سیستم Revifox</value></data>
+  <data name="ScanReadyTitle" xml:space="preserve"><value>سیستم آمادهٔ بررسی است</value></data>
+  <data name="ScanReadyBody" xml:space="preserve"><value>پیش از هر تغییری، وضعیت سیستم‌تان را بشناسید.</value></data>
+  <data name="ScanRunningTitle" xml:space="preserve"><value>در حال بررسی سیستم…</value></data>
+  <data name="ScanCompleteTitle" xml:space="preserve"><value>بررسی کامل شد</value></data>
+  <data name="ScanPartialTitle" xml:space="preserve"><value>بخشی از بررسی انجام نشد</value></data>
+  <data name="ScanPartialBody" xml:space="preserve"><value>بدون موارد زیر، Revifox نمی‌تواند بگوید چیزی نیاز به توجه ندارد.</value></data>
+  <data name="ScanCancelledTitle" xml:space="preserve"><value>بررسی لغو شد</value></data>
+  <data name="ScanCancelledBody" xml:space="preserve"><value>اندازه‌گیری‌های انجام‌شده نگه داشته شد. چیزی روی سیستم تغییر نکرد.</value></data>
+  <data name="ScanStaleTitle" xml:space="preserve"><value>این نتیجه‌ها قدیمی شده‌اند</value></data>
+  <data name="ScanStaleBody" xml:space="preserve"><value>بیش از ۷ روز از آخرین بررسی گذشته است. پیش از انتخاب تغییرها دوباره بررسی کنید.</value></data>
+  <data name="ScanFailedTitle" xml:space="preserve"><value>بررسی کامل نشد</value></data>
+  <data name="ScanFindingsBodyFormat" xml:space="preserve"><value>موردهایی که می‌توانید برایشان تغییری انجام دهید: {0}. تا انتخاب و تأیید نکنید، چیزی اجرا نمی‌شود.</value></data>
+  <data name="ScanFindingsInfoBody" xml:space="preserve"><value>این‌ها فقط برای اطلاع شماست. Revifox تغییری برایشان ندارد.</value></data>
+  <data name="ScanNoCatalogBody" xml:space="preserve"><value>در اندازه‌گیری‌ها چیز خاصی دیده نشد، اما بدون فهرست تغییرها معلوم نیست چه تغییری مناسب این سیستم است.</value></data>
+  <data name="ScanCatalogMissing" xml:space="preserve"><value>این نسخهٔ Revifox فهرست تغییرها را ندارد و برای همین تغییری پیشنهاد نمی‌شود. این یعنی «چیزی برای بهینه‌سازی نیست» نیست. یک نسخهٔ کامل Revifox را اجرا کنید.</value></data>
+  <data name="ScanCatalogRejected" xml:space="preserve"><value>فهرست تغییرهای این نسخه در بررسی اعتبار رد شد و استفاده نمی‌شود، پس تغییری پیشنهاد نمی‌شود. آن را دستکاری نکنید؛ یک نسخهٔ تازه از Revifox بگیرید و دوباره اجرا کنید.</value></data>
+  <data name="ScanNotMeasuredHeading" xml:space="preserve"><value>اندازه‌گیری نشد</value></data>
+  <data name="ScanStagesName" xml:space="preserve"><value>مرحله‌های بررسی</value></data>
+  <data name="ScanElapsedFormat" xml:space="preserve"><value>زمان سپری‌شده: {0} ثانیه</value></data>
+  <data name="ScanQuickHelp" xml:space="preserve"><value>بررسی سریع: وضعیت فعلی و سابقهٔ ثبت‌شده. بعد از ۸ ثانیه متوقف می‌شود.</value></data>
+  <data name="ScanDeepHelp" xml:space="preserve"><value>بررسی عمیق: حافظه، بار پس‌زمینه، سرعت خواندن درایو و پاسخ‌گویی را هم اندازه می‌گیرد. بعد از ۳۰ ثانیه متوقف می‌شود.</value></data>
+  <data name="ScanTrustNote" xml:space="preserve"><value>بررسی فقط اطلاعات را می‌خواند و هیچ تنظیمی از ویندوز را تغییر نمی‌دهد. نتیجه‌ها روی همین سیستم می‌ماند.</value></data>
+  <data name="ScanStage_policy_security" xml:space="preserve"><value>تنظیمات امنیتی و نیاز به ری‌استارت</value></data>
+  <data name="ScanStage_quick_health" xml:space="preserve"><value>سابقهٔ راه‌اندازی، کرش‌های اخیر و فضای خالی</value></data>
+  <data name="ScanStage_startup_evidence" xml:space="preserve"><value>برنامه‌هایی که با ویندوز اجرا می‌شوند</value></data>
+  <data name="ScanStage_deep_pdh_and_probes" xml:space="preserve"><value>حافظه، سرعت درایو، بار پس‌زمینه و پاسخ‌گویی</value></data>
+  <data name="ScanStageState_Pending" xml:space="preserve"><value>در انتظار</value></data>
+  <data name="ScanStageState_Running" xml:space="preserve"><value>در حال انجام</value></data>
+  <data name="ScanStageState_Completed" xml:space="preserve"><value>انجام شد</value></data>
+  <data name="ScanStageState_Partial" xml:space="preserve"><value>ناقص ماند</value></data>
+  <data name="ScanStageState_TimedOut" xml:space="preserve"><value>وقت تمام شد</value></data>
+  <data name="ScanStageState_Denied" xml:space="preserve"><value>دسترسی داده نشد</value></data>
+  <data name="ScanStageState_Failed" xml:space="preserve"><value>ناموفق</value></data>
+  <data name="ScanStageState_Canceled" xml:space="preserve"><value>انجام نشد</value></data>
+  <data name="SystemGraphics" xml:space="preserve"><value>کارت گرافیک</value></data>
+  <data name="ButtonChooseGame" xml:space="preserve"><value>انتخاب بازی…</value></data>
+  <data name="ChooseGameTitle" xml:space="preserve"><value>فایل برنامهٔ بازی (.exe) را انتخاب کنید</value></data>
+  <data name="ChooseGameFilter" xml:space="preserve"><value>برنامهٔ بازی</value></data>
+  <data name="ChooseGameRefused" xml:space="preserve"><value>این فایل قابل استفاده نیست. یک فایل برنامهٔ معمولی (.exe) روی همین کامپیوتر انتخاب کنید، نه میانبر یا مسیر شبکه‌ای.</value></data>
+  <data name="ItemGameTitle" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="ItemGameBody" xml:space="preserve"><value>ویندوز دقیقاً همین برنامه را روی کارت گرافیک انتخابی اجرا می‌کند. ریویفاکس درست پیش از اعمال تغییر فایل را دوباره بررسی می‌کند؛ اگر پس از این پیش‌نمایش جایگزین شده باشد، هیچ تغییری اعمال نمی‌شود.</value></data>
+  <data name="HomeGameTradeOff" xml:space="preserve"><value>ویندوز این برنامه را روی کارت گرافیک انتخابی اجرا می‌کند. لپ‌تاپ ممکن است داغ‌تر شود یا باتری بیشتری مصرف کند، و می‌توانید دقیقاً برش گردانید.</value></data>
+  <data name="HomeGameManualTag" xml:space="preserve"><value>این بازی را شما انتخاب کردید</value></data>
+  <data name="Engine_AlreadyDesired" xml:space="preserve"><value>از قبل در حالت موردنظر بود.</value></data>
+  <data name="Engine_RefusedAtApply" xml:space="preserve"><value>هنگام اعمال رد شد: {0}</value></data>
+  <data name="Engine_VerificationFailed" xml:space="preserve"><value>بررسی نتیجه ناموفق بود: {0}</value></data>
+  <data name="Engine_RefusedAtBoundary" xml:space="preserve"><value>درست پیش از نوشتن رد شد: {0}</value></data>
+  <data name="Engine_ApplyFailed" xml:space="preserve"><value>اعمال ناموفق بود: {0}</value></data>
+  <data name="Engine_ApplyFailedReplaced" xml:space="preserve"><value>اعمال ناموفق بود و مورد هدف جایگزین شده است: {0}</value></data>
+  <data name="Engine_ApplyFailedPartWay" xml:space="preserve"><value>اعمال در میانهٔ کار ناموفق شد: {0}</value></data>
+  <data name="Engine_RollbackGone" xml:space="preserve"><value>برگرداندن رد شد: مورد هدف دیگر وجود ندارد.</value></data>
+  <data name="Engine_RollbackReplaced" xml:space="preserve"><value>برگرداندن رد شد: مورد هدف جایگزین شده است (اثر انگشت آن عوض شده).</value></data>
+  <data name="Engine_RollbackPolicy" xml:space="preserve"><value>برگرداندن رد شد: اکنون سیاست سازمان آن را کنترل می‌کند.</value></data>
+  <data name="Engine_RollbackRemoteAccess" xml:space="preserve"><value>برگرداندن رد شد: مورد دسترسی از راه دور هرگز خودکار دوباره فعال نمی‌شود.</value></data>
+  <data name="Engine_RollbackRefused" xml:space="preserve"><value>برگرداندن رد شد: {0}</value></data>
+  <data name="Engine_RollbackRefusedAtBoundary" xml:space="preserve"><value>برگرداندن درست پیش از نوشتن رد شد: {0}</value></data>
+  <data name="Engine_RollbackDependency" xml:space="preserve"><value>برگرداندن رد شد چون یک وابستگی تغییر کرده است: {0}</value></data>
+  <data name="Engine_RolledBackVerify" xml:space="preserve"><value>پس از ناموفق بودن بررسی، به حالت قبل برگردانده شد.</value></data>
+  <data name="Engine_RollbackNotRestored" xml:space="preserve"><value>برگرداندن خودکار، مقدار اصلی را بازنگرداند.</value></data>
+  <data name="Engine_AlreadyOriginalValue" xml:space="preserve"><value>از قبل روی مقدار اصلی است.</value></data>
+  <data name="Engine_ChangedAfterVerify" xml:space="preserve"><value>پس از ناموفق بودن بررسی، دوباره تغییر کرده است.</value></data>
+  <data name="Engine_StartingUndo" xml:space="preserve"><value>بازگردانی آغاز شد.</value></data>
+  <data name="Engine_BecameOriginal" xml:space="preserve"><value>مقدار پیش از بازگردانی خودش به حالت اصلی برگشته بود.</value></data>
+  <data name="Engine_AlreadyOriginal" xml:space="preserve"><value>مقدار از قبل همان مقدار اصلی است؛ به‌عنوان بازگردانده‌شده ثبت شد.</value></data>
+  <data name="Engine_UndoNoEffect" xml:space="preserve"><value>بازگردانی اثر نکرد ({0}).</value></data>
+  <data name="Engine_UndoNoEffectRetry" xml:space="preserve"><value>بازگردانی اثر نکرد ({0})؛ چیزی تغییر نکرد، دوباره تلاش کنید.</value></data>
+  <data name="Engine_UndoNotRestored" xml:space="preserve"><value>بازگردانی مقدار اصلی را برنگرداند: مقدار فعلی سیستم {0} است.</value></data>
+  <data name="Engine_NoLongerApplicable" xml:space="preserve"><value>دیگر کاربرد ندارد: {0}</value></data>
+  <data name="Engine_KeptBeforeCheck" xml:space="preserve"><value>پیش از آنکه تغییر قابل بررسی باشد، نگه داشتن مقدار فعلی را انتخاب کردید.</value></data>
+  <data name="Engine_UserKept" xml:space="preserve"><value>مقدار فعلی را نگه داشتید.</value></data>
+  <data name="Engine_KeptAsDecided" xml:space="preserve"><value>طبق تصمیم شما مقدار فعلی نگه داشته شد؛ چیزی تغییر نکرد.</value></data>
+  <data name="Engine_KeepOnlyConflict" xml:space="preserve"><value>فقط تغییرِ دارای تعارض را می‌توان به همین شکل نگه داشت (وضعیت این مورد: {0}).</value></data>
+  <data name="Engine_KeepOnlyConflictReply" xml:space="preserve"><value>فقط تغییرِ دارای تعارض را می‌توان به همین شکل نگه داشت (وضعیت این مورد: {0}).</value></data>
+  <data name="Engine_DryRunKeep" xml:space="preserve"><value>پیش‌نمایش: این تغییرِ دارای تعارض به‌عنوان نگه‌داشته‌شده ثبت می‌شد.</value></data>
+  <data name="Engine_NoAdapter" xml:space="preserve"><value>در این نسخه ابزار تغییر واقعی در دسترس نیست؛ چیزی تغییر نکرد.</value></data>
+  <data name="Engine_BadDependencyChecks" xml:space="preserve"><value>پیکربندی بررسی وابستگی نامعتبر است: {0}</value></data>
+  <data name="Engine_OnlyVerifiedUndo" xml:space="preserve"><value>وضعیت این تغییر {0} است؛ فقط تغییرِ بررسی‌شده را می‌توان بازگرداند.</value></data>
+  <data name="Engine_NoOriginal" xml:space="preserve"><value>مقدار اصلی این تغییر ثبت نشده است.</value></data>
+  <data name="Engine_UnreadableEntry" xml:space="preserve"><value>رکورد تغییر قابل خواندن نیست.</value></data>
+  <data name="Engine_CannotBeUndone" xml:space="preserve"><value>Revifox نمی‌تواند این تغییر را بازگرداند.</value></data>
+  <data name="Engine_WillNotTouch" xml:space="preserve"><value>رکورد تغییر به چیزی اشاره می‌کند که Revifox به آن دست نمی‌زند: {0}</value></data>
+  <data name="Engine_NotRestorable" xml:space="preserve"><value>مقدار اصلی ثبت‌شده قابل بازگردانی نیست: {0}</value></data>
+  <data name="Engine_CannotRead" xml:space="preserve"><value>وضعیت فعلی خوانده نشد: {0}</value></data>
+  <data name="Engine_ItemGone" xml:space="preserve"><value>این مورد دیگر وجود ندارد، پس چیزی برای بازگرداندن نیست؛ هرگز دوباره ساخته نمی‌شود.</value></data>
+  <data name="Engine_ItemReplaced" xml:space="preserve"><value>این مورد پس از تغییر جایگزین شده است (اثر انگشت آن عوض شده)، پس بازگردانی دیگر کاربرد ندارد.</value></data>
+  <data name="Engine_NotEnumerated" xml:space="preserve"><value>موتور دیگر این مورد را فهرست نمی‌کند، پس بازگردانی کاربرد ندارد.</value></data>
+  <data name="Engine_PolicyControlled" xml:space="preserve"><value>این تنظیم اکنون تحت کنترل سیاست سازمان است و هرگز بازنویسی نمی‌شود.</value></data>
+  <data name="Engine_RemoteAccessWithheld" xml:space="preserve"><value>این مورد برای دسترسی از راه دور است و Revifox آن را دوباره فعال نمی‌کند. اگر لازم دارید، خودتان در Windows روشنش کنید.</value></data>
+  <data name="Engine_ChangedSince" xml:space="preserve"><value>Revifox در {1} مقدار {0} را تنظیم کرده بود و مقدار اصلی {2} بود، اما مقدار فعلی {3} است؛ پس از آن Windows، شما یا برنامهٔ دیگری آن را تغییر داده است (زمانش معلوم نیست). مقدار فعلی نگه داشته می‌شود؛ در حالت پیشرفته می‌توانید با این حال بازگردانید.</value></data>
+  <data name="Engine_Restored" xml:space="preserve"><value>مقدار اصلی {0} بازگردانده شد.</value></data>
+  <data name="Engine_WouldRestore" xml:space="preserve"><value>مقدار اصلی {0} بازگردانده می‌شود.</value></data>
+  <data name="Engine_RestoredAnyway" xml:space="preserve"><value>به درخواست شما با این حال بازگردانده شد (مقدار {0} بود، نه {1} که Revifox تنظیم کرده بود).</value></data>
+  <data name="Engine_WouldRestoreAnyway" xml:space="preserve"><value>به درخواست شما با این حال بازگردانده می‌شود (مقدار {0} است، نه {1} که Revifox تنظیم کرده بود).</value></data>
+  <data name="Engine_OtherAccountSkipped" xml:space="preserve"><value>این مورد راه‌اندازی متعلق به حساب دیگری است و رد شد.</value></data>
+  <data name="Engine_DependentSkipped" xml:space="preserve"><value>بازگردانی رد شد چون یک تغییر وابسته در زنجیره قابل بازگردانی نبود.</value></data>
+  <data name="Engine_RecoveryUnreadable" xml:space="preserve"><value>رکورد تغییر قابل خواندن نبود.</value></data>
+  <data name="Engine_RecoveryReplaced" xml:space="preserve"><value>مورد هدف در زمان وقفه جایگزین شد (اثر انگشت آن عوض شده).</value></data>
+  <data name="Engine_RecoveryPolicy" xml:space="preserve"><value>مورد هدف در زمان وقفه تحت کنترل سیاست سازمان قرار گرفت.</value></data>
+  <data name="Engine_RecoveryNeitherAfterUndo" xml:space="preserve"><value>پس از قطع شدن بازگردانی، مقدار سیستم نه مقدار اصلی است و نه مقدار اعمال‌شده.</value></data>
+  <data name="Engine_RecoveryNeither" xml:space="preserve"><value>مقدار سیستم نه مقدار اصلی است و نه مقدار موردنظر.</value></data>
+  <data name="Engine_RecoveryVerifyRefused" xml:space="preserve"><value>بررسی به دلیل تغییر مورد هدف رد شد: {0}</value></data>
+  <data name="Engine_PreviewAlready" xml:space="preserve"><value>پیش‌نمایش: از قبل در حالت موردنظر است؛ کاری لازم نیست.</value></data>
+  <data name="Engine_Preview" xml:space="preserve"><value>پیش‌نمایش (بدون تغییر): {0}</value></data>
+  <data name="Engine_SetSetting" xml:space="preserve"><value>تنظیم «{0}» روی {1}</value></data>
+  <data name="Engine_SetService" xml:space="preserve"><value>تنظیم سرویس «{0}» روی {1}</value></data>
+  <data name="Engine_SetTask" xml:space="preserve"><value>تنظیم وظیفهٔ زمان‌بندی‌شدهٔ «{0}» روی {1}</value></data>
+  <data name="Engine_SetStartup" xml:space="preserve"><value>تنظیم مورد راه‌اندازی «{0}» روی {1}</value></data>
+  <data name="Engine_RemoveApp" xml:space="preserve"><value>حذف بستهٔ برنامهٔ «{0}» (موتور نمی‌تواند آن را بازگرداند)</value></data>
+  <data name="Engine_CleanLocation" xml:space="preserve"><value>پاک‌سازی محل بازساختنی «{0}»</value></data>
+  <data name="Engine_SetPower" xml:space="preserve"><value>تنظیم گزینهٔ برق «{0}» روی {1}</value></data>
+  <data name="Engine_SetDns" xml:space="preserve"><value>تنظیم DNS نسخهٔ ۴ رابط «{0}» روی {1}</value></data>
+  <data name="Engine_SetFeature" xml:space="preserve"><value>تنظیم ویژگی اختیاری Windows با نام «{0}» روی {1}</value></data>
+  <data name="Engine_RemoveProvisioned" xml:space="preserve"><value>حذف بستهٔ آماده‌شدهٔ «{0}» برای حساب‌های آینده (موتور نمی‌تواند آن را بازگرداند)</value></data>
+  <data name="Engine_UninstallMsi" xml:space="preserve"><value>حذف محصول MSI با شناسهٔ «{0}» (موتور نمی‌تواند آن را بازگرداند)</value></data>
+  <data name="Engine_SetGpu" xml:space="preserve"><value>تنظیم GPU برای برنامهٔ «{0}» روی {1}</value></data>
+  <data name="Engine_UndoRecommended" xml:space="preserve"><value> بازگردانی توصیه می‌شود: {0}</value></data>
+  <data name="Engine_CappedToManual" xml:space="preserve"><value> به‌جای {0} به حالت Manual برگردانده می‌شود، چون سرویس دسترسی از راه دور است و Revifox آن را خودکار روشن نمی‌کند.</value></data>
+  <data name="RecoveryCountsFormat" xml:space="preserve"><value>کامل‌شده: {0} · نیازمند تصمیم شما: {1} · قطع‌شده: {2} · اعمال‌نشده: {3} · بررسی‌نشده: {4}</value></data>
+  <data name="QuarantinePortable" xml:space="preserve"><value>قرنطینه در نسخهٔ قابل‌حمل در دسترس نیست. برای قرنطینه، بازیابی یا حذف فایل‌ها Revifox را نصب کنید.</value></data>
+  <data name="ModeLiveTitle" xml:space="preserve"><value>امکان تغییر فعال است</value></data>
+  <data name="ModeLiveBody" xml:space="preserve"><value>هر تغییر به تأیید شما نیاز دارد.</value></data>
+  <data name="ModeOffTitle" xml:space="preserve"><value>فقط پیش‌نمایش</value></data>
+  <data name="ModeOffBody" xml:space="preserve"><value>امکان تغییر در تنظیمات خاموش است.</value></data>
+  <data name="ModeUnknownTitle" xml:space="preserve"><value>متصل نیست</value></data>
+  <data name="ModeUnknownBody" xml:space="preserve"><value>بدون تأیید شما چیزی تغییر نمی‌کند.</value></data>
+</root>

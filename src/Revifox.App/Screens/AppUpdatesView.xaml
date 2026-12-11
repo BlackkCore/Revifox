@@ -1,0 +1,22 @@
+<UserControl x:Class="Revifox.App.Screens.AppUpdatesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:d="clr-namespace:Revifox.App.Design"
+             xmlns:sh="clr-namespace:Revifox.App.Shell"
+             Focusable="False">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel Margin="24,12,24,24" MaxWidth="1052" HorizontalAlignment="Stretch">
+            <TextBlock Text="{d:T WinGetIntro}" Style="{StaticResource Ph.Text.BodySecondary}" TextWrapping="Wrap" Margin="0,0,0,4" />
+            <TextBlock Text="{d:T UpdatesNoInstall}" Style="{StaticResource Ph.Text.Caption}" TextWrapping="Wrap" Margin="0,0,0,12" />
+            <ui:Button Content="{d:T ButtonWinGetCheck}" Command="{Binding CheckNowCommand}" AutomationProperties.AutomationId="winget-check" HorizontalAlignment="Left" Margin="0,0,0,8" />
+            <d:BusyBar Height="2" Margin="0,0,0,8" Visibility="{Binding Busy, Converter={x:Static sh:Conv.Show}}" AutomationProperties.Name="{d:T ButtonWinGetCheck}" />
+            <d:LiveText Text="{Binding Text}" Style="{StaticResource Ph.Text.Body}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+            <ItemsControl ItemsSource="{Binding Rows}" Focusable="False" AutomationProperties.Name="{d:T TabUpdates}" Visibility="{Binding HasRows, Converter={x:Static sh:Conv.Show}}" />
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Visibility="{Binding HasShownText, Converter={x:Static sh:Conv.Show}}">
+                <ui:Button Content="{d:T ButtonShowMoreItems}" Command="{Binding ShowMoreCommand}" Visibility="{Binding CanShowMore, Converter={x:Static sh:Conv.Show}}" Margin="0,0,12,0" />
+                <d:LiveText Text="{Binding ShownText}" Style="{StaticResource Ph.Text.Caption}" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

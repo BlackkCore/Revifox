@@ -1,0 +1,42 @@
+name: monitor
+
+# Opens an issue when a signing run fails, or when the published checkpoint or catalog timestamp is close to expiry. Holds no secret.
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: [release, catalog, freshness, checkpoint]
+    types: [completed]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    if: vars.SIGNING_ENABLED == 'true' && github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.conclusion != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check expiry
+        id: expiry
+        if: github.event_name != 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern checkpoint-x64.json
+          days=$(( ($(jq -r .payload.expiresAtUnix checkpoint-x64.json) - $(date +%s)) / 86400 ))
+          echo "checkpoint: $days days left"; test "$days" -ge 7
+          gh release download catalog-metadata --repo "$GITHUB_REPOSITORY" --pattern timestamp.json
+          days=$(( ($(jq -r .payload.expires timestamp.json) - $(date +%s)) / 86400 ))
+          echo "catalog timestamp: $days days left"; test "$days" -ge 3
+
+      - name: Open an issue
+        if: failure() || github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.html_url || format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) }}
+        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "Signing needs attention" --body "See $RUN."
