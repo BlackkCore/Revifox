@@ -1,0 +1,72 @@
+<UserControl x:Class="Revifox.App.Screens.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:d="clr-namespace:Revifox.App.Design"
+             xmlns:sh="clr-namespace:Revifox.App.Shell"
+             Focusable="False">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel Margin="24,12,24,28" MaxWidth="920" HorizontalAlignment="Stretch">
+
+            <!-- Language Selector (English + Persian RTL) -->
+            <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{d:T SettingsLanguage}" Style="{StaticResource Ph.Text.Subtitle}" />
+                    <TextBlock Text="{d:T SettingsLanguageHelp}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" Margin="0,4,0,10" />
+                    <StackPanel AutomationProperties.Name="{d:T SettingsLanguage}" KeyboardNavigation.DirectionalNavigation="Cycle">
+                        <RadioButton GroupName="Language" IsChecked="{Binding LangEn}" Content="English" AutomationProperties.AutomationId="lang-en" />
+                        <RadioButton GroupName="Language" IsChecked="{Binding LangFa}" Content="فارسی (Persian RTL)" AutomationProperties.AutomationId="lang-fa" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Theme Selector (Preserves Midnight Aurora) -->
+            <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{d:T SettingsTheme}" Style="{StaticResource Ph.Text.Subtitle}" Margin="0,0,0,10" />
+                    <StackPanel AutomationProperties.Name="{d:T SettingsTheme}" KeyboardNavigation.DirectionalNavigation="Cycle">
+                        <RadioButton GroupName="Theme" IsChecked="{Binding ThemeSystem}" Content="{d:T ThemeSystem}" />
+                        <RadioButton GroupName="Theme" IsChecked="{Binding ThemeLight}" Content="{d:T ThemeLight}" />
+                        <RadioButton GroupName="Theme" IsChecked="{Binding ThemeDark}" Content="{d:T ThemeDark}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Portable Application Updates (GitHub Releases BlackkCore/Revifox) -->
+            <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{d:T UpdatesHeading}" Style="{StaticResource Ph.Text.Subtitle}" />
+                    <TextBlock Text="{Binding PortableVersionLine}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" Margin="0,4,0,10" />
+                    <CheckBox IsChecked="{Binding AutoCheckUpdates, Mode=TwoWay}" Content="{d:T UpdatesAutoCheck}" Margin="0,0,0,10" />
+                    <StackPanel Orientation="Horizontal">
+                        <ui:Button Content="{d:T ButtonCheckForUpdates}" Command="{Binding CheckPortableUpdateCommand}" Appearance="Primary" Margin="0,0,10,0"
+                                   AutomationProperties.AutomationId="updates-check-now" />
+                        <ui:Button Content="{d:T PortableUpdateDownloadBtn}" Command="{Binding DownloadPortableUpdateCommand}" Appearance="Secondary"
+                                   Visibility="{Binding HasPortableUpdate, Converter={x:Static sh:Conv.Show}}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding PortableUpdateStatus}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Accent}" Margin="0,10,0,0" TextWrapping="Wrap"
+                               Visibility="{Binding HasPortableUpdateStatus, Converter={x:Static sh:Conv.Show}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- About. Latin names and addresses stay left to right with Western digits, also inside the Persian layout. -->
+            <Border Style="{StaticResource Ph.Card}">
+                <StackPanel>
+                    <TextBlock Text="{d:T AboutHeading}" Style="{StaticResource Ph.Text.Subtitle}" AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock Text="{d:T PortableAboutBody}" Style="{StaticResource Ph.Text.Body}" Foreground="{DynamicResource Ph.Text.Secondary}" Margin="0,6,0,6" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Credits, Mode=OneTime}" Style="{StaticResource Ph.Text.Body}" TextWrapping="Wrap" Margin="0,4,0,0"
+                               HorizontalAlignment="Left" FlowDirection="LeftToRight" NumberSubstitution.Substitution="European" />
+                    <TextBlock Text="{d:T AboutLicense}" Style="{StaticResource Ph.Text.Caption}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    <TextBlock Text="GPL-3.0-only" Style="{StaticResource Ph.Text.Caption}" HorizontalAlignment="Left" FlowDirection="LeftToRight" NumberSubstitution.Substitution="European" Margin="0,2,0,0" />
+                    <WrapPanel Margin="0,10,0,0">
+                        <ui:Button Content="{d:T WelcomeJoin}" Command="{Binding OpenLinkCommand}" CommandParameter="{Binding TelegramUrl, Mode=OneTime}" AutomationProperties.AutomationId="about-telegram" Margin="0,0,8,8" />
+                        <ui:Button Content="{d:T AboutCommunityWebsite}" Command="{Binding OpenLinkCommand}" CommandParameter="{Binding CommunityWebsiteUrl, Mode=OneTime}" AutomationProperties.AutomationId="about-website" Margin="0,0,8,8" />
+                        <ui:Button Content="{d:T AboutOpenProductWebsite}" Command="{Binding OpenLinkCommand}" CommandParameter="{Binding ProductWebsiteUrl, Mode=OneTime}" AutomationProperties.AutomationId="about-product-website" Margin="0,0,0,8"
+                                   Visibility="{Binding HasProductWebsite, Mode=OneTime, Converter={x:Static sh:Conv.Show}}" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

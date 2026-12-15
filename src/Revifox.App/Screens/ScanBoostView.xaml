@@ -1,0 +1,541 @@
+<UserControl x:Class="Revifox.App.Screens.ScanBoostView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:d="clr-namespace:Revifox.App.Design"
+             xmlns:sh="clr-namespace:Revifox.App.Shell">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24,8,24,28" MaxWidth="1100">
+
+            <!-- Primary Hero Card: Manual "Scan My PC", Polished Scanning Animation, ONE Apply Changes + Rescan -->
+            <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,16" Padding="20">
+                <StackPanel>
+                    <Grid Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="38" Height="38" CornerRadius="10" Background="{DynamicResource Ph.Surface.Raised}"
+                                BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" Margin="0,0,14,0" VerticalAlignment="Top">
+                            <ui:SymbolIcon Symbol="Flash24" FontSize="20" Foreground="{DynamicResource Ph.Accent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Headline}" Style="{StaticResource Ph.Text.Subtitle}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding SummaryText}" Style="{StaticResource Ph.Text.Body}" Foreground="{DynamicResource Ph.Text.Secondary}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Idle State: Manual Scan My PC button -->
+                    <WrapPanel Margin="0,12,0,0" Visibility="{Binding ShowIdleStartButton, Converter={x:Static sh:Conv.Show}}">
+                        <ui:Button Content="{d:T ScanMyPcBtn}" Command="{Binding ScanMyPcCommand}" Appearance="Primary" FontWeight="SemiBold" Padding="24,10"
+                                   AutomationProperties.AutomationId="scan-start-btn" />
+                    </WrapPanel>
+
+                    <!-- Post-Scan State: ONE Apply Changes + Rescan + Selected counter -->
+                    <WrapPanel Margin="0,12,0,0" VerticalAlignment="Center" Visibility="{Binding ShowPostScanActions, Converter={x:Static sh:Conv.Show}}">
+                        <ui:Button Content="{d:T ScanApplyChanges}" Command="{Binding ApplyChangesCommand}" Appearance="Primary" FontWeight="SemiBold" Padding="22,9" Margin="0,0,10,6"
+                                   AutomationProperties.AutomationId="scan-apply-btn" />
+                        <ui:Button Content="{d:T ScanRescan}" Command="{Binding RescanCommand}" Appearance="Secondary" Margin="0,0,12,6"
+                                   AutomationProperties.AutomationId="scan-rescan-btn" />
+                        <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="6" Padding="10,4" Margin="0,0,0,6"
+                                Visibility="{Binding HasIssues, Converter={x:Static sh:Conv.Show}}">
+                            <TextBlock Text="{Binding SelectionSummary}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Accent}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </Border>
+                    </WrapPanel>
+
+                    <!-- Polished Scanning / Applying Animation + Progress Percentage + Current Category -->
+                    <Border Margin="0,4,0,0" Padding="14" CornerRadius="8"
+                            Background="{DynamicResource Ph.Surface.Raised}"
+                            BorderBrush="{DynamicResource Ph.Accent.Soft}" BorderThickness="1"
+                            Visibility="{Binding IsBusy, Converter={x:Static sh:Conv.Show}}">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ui:ProgressRing IsIndeterminate="{Binding IsBusy}" Width="26" Height="26" Margin="0,0,12,0" VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding ProgressStage}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="{Binding ProgressPercent, StringFormat='{}{0}%'}" VerticalAlignment="Center"
+                                           Style="{StaticResource Ph.Text.Subtitle}" Foreground="{DynamicResource Ph.Accent}" Margin="12,0,12,0" />
+                                <ui:Button Grid.Column="3" Content="{d:T ScanCancel}" Command="{Binding CancelCommand}" Appearance="Secondary" VerticalAlignment="Center" />
+                            </Grid>
+                            <ProgressBar Minimum="0" Maximum="100" Value="{Binding ProgressPercent, Mode=OneWay}" Height="6"
+                                         Foreground="{DynamicResource Ph.Accent}" Background="{DynamicResource Ph.Surface.Sunken}" BorderThickness="0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Restore Point Prompt (shown only when System Protection is off or creation failed) -->
+            <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,16" BorderBrush="{DynamicResource Ph.Caution}" Background="{DynamicResource Ph.Caution.Soft}"
+                    Visibility="{Binding ShowRestorePointPrompt, Converter={x:Static sh:Conv.Show}}">
+                <StackPanel>
+                    <TextBlock Text="{d:T ScanRestorePointTitle}" Style="{StaticResource Ph.Text.Subtitle}" Foreground="{DynamicResource Ph.Caution}" />
+                    <TextBlock Text="{Binding RestorePointPromptMessage}" Style="{StaticResource Ph.Text.Body}" TextWrapping="Wrap" Margin="0,6,0,12" />
+                    <WrapPanel>
+                        <ui:Button Content="{d:T ScanEnableRestorePoint}" Command="{Binding EnableAndCreateRestorePointCommand}" Appearance="Primary" Margin="0,0,10,6" />
+                        <ui:Button Content="{d:T ScanContinueNoRestorePoint}" Command="{Binding ContinueWithoutRestorePointCommand}" Appearance="Secondary" Margin="0,0,10,6" />
+                        <ui:Button Content="{d:T ScanCancel}" Command="{Binding CancelRestorePointPromptCommand}" Appearance="Transparent" Margin="0,0,0,6" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Before & After Real Performance Report Card -->
+            <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,16" BorderBrush="{DynamicResource Ph.Positive}"
+                    Visibility="{Binding ShowBeforeAfter, Converter={x:Static sh:Conv.Show}}">
+                <StackPanel>
+                    <TextBlock Text="{d:T ScanBeforeAfterTitle}" Style="{StaticResource Ph.Text.Subtitle}" Foreground="{DynamicResource Ph.Positive}" />
+                    <TextBlock Text="{Binding BeforeAfterSummary}" Style="{StaticResource Ph.Text.Body}" Foreground="{DynamicResource Ph.Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,12" />
+
+                    <UniformGrid Columns="4" Margin="0,0,0,12" Visibility="{Binding HasRunSummary, Converter={x:Static sh:Conv.Show}}">
+                        <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="{d:T MetricDiskRecovered}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                <TextBlock Text="{Binding BeforeAfterDiskFreed}" Style="{StaticResource Ph.Text.Subtitle}" Foreground="{DynamicResource Ph.Accent}" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="{d:T MetricAppsRemoved}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                <TextBlock Text="{Binding BeforeAfterAppsRemoved}" Style="{StaticResource Ph.Text.Subtitle}" Foreground="{DynamicResource Ph.Accent}" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="{d:T MetricCompletedFailed}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                <TextBlock Text="{Binding BeforeAfterOpsCounts}" Style="{StaticResource Ph.Text.Subtitle}" Foreground="{DynamicResource Ph.Positive}" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="{d:T MetricSkippedOps}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                <TextBlock Text="{Binding BeforeAfterSkippedCount}" Style="{StaticResource Ph.Text.Subtitle}" Foreground="{DynamicResource Ph.Text.Primary}" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <!-- Persistent Long-Term Windows Performance Before vs After Section -->
+                    <StackPanel Margin="0,0,0,12">
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{d:T PerfCompareHeading}" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding BaselineStatusText}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <WrapPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+                                <ui:Button Content="{d:T PerfSaveBaselineBtn}" Command="{Binding SaveWindowsBaselineCommand}" Appearance="Secondary" Padding="10,5" Margin="0,0,6,4"
+                                           AutomationProperties.AutomationId="perf-save-baseline-btn" />
+                                <ui:Button Content="{d:T PerfRecordAfterBtn}" Command="{Binding RecordWindowsAfterCommand}" Appearance="Primary" Padding="10,5" Margin="0,0,6,4"
+                                           AutomationProperties.AutomationId="perf-record-after-btn" />
+                                <ui:Button Content="{d:T PerfClearBaselineBtn}" Command="{Binding ClearWindowsBaselineCommand}" Appearance="Transparent" Padding="8,5" Margin="0,0,0,4" />
+                            </WrapPanel>
+                        </Grid>
+
+                        <Border Background="{DynamicResource Ph.Caution.Soft}" BorderBrush="{DynamicResource Ph.Caution}" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="0,0,0,8"
+                                Visibility="{Binding HasComparabilityWarning, Converter={x:Static sh:Conv.Show}}">
+                            <TextBlock Text="{Binding ComparabilityWarning}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Caution}" TextWrapping="Wrap" />
+                        </Border>
+
+                        <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="10"
+                                Visibility="{Binding HasWindowsPerformanceRows, Converter={x:Static sh:Conv.Show}}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.4*" />
+                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="1.3*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{d:T PerfColMetric}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                    <TextBlock Grid.Column="1" Text="{d:T PerfColBefore}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                    <TextBlock Grid.Column="2" Text="{d:T PerfColAfter}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                    <TextBlock Grid.Column="3" Text="{d:T PerfColChange}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding WindowsPerformanceRows}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="0,1,0,0" Padding="0,6">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="1.4*" />
+                                                        <ColumnDefinition Width="1*" />
+                                                        <ColumnDefinition Width="1*" />
+                                                        <ColumnDefinition Width="1.3*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Metric}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding Before}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" TextWrapping="Wrap" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding After}" Style="{StaticResource Ph.Text.Caption}" TextWrapping="Wrap" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding Change}" FontWeight="SemiBold" TextWrapping="Wrap">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource Ph.Text.Caption}">
+                                                                <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Secondary}" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsImprovement}" Value="True">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource Ph.Positive}" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding IsWorse}" Value="True">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource Ph.Caution}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Storage Recovery (explicitly separated from Windows Performance) -->
+                    <StackPanel Margin="0,0,0,10" Visibility="{Binding HasStorageRecoveryRows, Converter={x:Static sh:Conv.Show}}">
+                        <TextBlock Text="{d:T StorageRecoveryHeading}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                        <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="10">
+                            <ItemsControl ItemsSource="{Binding StorageRecoveryRows}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="1.4*" />
+                                                <ColumnDefinition Width="1*" />
+                                                <ColumnDefinition Width="1*" />
+                                                <ColumnDefinition Width="1.3*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Metric}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Before}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" TextWrapping="Wrap" />
+                                            <TextBlock Grid.Column="2" Text="{Binding After}" Style="{StaticResource Ph.Text.Caption}" TextWrapping="Wrap" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Change}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Accent}" TextWrapping="Wrap" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Restart Recommended Banner (never restarts automatically) -->
+                    <Border Background="{DynamicResource Ph.Caution.Soft}" BorderBrush="{DynamicResource Ph.Caution}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,4,0,8"
+                            Visibility="{Binding ShowRestartBanner, Converter={x:Static sh:Conv.Show}}">
+                        <TextBlock Text="{d:T ScanRestartNotice}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Caution}" TextWrapping="Wrap" />
+                    </Border>
+
+                    <Expander Header="{d:T ScanBeforeAfterDetails}" IsExpanded="False" Visibility="{Binding HasRunSummary, Converter={x:Static sh:Conv.Show}}">
+                        <StackPanel Margin="0,8,0,0">
+                            <ItemsControl ItemsSource="{Binding CompletedOps}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding StringFormat='✓ {0}'}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Positive}" Margin="0,2" TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <ItemsControl ItemsSource="{Binding FailedOps}" Margin="0,6,0,0" Visibility="{Binding HasFailedOps, Converter={x:Static sh:Conv.Show}}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding StringFormat='✕ {0}'}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Critical}" Margin="0,2" TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <ItemsControl ItemsSource="{Binding SkippedOps}" Margin="0,6,0,0" Visibility="{Binding HasSkippedOps, Converter={x:Static sh:Conv.Show}}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding StringFormat='– {0}'}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" Margin="0,2" TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+            </Border>
+
+            <!-- Detected Problems List with Individual Checkboxes for EVERY Item -->
+            <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,16" Visibility="{Binding HasIssues, Converter={x:Static sh:Conv.Show}}">
+                <StackPanel>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{d:T ScanDetectedProblems}" Style="{StaticResource Ph.Text.Subtitle}" VerticalAlignment="Center" />
+                        <WrapPanel Grid.Column="1" VerticalAlignment="Center">
+                            <ui:Button Content="{d:T ScanSelectAll}" Command="{Binding SelectAllIssuesCommand}" Appearance="Transparent" Padding="10,4" Margin="0,0,6,0"
+                                       AutomationProperties.AutomationId="scan-select-all-btn" />
+                            <ui:Button Content="{d:T ScanClearSelection}" Command="{Binding ClearIssueSelectionCommand}" Appearance="Transparent" Padding="10,4"
+                                       AutomationProperties.AutomationId="scan-clear-selection-btn" />
+                        </WrapPanel>
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Issues}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Ph.Row}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                  IsEnabled="{Binding DataContext.IsNotBusy, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                  VerticalAlignment="Center" Margin="0,0,10,0"
+                                                  AutomationProperties.Name="{Binding Title}" />
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Detail}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                            <Border VerticalAlignment="Center" CornerRadius="4" Padding="8,3" Margin="0,0,6,0"
+                                                    Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1">
+                                                <TextBlock Text="{Binding StatusLabel}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Accent}" FontWeight="SemiBold" />
+                                            </Border>
+                                            <Border VerticalAlignment="Center" CornerRadius="4" Padding="8,3" Margin="0,0,6,0"
+                                                    Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1">
+                                                <TextBlock Text="{Binding CategoryLabel}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                            </Border>
+                                            <Border VerticalAlignment="Center" CornerRadius="4" Padding="8,3">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Background" Value="{DynamicResource Ph.Surface.Raised}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsNotReversible}" Value="True">
+                                                                <Setter Property="Background" Value="{DynamicResource Ph.Caution.Soft}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <TextBlock Text="{Binding ReversibilityLabel}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource Ph.Text.Caption}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsNotReversible}" Value="True">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource Ph.Caution}" />
+                                                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </Border>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Informational Ultimate Performance Hint (never auto-applied) -->
+            <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,16" Visibility="{Binding ShowUltimatePerfHint, Converter={x:Static sh:Conv.Show}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{d:T ScanPowerPlanHintTitle}" FontWeight="SemiBold" />
+                        <TextBlock Text="{d:T ScanPowerPlanHintBody}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" TextWrapping="Wrap" Margin="0,3,0,0" />
+                    </StackPanel>
+                    <ui:Button Grid.Column="1" Content="{d:T ScanOpenPowerTweaks}" Command="{Binding OpenPowerTweaksCommand}" Appearance="Secondary" VerticalAlignment="Center" Margin="12,0,0,0" />
+                </Grid>
+            </Border>
+
+            <!-- Expandable Scanned Areas Dropdown (all areas including healthy & informational) -->
+            <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,16" Visibility="{Binding HasScannedAreas, Converter={x:Static sh:Conv.Show}}">
+                <Expander Header="{d:T ScanAreasDropdown}" IsExpanded="False" AutomationProperties.AutomationId="scan-areas-expander">
+                    <ItemsControl ItemsSource="{Binding ScannedAreas}" Margin="0,10,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Ph.Row}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="260" />
+                                            <ColumnDefinition Width="125" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                        <TextBlock Grid.Column="1" Text="{Binding StatusLabel}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Accent}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Summary}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Expander>
+            </Border>
+
+            <!-- Gaming Performance Capture (Real DXGI Frame-Time & 1% Low FPS — Before vs After) -->
+            <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,16">
+                <Expander Header="{d:T GamingBenchHeading}" IsExpanded="False" AutomationProperties.AutomationId="scan-gaming-bench-expander">
+                    <StackPanel Margin="0,10,0,0">
+                        <TextBlock Text="{d:T GamingBenchHint}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" TextWrapping="Wrap" Margin="0,0,0,10" />
+                        <WrapPanel Margin="0,0,0,10">
+                            <ui:Button Content="{d:T GamingRecordBefore}" Command="{Binding CaptureGamingBeforeCommand}" Appearance="Secondary" Margin="0,0,8,6"
+                                       AutomationProperties.AutomationId="gaming-record-before-btn" />
+                            <ui:Button Content="{d:T GamingRecordAfter}" Command="{Binding CaptureGamingAfterCommand}" Appearance="Secondary" Margin="0,0,8,6"
+                                       AutomationProperties.AutomationId="gaming-record-after-btn" />
+                            <ui:Button Content="{d:T GamingStopCapture}" Command="{Binding StopGamingCaptureCommand}" Appearance="Primary" Margin="0,0,0,6"
+                                       Visibility="{Binding IsCapturingGaming, Converter={x:Static sh:Conv.Show}}"
+                                       AutomationProperties.AutomationId="gaming-stop-btn" />
+                        </WrapPanel>
+                        <TextBlock Text="{Binding GamingStatusText}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Accent}" TextWrapping="Wrap" Margin="0,0,0,8" />
+
+                        <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="10">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.4*" />
+                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="1.2*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{d:T PerfColMetric}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                    <TextBlock Grid.Column="1" Text="{d:T PerfColBefore}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                    <TextBlock Grid.Column="2" Text="{d:T PerfColAfter}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                    <TextBlock Grid.Column="3" Text="{d:T PerfColChange}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding GamingPerformanceRows}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="0,1,0,0" Padding="0,6">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="1.4*" />
+                                                        <ColumnDefinition Width="1*" />
+                                                        <ColumnDefinition Width="1*" />
+                                                        <ColumnDefinition Width="1.2*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Metric}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding Before}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" TextWrapping="Wrap" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding After}" Style="{StaticResource Ph.Text.Caption}" TextWrapping="Wrap" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding Change}" FontWeight="SemiBold" TextWrapping="Wrap">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource Ph.Text.Caption}">
+                                                                <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Secondary}" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsImprovement}" Value="True">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource Ph.Positive}" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding IsWorse}" Value="True">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource Ph.Caution}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Expander>
+            </Border>
+
+            <!-- Redesigned Read-Only System Diagnostics & Hardware Monitor (Starts Collapsed by Default) -->
+            <Border Style="{StaticResource Ph.Card}">
+                <Expander Header="{d:T ScanDiagnosticsDropdown}" IsExpanded="False" Expanded="OnDiagnosticsExpanded" AutomationProperties.AutomationId="scan-diagnostics-expander">
+                    <StackPanel Margin="0,14,0,0">
+                        <!-- Row 1: Compute & Thermal Metrics -->
+                        <UniformGrid Columns="3" Margin="0,0,0,10">
+                            <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,10,10">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T DiagCpuUsage}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                    <TextBlock Text="{Binding DiagCpu}" Style="{StaticResource Ph.Text.Subtitle}" Foreground="{DynamicResource Ph.Text.Primary}" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,10,10">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T DiagRamUsage}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                    <TextBlock Text="{Binding DiagRam}" Style="{StaticResource Ph.Text.Subtitle}" Foreground="{DynamicResource Ph.Text.Primary}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T DiagProcesses}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                    <TextBlock Text="{Binding DiagProcesses}" Style="{StaticResource Ph.Text.Subtitle}" Foreground="{DynamicResource Ph.Text.Primary}" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,10,0">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T DiagCpuTemp}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                    <TextBlock Text="{Binding DiagCpuTemp}" Style="{StaticResource Ph.Text.Subtitle}" Foreground="{DynamicResource Ph.Text.Primary}" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,10,0">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T DiagGpuTemp}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                    <TextBlock Text="{Binding DiagGpuTemp}" Style="{StaticResource Ph.Text.Subtitle}" Foreground="{DynamicResource Ph.Text.Primary}" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="14,12">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T DiagBootTime}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                    <TextBlock Text="{Binding DiagBoot}" Style="{StaticResource Ph.Text.Subtitle}" Foreground="{DynamicResource Ph.Text.Primary}" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <!-- Row 2: Wide Hardware Info Cards (Long SSD & Storage strings readable with generous room) -->
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,10,0">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T DiagDiskCap}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                    <TextBlock Text="{Binding DiagDisk}" FontWeight="SemiBold" FontSize="15" Foreground="{DynamicResource Ph.Text.Primary}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                                    <TextBlock Text="{d:T DiagPowerPlan}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" Margin="0,10,0,0" />
+                                    <TextBlock Text="{Binding ActivePowerPlan}" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Accent}" TextWrapping="Wrap" Margin="0,3,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="1" Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="14,12">
+                                <StackPanel>
+                                    <TextBlock Text="{d:T DiagSsdHealth}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                    <TextBlock Text="{Binding DiagSsd}" FontWeight="SemiBold" FontSize="14" LineHeight="22" Foreground="{DynamicResource Ph.Text.Primary}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Heavy Processes (Read-only, never auto-terminated) -->
+                        <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="14,12">
+                            <StackPanel>
+                                <TextBlock Text="{d:T DiagHeavyProcesses}" FontWeight="SemiBold" Margin="0,0,0,2" />
+                                <TextBlock Text="{d:T DiagHeavyProcessesNote}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" Margin="0,0,0,8" TextWrapping="Wrap" />
+                                <ItemsControl ItemsSource="{Binding HeavyProcesses}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="0,1,0,0" Padding="0,5">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="90" />
+                                                        <ColumnDefinition Width="100" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Name}" Style="{StaticResource Ph.Text.Caption}" FontWeight="SemiBold" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding Pid, StringFormat='PID {0}'}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding MemoryLabel}" Style="{StaticResource Ph.Text.Caption}" HorizontalAlignment="Right" Foreground="{DynamicResource Ph.Accent}" FontWeight="SemiBold" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Expander>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

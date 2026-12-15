@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.sln text eol=crlf
+*.png binary
+*.json text eol=lf
+*.resx text eol=lf
+*.xaml text eol=lf
+# Signed bytes: never normalize line endings.
+catalog/signed/* -text
+tests/Revifox.Security.Tests/Fixtures/catalog-1.0.0/* -text

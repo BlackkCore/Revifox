@@ -1,0 +1,85 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <!-- Theme-independent tokens: type, spacing, radius, motion, focus. -->
+    <!-- Segoe UI Variable ships with Windows 11; Segoe UI and Tahoma cover Windows 10 and carry Arabic-script glyphs and Persian digits, so no font is bundled. -->
+    <FontFamily x:Key="Ph.Font.Ui">Segoe UI Variable Text, Segoe UI, Tahoma</FontFamily>
+    <FontFamily x:Key="Ph.Font.Display">Segoe UI Variable Display, Segoe UI, Tahoma</FontFamily>
+
+    <sys:Double x:Key="Ph.Size.Display">36</sys:Double>
+    <sys:Double x:Key="Ph.Size.Title">20</sys:Double>
+    <sys:Double x:Key="Ph.Size.Subtitle">16</sys:Double>
+    <sys:Double x:Key="Ph.Size.Body">14</sys:Double>
+    <sys:Double x:Key="Ph.Size.Caption">12</sys:Double>
+
+    <Style x:Key="Ph.Text.Display" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Ph.Font.Display}" />
+        <Setter Property="FontSize" Value="{StaticResource Ph.Size.Display}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+        <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Primary}" />
+    </Style>
+    <Style x:Key="Ph.Text.Title" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Ph.Font.Display}" />
+        <Setter Property="FontSize" Value="{StaticResource Ph.Size.Title}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Primary}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Ph.Text.Subtitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource Ph.Size.Subtitle}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Primary}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Ph.Text.Body" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource Ph.Size.Body}" />
+        <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Primary}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Ph.Text.BodySecondary" TargetType="TextBlock" BasedOn="{StaticResource Ph.Text.Body}">
+        <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Secondary}" />
+    </Style>
+    <Style x:Key="Ph.Text.Caption" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource Ph.Size.Caption}" />
+        <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Secondary}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <!-- Numerals line up in columns and tiles: tabular figures. -->
+    <Style x:Key="Ph.Text.Value" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Ph.Font.Display}" />
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+        <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Primary}" />
+    </Style>
+
+    <!-- 4-pt spacing scale. -->
+    <sys:Double x:Key="Ph.Space.1">4</sys:Double>
+    <sys:Double x:Key="Ph.Space.2">8</sys:Double>
+    <sys:Double x:Key="Ph.Space.3">12</sys:Double>
+    <sys:Double x:Key="Ph.Space.4">16</sys:Double>
+    <sys:Double x:Key="Ph.Space.5">24</sys:Double>
+    <sys:Double x:Key="Ph.Space.6">32</sys:Double>
+    <Thickness x:Key="Ph.Pad.Card">16</Thickness>
+
+    <CornerRadius x:Key="Ph.Radius.Card">8</CornerRadius>
+    <CornerRadius x:Key="Ph.Radius.Control">4</CornerRadius>
+
+    <!-- Motion: one short duration. DesignTheme sets it to zero when Windows' "Animation effects" is off; nothing animates at idle. -->
+    <Duration x:Key="Ph.Motion.Short">0:0:0.2</Duration>
+
+    <!-- Focus: a two-tone ring (outer = text colour, inner = surface) stays visible on any surface and under high contrast. -->
+    <Style x:Key="Ph.FocusVisual">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Grid>
+                        <Rectangle Margin="-3" StrokeThickness="2" RadiusX="6" RadiusY="6" Stroke="{DynamicResource Ph.Focus.Outer}" />
+                        <Rectangle Margin="-1" StrokeThickness="1" RadiusX="4" RadiusY="4" Stroke="{DynamicResource Ph.Focus.Inner}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,122 @@
+<UserControl x:Class="Revifox.App.Screens.UndoProofView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:d="clr-namespace:Revifox.App.Design"
+             xmlns:sh="clr-namespace:Revifox.App.Shell">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24,8,24,28" MaxWidth="1100">
+
+            <!-- Header & Global Undo All Button -->
+            <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,16" Padding="18">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="36" Height="36" CornerRadius="9" Background="{DynamicResource Ph.Surface.Raised}"
+                                BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" Margin="0,0,12,0" VerticalAlignment="Top">
+                            <ui:SymbolIcon Symbol="ArrowUndo24" FontSize="18" Foreground="{DynamicResource Ph.Accent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{d:T UndoHeaderTitle}" Style="{StaticResource Ph.Text.Subtitle}" />
+                            <TextBlock Text="{d:T UndoHeaderSubtitle}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+                            <ui:Button Content="{d:T AppsRefresh}" Command="{Binding RefreshCommand}" Appearance="Transparent" Margin="0,0,8,0" />
+                            <ui:Button Content="{d:T UndoAllButton}" Command="{Binding UndoAllCommand}" Appearance="Primary" FontWeight="SemiBold" Padding="16,8"
+                                       AutomationProperties.AutomationId="undo-all-btn" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Accent}" Margin="0,10,0,0" TextWrapping="Wrap"
+                               Visibility="{Binding HasStatusMessage, Converter={x:Static sh:Conv.Show}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Deduplicated Action History -->
+            <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{d:T UndoHistoryTitle}" Style="{StaticResource Ph.Text.Subtitle}" Margin="0,0,0,8" />
+
+                    <TextBlock Text="{d:T UndoEmptyState}" Style="{StaticResource Ph.Text.Body}" Foreground="{DynamicResource Ph.Text.Secondary}" Margin="0,8,0,4"
+                               Visibility="{Binding IsEmpty, Converter={x:Static sh:Conv.Show}}" />
+
+                    <ItemsControl ItemsSource="{Binding Actions}" Visibility="{Binding HasActions, Converter={x:Static sh:Conv.Show}}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Ph.Row}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <WrapPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,8,0" />
+                                                <Border Background="{DynamicResource Ph.Surface.Raised}" CornerRadius="4" Padding="6,1" Margin="0,0,6,0" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Source}" FontSize="11" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                                </Border>
+                                                <Border Background="{DynamicResource Ph.Surface.Raised}" CornerRadius="4" Padding="6,1" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding ReversibilityLabel}" FontSize="11" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                                </Border>
+                                            </WrapPanel>
+                                            <TextBlock Text="{Binding LastNote}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding UpdatedLocal}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Tertiary}" Margin="0,2,0,0" />
+                                        </StackPanel>
+
+                                        <Border Grid.Column="1" Background="{DynamicResource Ph.Surface.Sunken}" CornerRadius="4" Padding="8,4" VerticalAlignment="Center" Margin="12,0">
+                                            <TextBlock Text="{Binding StateLabel}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Accent}" FontWeight="SemiBold" />
+                                        </Border>
+
+                                        <ui:Button Grid.Column="2" Content="{d:T UndoOneButton}"
+                                                   AutomationProperties.Name="{Binding UndoAccessibleName}"
+                                                   Command="{Binding DataContext.UndoOneCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                   CommandParameter="{Binding}"
+                                                   IsEnabled="{Binding CanUndo}"
+                                                   Appearance="Secondary" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Proof & Before/After Reports -->
+            <Border Style="{StaticResource Ph.Card}">
+                <Expander Header="{d:T ProofSectionTitle}" IsExpanded="True">
+                    <StackPanel Margin="0,10,0,0">
+                        <TextBlock Text="{d:T ProofEmptyState}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}"
+                                   Visibility="{Binding HasProofReports, Converter={x:Static sh:Conv.Hide}}" />
+                        <ItemsControl ItemsSource="{Binding ProofReports}" Visibility="{Binding HasProofReports, Converter={x:Static sh:Conv.Show}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Ph.Row}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding CreatedLocal}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Summary}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" TextWrapping="Wrap" Margin="0,3,0,0" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0">
+                                                <TextBlock Text="{Binding DiskRecovered}" Foreground="{DynamicResource Ph.Positive}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                                <TextBlock Text="{Binding Counts}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" HorizontalAlignment="Right" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Expander>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

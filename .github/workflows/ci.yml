@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@3e891b0cb619bf60e2c25674b222b8940e2c1c25 # v4.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore NuGet packages (locked mode)
+        run: dotnet restore Revifox.sln --locked-mode
+
+      - name: Check for known NuGet package vulnerabilities
+        shell: pwsh
+        run: |
+          $out = dotnet list Revifox.sln package --vulnerable --include-transitive 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($out -match '(?im)>\s+\S+\s+\S+\s+(Low|Moderate|High|Critical)\s+https?://') {
+            Write-Error "Known vulnerable NuGet package detected in dependency graph."
+            exit 1
+          }
+
+      - name: Build solution (Release)
+        run: dotnet build Revifox.sln -c Release --no-restore -warnaserror
+
+      - name: Run test suite
+        run: dotnet test Revifox.sln -c Release --no-build --filter "Category!=DevPc" --blame-hang --blame-hang-timeout 10m --logger "console;verbosity=normal"
+
+      - name: Verify Portable ZIP packaging
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = ./tools/packaging/product-version.ps1
+          ./tools/packaging/build-portable.ps1 -ProductVersion $version -OutRoot "$env:RUNNER_TEMP/portable-check"
+          $zip = "$env:RUNNER_TEMP/portable-check/Revifox-$version-win-x64.zip"
+          $sums = "$env:RUNNER_TEMP/portable-check/SHA256SUMS.txt"
+          if (-not (Test-Path $zip) -or -not (Test-Path $sums)) { throw 'Expected portable artifacts missing.' }
+          if (Get-ChildItem "$env:RUNNER_TEMP/portable-check" -Filter '*.exe') { throw 'Installer EXE must not be generated.' }
+          if (Get-ChildItem "$env:RUNNER_TEMP/portable-check" -Filter '*.pdb') { throw 'Debug symbols (.pdb) must not be shipped.' }

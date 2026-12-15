@@ -1,0 +1,201 @@
+name: release
+
+# Portable-Only Windows 11 x64 release workflow for Revifox.
+# Builds, tests, packages the Portable ZIP, signs with GPG (.sig) and ECDSA P-256 (.sig256),
+# verifies every signature and checksum, and publishes a draft release only after all checks pass.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@3e891b0cb619bf60e2c25674b222b8940e2c1c25 # v4.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore NuGet packages (locked mode)
+        run: dotnet restore Revifox.sln --locked-mode
+
+      - name: Build solution (Release)
+        run: dotnet build Revifox.sln -c Release --no-restore -warnaserror
+
+      - name: Run automated test suite
+        run: dotnet test Revifox.sln -c Release --no-build --filter "Category!=DevPc" --blame-hang --blame-hang-timeout 10m
+
+      - name: Build Portable ZIP (win-x64 only, no Installer EXE)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = ./tools/packaging/product-version.ps1
+          ./tools/packaging/build-portable.ps1 -ProductVersion $version -OutRoot "$env:RUNNER_TEMP/portable-release"
+          $zip = "$env:RUNNER_TEMP/portable-release/Revifox-$version-win-x64.zip"
+          $sums = "$env:RUNNER_TEMP/portable-release/SHA256SUMS.txt"
+          if (-not (Test-Path $zip) -or -not (Test-Path $sums)) { throw 'Expected portable release artifacts missing.' }
+          if (Get-ChildItem "$env:RUNNER_TEMP/portable-release" -Filter '*.exe') { throw 'Installer EXE must not be generated.' }
+          if (Get-ChildItem "$env:RUNNER_TEMP/portable-release" -Filter '*.pdb') { throw 'Debug symbols (.pdb) must not be included.' }
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: portable-release-win-x64
+          path: |
+            ${{ runner.temp }}/portable-release/Revifox-*.zip
+            ${{ runner.temp }}/portable-release/SHA256SUMS.txt
+          retention-days: 14
+
+  sign-and-publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.SIGNING_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: portable-release-win-x64
+          path: release-assets
+
+      - name: Sign, verify, and publish draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+          REVIFOX_GPG_FINGERPRINT: ${{ vars.REVIFOX_GPG_FINGERPRINT }}
+        run: |
+          set -euo pipefail
+
+          # 1. Fail closed if any required signing secret or fingerprint is missing.
+          for var in GPG_PRIVATE_KEY GPG_PASSPHRASE UPDATE_SIGNING_KEY REVIFOX_GPG_FINGERPRINT; do
+            if [ -z "${!var:-}" ]; then
+              echo "::error::Required release signing configuration '$var' is not set."
+              exit 1
+            fi
+          done
+
+          # 2. Validate portable bundle layout and SHA-256 checksums.
+          shopt -s nullglob
+          zips=(release-assets/Revifox-*-win-x64.zip)
+          if [ "${#zips[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly 1 portable win-x64 ZIP, found ${#zips[@]}."
+            exit 1
+          fi
+          zipfile="${zips[0]}"
+          zipname="$(basename "$zipfile")"
+          version="$(echo "$zipname" | sed -E 's/^Revifox-(.*)-win-x64\.zip$/\1/')"
+
+          bad_files=(release-assets/*.exe release-assets/*.pdb)
+          if [ "${#bad_files[@]}" -gt 0 ]; then
+            echo "::error::Unexpected .exe or .pdb files in release-assets."
+            exit 1
+          fi
+
+          (cd release-assets && tr -d '\r' < SHA256SUMS.txt > SHA256SUMS.lf && mv SHA256SUMS.lf SHA256SUMS.txt && sha256sum --check SHA256SUMS.txt)
+
+          # Prepare private temporary workspace for keys with strict permissions and guaranteed cleanup.
+          workdir="$(mktemp -d)"
+          chmod 700 "$workdir"
+          cleanup() {
+            if [ -n "${GNUPGHOME:-}" ] && [ -d "${GNUPGHOME:-}" ]; then
+              gpgconf --kill gpg-agent >/dev/null 2>&1 || true
+            fi
+            rm -rf "$workdir"
+          }
+          trap cleanup EXIT
+
+          # 3. ECDSA P-256 signing (.sig256) for PortableReleaseUpdater.
+          eckey="$workdir/update-signing.pem"
+          ecpub_derived="$workdir/update-public-derived.pem"
+          ecpub_pinned="$workdir/update-public-pinned.pem"
+          ecsig_bin="$workdir/update.sig.der"
+          umask 077
+          printf '%s\n' "$UPDATE_SIGNING_KEY" > "$eckey"
+          chmod 600 "$eckey"
+
+          # Extract pinned public key PEM from src/Revifox.Updater/UpdateSignatureKey.cs.
+          awk '/-----BEGIN PUBLIC KEY-----/,/-----END PUBLIC KEY-----/' src/Revifox.Updater/UpdateSignatureKey.cs | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' > "$ecpub_pinned"
+          if ! grep -q "BEGIN PUBLIC KEY" "$ecpub_pinned"; then
+            echo "::error::UpdateSignatureKey.PublicKeyPem is not configured in src/Revifox.Updater/UpdateSignatureKey.cs."
+            exit 1
+          fi
+
+          openssl ec -in "$eckey" -pubout -out "$ecpub_derived" 2>/dev/null
+          if ! diff -u <(tr -d '\r' < "$ecpub_pinned") <(tr -d '\r' < "$ecpub_derived") >/dev/null; then
+            echo "::error::UPDATE_SIGNING_KEY public key does not match src/Revifox.Updater/UpdateSignatureKey.cs."
+            exit 1
+          fi
+
+          openssl dgst -sha256 -sign "$eckey" "$zipfile" | base64 -w0 > "${zipfile}.sig256"
+          base64 -d "${zipfile}.sig256" > "$ecsig_bin"
+          openssl dgst -sha256 -verify "$ecpub_pinned" -signature "$ecsig_bin" "$zipfile"
+          rm -f "$eckey"
+
+          # 4. GPG signing (.sig) + public key export (Revifox-public-key.asc).
+          export GNUPGHOME="$workdir/gnupg"
+          mkdir -p "$GNUPGHOME"
+          chmod 700 "$GNUPGHOME"
+          passfile="$workdir/gpg-pass"
+          printf '%s' "$GPG_PASSPHRASE" > "$passfile"
+          chmod 600 "$passfile"
+
+          printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
+          expected_fpr="$(echo "$REVIFOX_GPG_FINGERPRINT" | tr -d '[:space:]' | tr '[:lower:]' '[:upper:]')"
+          imported_fprs="$(gpg --batch --list-secret-keys --with-colons | awk -F: '$1=="fpr"{print toupper($10)}')"
+          if ! printf '%s\n' "$imported_fprs" | grep -qx "$expected_fpr"; then
+            echo "::error::Imported GPG secret key does not match REVIFOX_GPG_FINGERPRINT."
+            exit 1
+          fi
+
+          gpg --batch --yes --armor --export "$expected_fpr" > release-assets/Revifox-public-key.asc
+
+          for target in "$zipfile" "release-assets/SHA256SUMS.txt"; do
+            gpg --batch --yes --pinentry-mode loopback --passphrase-file "$passfile" \
+              --local-user "$expected_fpr" --armor --detach-sign --output "${target}.sig" "$target"
+          done
+          rm -f "$passfile"
+
+          # 5. Independent verification in a clean GPG keyring before publishing.
+          verify_home="$workdir/gnupg-verify"
+          mkdir -p "$verify_home"
+          chmod 700 "$verify_home"
+          GNUPGHOME="$verify_home" gpg --batch --import release-assets/Revifox-public-key.asc
+          GNUPGHOME="$verify_home" gpg --batch --verify "${zipfile}.sig" "$zipfile"
+          GNUPGHOME="$verify_home" gpg --batch --verify release-assets/SHA256SUMS.txt.sig release-assets/SHA256SUMS.txt
+
+          # 6. Publish draft release with ONLY the approved distribution and verification assets.
+          notes_file="docs/RELEASE-NOTES-${version}.md"
+          if [ ! -f "$notes_file" ]; then
+            echo "::error::Missing release notes file $notes_file."
+            exit 1
+          fi
+          gh release create "v${version}" \
+            "$zipfile" \
+            "${zipfile}.sig" \
+            "${zipfile}.sig256" \
+            "release-assets/SHA256SUMS.txt" \
+            "release-assets/SHA256SUMS.txt.sig" \
+            "release-assets/Revifox-public-key.asc" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Revifox v${version}" \
+            --draft \
+            --notes-file "$notes_file"

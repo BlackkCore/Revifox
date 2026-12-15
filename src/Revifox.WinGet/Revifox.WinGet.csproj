@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Read-only WinGet inventory (installed apps and available updates). Not AOT-compatible by design; the watcher must never reference it. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Revifox.Core\Revifox.Core.csproj" />
+    <InternalsVisibleTo Include="Revifox.WinGet.Tests" />
+  </ItemGroup>
+
+</Project>

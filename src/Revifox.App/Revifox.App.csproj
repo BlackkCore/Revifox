@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Visible product identity (Task Manager, file properties, taskbar). Assembly and file names stay Revifox.* on purpose. -->
+    <ApplicationIcon>..\..\assets\branding\revifox.ico</ApplicationIcon>
+    <AssemblyTitle>Revifox</AssemblyTitle>
+    <Product>Revifox</Product>
+    <Company>Revifox</Company>
+    <!-- Per-monitor DPI (v2) and the explicit unelevated execution level. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Persian text for shipped catalog ids; the catalog itself is never edited for translation. -->
+    <EmbeddedResource Include="..\..\catalog\apps.json" LogicalName="apps.json" WithCulture="false" />
+    <Resource Include="..\..\assets\branding\revifox-mark.png" Link="Assets\revifox-mark.png" />
+    <Resource Include="Assets\AppIcons\*.png" />
+    <InternalsVisibleTo Include="Revifox.App.Tests" />
+  </ItemGroup>
+
+
+  <PropertyGroup Condition="'$(ProductionRelease)' == 'true'">
+    <DefineConstants>$(DefineConstants);REVIFOX_PRODUCTION_RELEASE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Revifox.Core\Revifox.Core.csproj" />
+    <ProjectReference Include="..\Revifox.WinGet\Revifox.WinGet.csproj" />
+    <ProjectReference Include="..\Revifox.Engine.Windows\Revifox.Engine.Windows.csproj" />
+    <ProjectReference Include="..\Revifox.Updater\Revifox.Updater.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WPF-UI" />
+  </ItemGroup>
+
+</Project>

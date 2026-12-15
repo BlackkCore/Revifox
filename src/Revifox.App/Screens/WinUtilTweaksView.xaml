@@ -1,0 +1,198 @@
+<UserControl x:Class="Revifox.App.Screens.WinUtilTweaksView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:d="clr-namespace:Revifox.App.Design"
+             xmlns:sh="clr-namespace:Revifox.App.Shell">
+    <DockPanel Margin="24,8,24,16" MaxWidth="1120">
+        <!-- Redesigned Sticky Search, Actions & Selection-Only Presets Bar -->
+        <Border DockPanel.Dock="Top" Style="{StaticResource Ph.Card}" Margin="0,0,0,14" Padding="16">
+            <StackPanel>
+                <!-- Row 1: Search + Primary Actions + Selection Counter -->
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ui:TextBox PlaceholderText="{d:T TweaksSearchPlaceholder}" Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                                MinWidth="180" MaxWidth="420" HorizontalAlignment="Left"
+                                AutomationProperties.Name="{d:T TweaksSearchPlaceholder}"
+                                AutomationProperties.AutomationId="tweaks-search-box" />
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0,0,0">
+                        <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="6" Padding="10,4" Margin="0,0,10,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding SelectedCountText}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Accent}" FontWeight="SemiBold" />
+                        </Border>
+                        <ui:Button Content="{d:T TweaksApplySelected}" Command="{Binding ApplySelectedCommand}" Appearance="Primary" FontWeight="SemiBold" Margin="0,0,8,0"
+                                   AutomationProperties.AutomationId="tweaks-apply-btn" />
+                        <ui:Button Content="{d:T TweaksUndoSelected}" Command="{Binding UndoSelectedCommand}" Appearance="Secondary"
+                                   AutomationProperties.AutomationId="tweaks-undo-btn" />
+                    </WrapPanel>
+                </Grid>
+
+                <!-- Row 2: Tweaks Selection Presets (never auto-executes) -->
+                <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="10,8">
+                    <WrapPanel VerticalAlignment="Center">
+                        <TextBlock Text="{d:T TweaksPresetsLabel}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}"
+                                   FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,4" />
+                        <ui:Button Content="{d:T TweaksPresetStandard}" Command="{Binding SelectStandardPresetCommand}" Appearance="Secondary" Padding="10,4" Margin="0,0,6,4"
+                                   AutomationProperties.AutomationId="tweaks-preset-standard-btn" />
+                        <ui:Button Content="{d:T TweaksPresetMinimal}" Command="{Binding SelectMinimalPresetCommand}" Appearance="Secondary" Padding="10,4" Margin="0,0,6,4"
+                                   AutomationProperties.AutomationId="tweaks-preset-minimal-btn" />
+                        <ui:Button Content="{d:T TweaksPresetAdvanced}" Command="{Binding SelectAdvancedPresetCommand}" Appearance="Secondary" Padding="10,4" Margin="0,0,10,4"
+                                   AutomationProperties.AutomationId="tweaks-preset-advanced-btn" />
+                        <ui:Button Content="{d:T TweaksSelectInstalled}" Command="{Binding SelectInstalledTweaksCommand}" Appearance="Transparent" Padding="10,4" Margin="0,0,6,4"
+                                   AutomationProperties.AutomationId="tweaks-select-installed-btn" />
+                        <ui:Button Content="{d:T TweaksClearSelection}" Command="{Binding ClearSelectionCommand}" Appearance="Transparent" Padding="10,4" Margin="0,0,0,4"
+                                   AutomationProperties.AutomationId="tweaks-clear-btn" />
+                    </WrapPanel>
+                </Border>
+
+                <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Accent}" Margin="0,10,0,0" TextWrapping="Wrap"
+                           Visibility="{Binding HasStatusMessage, Converter={x:Static sh:Conv.Show}}" />
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,0,0,20">
+
+                <!-- 1. Essential Tweaks (18) -->
+                <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,14">
+                    <Expander Header="{d:T TweaksGroupEssential}" IsExpanded="True">
+                        <ItemsControl ItemsSource="{Binding EssentialTweaks}" Margin="0,10,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Ph.Row}" Padding="8,7">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Title}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="(?)" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource Ph.Accent}"
+                                                       FontSize="12" FontWeight="SemiBold" Cursor="Help" ToolTip="{Binding Description}" />
+                                            <Border Grid.Column="2" CornerRadius="4" Padding="6,2" Margin="8,0,0,0" VerticalAlignment="Center"
+                                                    Background="{DynamicResource Ph.Surface.Raised}">
+                                                <TextBlock Text="{Binding ReversibilityLabel}" FontSize="11" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                            </Border>
+                                            <Border Grid.Column="3" Background="{DynamicResource Ph.Positive.Soft}" CornerRadius="4" Padding="7,2" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                    Visibility="{Binding IsCurrentlyApplied, Converter={x:Static sh:Conv.Show}}">
+                                                <TextBlock Text="{d:T TweaksAppliedBadge}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Positive}" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Expander>
+                </Border>
+
+                <!-- 2. Advanced Tweaks - CAUTION (24 incl. O&O ShutUp10++ and DNS) -->
+                <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,14">
+                    <Expander Header="{d:T TweaksGroupAdvanced}" IsExpanded="True">
+                        <StackPanel Margin="0,10,0,0">
+                            <ItemsControl ItemsSource="{Binding AdvancedTweaks}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource Ph.Row}" Padding="8,7">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Title}" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="1" Text="(?)" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource Ph.Accent}"
+                                                           FontSize="12" FontWeight="SemiBold" Cursor="Help" ToolTip="{Binding Description}" />
+                                                <Border Grid.Column="2" CornerRadius="4" Padding="6,2" Margin="8,0,0,0" VerticalAlignment="Center"
+                                                        Background="{DynamicResource Ph.Surface.Raised}">
+                                                    <TextBlock Text="{Binding ReversibilityLabel}" FontSize="11" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                                </Border>
+                                                <Border Grid.Column="3" Background="{DynamicResource Ph.Positive.Soft}" CornerRadius="4" Padding="7,2" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                        Visibility="{Binding IsCurrentlyApplied, Converter={x:Static sh:Conv.Show}}">
+                                                    <TextBlock Text="{d:T TweaksAppliedBadge}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Positive}" />
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- Standalone O&O ShutUp10++ Launcher -->
+                            <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,12,0,8">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ui:Button Content="{d:T OosuRunButton}" Command="{Binding LaunchOosuCommand}" Appearance="Secondary"
+                                               AutomationProperties.AutomationId="tweaks-oosu-btn" />
+                                    <TextBlock Text="(?)" Margin="10,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource Ph.Accent}"
+                                               FontWeight="SemiBold" Cursor="Help" ToolTip="{Binding OosuTooltip}" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- DNS Selector -->
+                            <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="12">
+                                <WrapPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{d:T TweaksDnsLabel}" VerticalAlignment="Center" Margin="0,0,10,4" FontWeight="SemiBold" />
+                                    <ComboBox ItemsSource="{Binding DnsPresets}" SelectedItem="{Binding SelectedDns}" Width="180" Margin="0,0,10,4"
+                                              AutomationProperties.Name="{d:T TweaksDnsLabel}" />
+                                    <ui:Button Content="{d:T TweaksApplyDns}" Command="{Binding ApplyDnsCommand}" Appearance="Secondary" Margin="0,0,0,4" />
+                                </WrapPanel>
+                            </Border>
+                        </StackPanel>
+                    </Expander>
+                </Border>
+
+                <!-- 3. Customize Preferences (24 live toggles + Multiplane Overlay) -->
+                <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,14">
+                    <Expander Header="{d:T TweaksGroupCustomize}" IsExpanded="True">
+                        <StackPanel Margin="0,10,0,0">
+                            <ItemsControl ItemsSource="{Binding CustomizeToggles}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource Ph.Row}" Padding="8,7">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <ui:ToggleSwitch IsChecked="{Binding IsToggleOn, Mode=TwoWay}" Content="{Binding Title}" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="1" Text="(?)" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource Ph.Accent}"
+                                                           FontSize="12" FontWeight="SemiBold" Cursor="Help" ToolTip="{Binding Description}" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- Multiplane Overlay Combobox -->
+                            <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,10,0,0">
+                                <WrapPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{d:T TweaksMpoLabel}" VerticalAlignment="Center" Margin="0,0,10,4" FontWeight="SemiBold" />
+                                    <ComboBox ItemsSource="{Binding MpoModes}" SelectedItem="{Binding SelectedMpo}" MinWidth="260" Margin="0,0,0,4"
+                                              AutomationProperties.Name="{d:T TweaksMpoLabel}" />
+                                    <TextBlock Text="(?)" Margin="10,0,0,4" VerticalAlignment="Center" Foreground="{DynamicResource Ph.Accent}"
+                                               FontWeight="SemiBold" Cursor="Help" ToolTip="{Binding MpoTooltip}" />
+                                </WrapPanel>
+                            </Border>
+                        </StackPanel>
+                    </Expander>
+                </Border>
+
+                <!-- 4. Performance Plans - NOT FOR LAPTOPS (2) -->
+                <Border Style="{StaticResource Ph.Card}">
+                    <Expander Header="{d:T TweaksGroupPowerPlans}" IsExpanded="True">
+                        <StackPanel Margin="0,10,0,0">
+                            <TextBlock Text="{d:T TweaksPowerPlanHint}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+                            <WrapPanel>
+                                <ui:Button Content="{d:T TweaksUltPerfEnable}" Command="{Binding EnableUltPerfCommand}" Appearance="Secondary" Margin="0,0,10,6" />
+                                <ui:Button Content="{d:T TweaksUltPerfDisable}" Command="{Binding DisableUltPerfCommand}" Appearance="Secondary" Margin="0,0,0,6" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Expander>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

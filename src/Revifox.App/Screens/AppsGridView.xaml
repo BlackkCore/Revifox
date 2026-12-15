@@ -1,0 +1,338 @@
+<UserControl x:Class="Revifox.App.Screens.AppsGridView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:d="clr-namespace:Revifox.App.Design"
+             xmlns:sh="clr-namespace:Revifox.App.Shell">
+    <DockPanel Margin="24,8,24,16" MaxWidth="1180">
+
+        <!-- Segmented Sub-View Switcher (App Installer vs Built-in AppX Removal — stays inside the Apps tab) -->
+        <Border DockPanel.Dock="Top" Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}"
+                BorderThickness="1" CornerRadius="10" Padding="6" Margin="0,0,0,12" HorizontalAlignment="Left">
+            <StackPanel Orientation="Horizontal">
+                <ui:Button Content="{d:T AppsTabWinGet}" Command="{Binding SwitchToWinGetViewCommand}" Padding="16,7" Margin="0,0,6,0"
+                           AutomationProperties.AutomationId="apps-subtab-winget">
+                    <ui:Button.Style>
+                        <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                            <Setter Property="Appearance" Value="Transparent" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsWinGetView}" Value="True">
+                                    <Setter Property="Appearance" Value="Primary" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ui:Button.Style>
+                </ui:Button>
+                <ui:Button Content="{d:T AppsTabAppx}" Command="{Binding SwitchToAppxViewCommand}" Padding="16,7"
+                           AutomationProperties.AutomationId="apps-subtab-appx">
+                    <ui:Button.Style>
+                        <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                            <Setter Property="Appearance" Value="Transparent" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsAppxView}" Value="True">
+                                    <Setter Property="Appearance" Value="Primary" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ui:Button.Style>
+                </ui:Button>
+            </StackPanel>
+        </Border>
+
+        <!-- ==================== SUB-VIEW 1: WINGET APP MANAGER ==================== -->
+        <DockPanel Visibility="{Binding IsWinGetView, Converter={x:Static sh:Conv.Show}}">
+            <!-- Redesigned Structured Toolbar: Search Row + Bulk Actions Row + Active Category Pills -->
+            <Border DockPanel.Dock="Top" Style="{StaticResource Ph.Card}" Margin="0,0,0,14" Padding="16">
+                <StackPanel>
+                    <!-- Row 1: Search & Inventory Refresh -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ui:TextBox PlaceholderText="{d:T AppsSearchPlaceholder}" Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                                    MinWidth="220" Margin="0,0,8,0"
+                                    AutomationProperties.Name="{d:T AppsSearchPlaceholder}"
+                                    AutomationProperties.AutomationId="apps-search-box">
+                            <ui:TextBox.InputBindings>
+                                <KeyBinding Key="Return" Command="{Binding SearchWinGetCommand}" />
+                            </ui:TextBox.InputBindings>
+                        </ui:TextBox>
+                        <ui:Button Grid.Column="1" Content="{d:T AppsSearchBtn}" Command="{Binding SearchWinGetCommand}" Appearance="Secondary" Margin="0,0,8,0"
+                                   AutomationProperties.AutomationId="apps-search-btn" />
+                        <ui:Button Grid.Column="2" Content="{d:T AppsRefresh}" Command="{Binding RefreshInventoryCommand}" Appearance="Transparent" />
+                    </Grid>
+
+                    <!-- Row 2: Bulk Action Toolbar + Installed Only Filter -->
+                    <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <WrapPanel VerticalAlignment="Center">
+                                <ui:Button Content="{d:T AppsInstallSelected}" Command="{Binding InstallSelectedCommand}" Appearance="Primary" FontWeight="SemiBold" Padding="14,6" Margin="0,0,8,4"
+                                           AutomationProperties.AutomationId="apps-install-selected-btn" />
+                                <ui:Button Content="{d:T AppsUninstallSelected}" Command="{Binding UninstallSelectedCommand}" Appearance="Secondary" Padding="14,6" Margin="0,0,8,4" />
+                                <ui:Button Content="{Binding UpgradeAllLabel}" Command="{Binding UpgradeAllCommand}" Appearance="Secondary" Padding="14,6" Margin="0,0,8,4"
+                                           AutomationProperties.AutomationId="apps-upgrade-all-btn" />
+                                <ui:Button Content="{d:T AppsStopAfterCurrent}" Command="{Binding StopAfterCurrentCommand}" Appearance="Caution" Padding="12,6" Margin="0,0,0,4"
+                                           Visibility="{Binding IsQueueRunning, Converter={x:Static sh:Conv.Show}}" />
+                            </WrapPanel>
+                            <CheckBox Grid.Column="1" Content="{d:T AppsShowInstalledOnly}" IsChecked="{Binding ShowInstalledOnly}" VerticalAlignment="Center" Margin="12,0,4,0"
+                                      AutomationProperties.Name="{d:T AppsShowInstalledOnly}" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Row 3: 6 Approved Category Filter Pills (active highlight) -->
+                    <ItemsControl ItemsSource="{Binding CategoryFilters}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <ui:Button Content="{Binding Label}"
+                                           Command="{Binding DataContext.SelectCategoryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                           CommandParameter="{Binding Key}"
+                                           Padding="12,5" Margin="0,0,6,4">
+                                    <ui:Button.Style>
+                                        <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                            <Setter Property="Appearance" Value="Secondary" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                    <Setter Property="Appearance" Value="Primary" />
+                                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ui:Button.Style>
+                                </ui:Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Text="{Binding BannerMessage}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Accent}" Margin="0,8,0,0" TextWrapping="Wrap"
+                               Visibility="{Binding HasBannerMessage, Converter={x:Static sh:Conv.Show}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Redesigned Visual Application Cards Grid -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding VisibleCards}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Width="272" Margin="0,0,12,12" Padding="14" CornerRadius="10"
+                                    Background="{DynamicResource Ph.Surface.Card}" BorderThickness="1">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="BorderBrush" Value="{DynamicResource Ph.Stroke.Subtle}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                <Setter Property="BorderBrush" Value="{DynamicResource Ph.Accent}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <StackPanel>
+                                    <!-- Top row: checkbox + real icon frame + title & version -->
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox IsChecked="{Binding IsSelected}" VerticalAlignment="Center" Margin="0,0,8,0"
+                                                  AutomationProperties.Name="{Binding Name}" />
+                                        <Border Grid.Column="1" Width="40" Height="40" CornerRadius="9" Background="{DynamicResource Ph.Surface.Raised}"
+                                                BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" Margin="0,0,10,0">
+                                            <Grid>
+                                                <Image Source="{Binding IconImage}" Width="26" Height="26" RenderOptions.BitmapScalingMode="HighQuality"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Visibility="{Binding HasIconImage, Converter={x:Static sh:Conv.Show}}" />
+                                                <ui:SymbolIcon Symbol="Box24" FontSize="19" Foreground="{DynamicResource Ph.Text.Secondary}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                               Visibility="{Binding HasIconImage, Converter={x:Static sh:Conv.Hide}}" />
+                                            </Grid>
+                                        </Border>
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13.5" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
+                                            <TextBlock Text="{Binding VersionSummary}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Status & Category Badges -->
+                                    <WrapPanel Margin="0,10,0,10">
+                                        <Border Background="{DynamicResource Ph.Surface.Raised}" CornerRadius="4" Padding="7,2" Margin="0,0,6,0">
+                                            <TextBlock Text="{Binding Category}" FontSize="11" Foreground="{DynamicResource Ph.Text.Secondary}" />
+                                        </Border>
+                                        <Border Background="{DynamicResource Ph.Positive.Soft}" CornerRadius="4" Padding="7,2" Margin="0,0,6,0"
+                                                Visibility="{Binding IsInstalled, Converter={x:Static sh:Conv.Show}}">
+                                            <TextBlock Text="{d:T AppsBadgeInstalled}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Positive}" />
+                                        </Border>
+                                        <Border Background="{DynamicResource Ph.Caution.Soft}" CornerRadius="4" Padding="7,2"
+                                                Visibility="{Binding HasUpdate, Converter={x:Static sh:Conv.Show}}">
+                                            <TextBlock Text="{d:T AppsBadgeUpdate}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Ph.Caution}" />
+                                        </Border>
+                                    </WrapPanel>
+
+                                    <!-- Per-app progress & status -->
+                                    <ProgressBar IsIndeterminate="True" Height="3" Margin="0,0,0,6"
+                                                 Foreground="{DynamicResource Ph.Accent}" Background="{DynamicResource Ph.Surface.Sunken}"
+                                                 Visibility="{Binding IsWorking, Converter={x:Static sh:Conv.Show}}" />
+                                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Accent}"
+                                               TextTrimming="CharacterEllipsis" Margin="0,0,0,6"
+                                               Visibility="{Binding HasStatusText, Converter={x:Static sh:Conv.Show}}" />
+
+                                    <!-- Per-card Actions -->
+                                    <StackPanel Orientation="Horizontal">
+                                        <ui:Button Content="{d:T AppsBtnInstall}"
+                                                   AutomationProperties.Name="{Binding InstallAccessibleName}"
+                                                   Command="{Binding DataContext.InstallOneCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                   CommandParameter="{Binding}"
+                                                   Appearance="Secondary" Padding="12,5" Margin="0,0,6,0"
+                                                   Visibility="{Binding IsInstalled, Converter={x:Static sh:Conv.Hide}}" />
+                                        <ui:Button Content="{d:T AppsBtnUpdate}"
+                                                   AutomationProperties.Name="{Binding UpdateAccessibleName}"
+                                                   Command="{Binding DataContext.UpdateOneCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                   CommandParameter="{Binding}"
+                                                   Appearance="Primary" Padding="12,5" Margin="0,0,6,0"
+                                                   Visibility="{Binding HasUpdate, Converter={x:Static sh:Conv.Show}}" />
+                                        <ui:Button Content="{d:T AppsBtnUninstall}"
+                                                   AutomationProperties.Name="{Binding UninstallAccessibleName}"
+                                                   Command="{Binding DataContext.UninstallOneCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                   CommandParameter="{Binding}"
+                                                   Appearance="Transparent" Padding="12,5"
+                                                   Visibility="{Binding IsInstalled, Converter={x:Static sh:Conv.Show}}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </DockPanel>
+
+        <!-- ==================== SUB-VIEW 2: BUILT-IN APPS (APPX REMOVAL — 34 APPS, 6 CATEGORIES) ==================== -->
+        <DockPanel Visibility="{Binding IsAppxView, Converter={x:Static sh:Conv.Show}}">
+            <Border DockPanel.Dock="Top" Style="{StaticResource Ph.Card}" Margin="0,0,0,14" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="{d:T AppxHeaderTitle}" Style="{StaticResource Ph.Text.Subtitle}" />
+                    <TextBlock Text="{d:T AppxHeaderSubtitle}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" Margin="0,4,0,12" TextWrapping="Wrap" />
+
+                    <WrapPanel VerticalAlignment="Center">
+                        <ui:Button Content="{d:T AppxRemoveSelectedBtn}" Command="{Binding RemoveSelectedAppxCommand}" Appearance="Primary" FontWeight="SemiBold" Padding="14,6" Margin="0,0,8,6"
+                                   AutomationProperties.AutomationId="appx-remove-selected-btn" />
+                        <ui:Button Content="{d:T AppxInstallSelectedBtn}" Command="{Binding InstallSelectedAppxCommand}" Appearance="Secondary" Padding="14,6" Margin="0,0,8,6"
+                                   AutomationProperties.AutomationId="appx-install-selected-btn" />
+                        <ui:Button Content="{d:T ScanSelectAll}" Command="{Binding SelectAllAppxCommand}" Appearance="Transparent" Padding="10,6" Margin="0,0,6,6" />
+                        <ui:Button Content="{d:T ScanClearSelection}" Command="{Binding ClearAppxSelectionCommand}" Appearance="Transparent" Padding="10,6" Margin="0,0,8,6" />
+                        <ui:Button Content="{d:T AppsRefresh}" Command="{Binding RefreshAppxCommand}" Appearance="Transparent" Padding="10,6" Margin="0,0,10,6" />
+                        <Border Background="{DynamicResource Ph.Surface.Raised}" BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" CornerRadius="6" Padding="10,4" Margin="0,0,0,6">
+                            <TextBlock Text="{Binding AppxSelectionSummary}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Accent}" FontWeight="SemiBold" />
+                        </Border>
+                    </WrapPanel>
+
+                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding AppxProgressPercent, Mode=OneWay}" Height="4" Margin="0,6,0,0"
+                                 Foreground="{DynamicResource Ph.Accent}" Background="{DynamicResource Ph.Surface.Sunken}" BorderThickness="0"
+                                 Visibility="{Binding IsAppxBusy, Converter={x:Static sh:Conv.Show}}" />
+                    <TextBlock Text="{Binding AppxStatusMessage}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Accent}" Margin="0,8,0,0" TextWrapping="Wrap"
+                               Visibility="{Binding HasAppxStatusMessage, Converter={x:Static sh:Conv.Show}}" />
+                </StackPanel>
+            </Border>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding AppxSections}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Ph.Card}" Margin="0,0,0,14">
+                                <Expander Header="{Binding Title}" IsExpanded="True">
+                                    <ItemsControl ItemsSource="{Binding Items}" Margin="0,10,0,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Style="{StaticResource Ph.Row}" Padding="10,8">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Center" Margin="0,0,10,0"
+                                                                  AutomationProperties.Name="{Binding DisplayName}" />
+                                                        <Border Grid.Column="1" Width="34" Height="34" CornerRadius="7" Background="{DynamicResource Ph.Surface.Raised}"
+                                                                BorderBrush="{DynamicResource Ph.Stroke.Subtle}" BorderThickness="1" Margin="0,0,12,0" VerticalAlignment="Center">
+                                                            <Grid>
+                                                                <Image Source="{Binding IconImage}" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality"
+                                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                       Visibility="{Binding HasIconImage, Converter={x:Static sh:Conv.Show}}" />
+                                                                <ui:SymbolIcon Symbol="Apps24" FontSize="16" Foreground="{DynamicResource Ph.Text.Secondary}"
+                                                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                               Visibility="{Binding HasIconImage, Converter={x:Static sh:Conv.Hide}}" />
+                                                            </Grid>
+                                                        </Border>
+                                                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" />
+                                                            <TextBlock Text="{Binding Description}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Text.Secondary}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                                            <TextBlock Text="{Binding DependencyWarning}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Caution}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                                                       Visibility="{Binding HasDependencyWarning, Converter={x:Static sh:Conv.Show}}" />
+                                                            <TextBlock Text="{Binding StatusText}" Style="{StaticResource Ph.Text.Caption}" Foreground="{DynamicResource Ph.Accent}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                                                       Visibility="{Binding HasStatusText, Converter={x:Static sh:Conv.Show}}" />
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                                            <ui:Button Content="{d:T AppxOpenStoreBtn}"
+                                                                       AutomationProperties.Name="{Binding OpenStoreAccessibleName}"
+                                                                       Command="{Binding DataContext.OpenAppxStoreCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                       CommandParameter="{Binding}"
+                                                                       Appearance="Secondary" Padding="10,4" Margin="0,0,6,0" FontSize="11.5"
+                                                                       Visibility="{Binding CanOpenStoreFallback, Converter={x:Static sh:Conv.Show}}" />
+                                                            <Border CornerRadius="4" Padding="7,2" Margin="0,0,6,0" Background="{DynamicResource Ph.Caution.Soft}"
+                                                                    Visibility="{Binding NoInstallSource, Converter={x:Static sh:Conv.Show}}">
+                                                                <TextBlock Text="{d:T AppxNoInstallSource}" FontSize="11" Foreground="{DynamicResource Ph.Caution}" />
+                                                            </Border>
+                                                            <Border CornerRadius="4" Padding="8,3">
+                                                                <Border.Style>
+                                                                    <Style TargetType="Border">
+                                                                        <Setter Property="Background" Value="{DynamicResource Ph.Surface.Raised}" />
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsPresent}" Value="True">
+                                                                                <Setter Property="Background" Value="{DynamicResource Ph.Positive.Soft}" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Border.Style>
+                                                                <TextBlock Text="{Binding StateBadge}" FontSize="11" FontWeight="SemiBold">
+                                                                    <TextBlock.Style>
+                                                                        <Style TargetType="TextBlock">
+                                                                            <Setter Property="Foreground" Value="{DynamicResource Ph.Text.Secondary}" />
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding IsPresent}" Value="True">
+                                                                                    <Setter Property="Foreground" Value="{DynamicResource Ph.Positive}" />
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBlock.Style>
+                                                                </TextBlock>
+                                                            </Border>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Expander>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </DockPanel>
+    </DockPanel>
+</UserControl>
